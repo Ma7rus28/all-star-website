@@ -1,12 +1,13 @@
 "use client"
 
 import Link from "next/link"
+import { ReplyNote } from "./reach"
 import { useEffect, useRef, useState } from "react"
 import { ArrowRight } from "lucide-react"
 import type { Dict } from "@/content"
 import type { Locale } from "@/lib/i18n"
 
-export function Hero({ t, lang }: { t: Dict["hero"]; lang: Locale }) {
+export function Hero({ t, lang, reach }: { t: Dict["hero"]; lang: Locale; reach: Dict["reach"] }) {
   const hostRef = useRef<HTMLElement>(null)
   const [word, setWord] = useState(0)
 
@@ -99,6 +100,7 @@ export function Hero({ t, lang }: { t: Dict["hero"]; lang: Locale }) {
             {t.cta2}
           </Link>
         </div>
+        <ReplyNote t={reach} className="mt-5 text-foreground/80 drop-shadow-[0_1px_12px_rgb(0_0_0)]" />
       </div>
     </section>
   )

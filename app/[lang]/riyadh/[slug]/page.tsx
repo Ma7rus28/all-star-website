@@ -2,6 +2,7 @@ import type { Metadata } from "next"
 import Image from "next/image"
 import Link from "next/link"
 import { notFound } from "next/navigation"
+import { CallButton, ReplyNote } from "@/components/site/reach"
 import { ArrowRight, Check } from "lucide-react"
 import { getDict } from "@/content"
 import { getLanding, landings } from "@/content/landings"
@@ -107,10 +108,14 @@ export default async function RiyadhLanding({ params }: PageProps<"/[lang]/riyad
                 {p}
               </p>
             ))}
-            <Link href={quoteHref} className="btn btn-gold mt-8">
-              {t.riyadh.quote}
-              <ArrowRight aria-hidden="true" className="size-5 rtl:rotate-180" />
-            </Link>
+            <div className="mt-8 flex flex-wrap gap-4">
+              <Link href={quoteHref} className="btn btn-gold">
+                {t.riyadh.quote}
+                <ArrowRight aria-hidden="true" className="size-5 rtl:rotate-180" />
+              </Link>
+              <CallButton t={t.reach} />
+            </div>
+            <ReplyNote t={t.reach} className="mt-4" />
           </div>
           {photo && (
             <div className="relative aspect-[4/3] overflow-hidden rounded-3xl border border-border bg-black">

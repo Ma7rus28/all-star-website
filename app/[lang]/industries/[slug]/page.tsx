@@ -2,6 +2,7 @@ import type { Metadata } from "next"
 import Link from "next/link"
 import { notFound } from "next/navigation"
 import { ArrowRight } from "lucide-react"
+import { CallButton, ReplyNote } from "@/components/site/reach"
 import { getDict } from "@/content"
 import { getIndustry, industries } from "@/content/industries"
 import { getProduct } from "@/content/products"
@@ -100,10 +101,14 @@ export default async function IndustryPage({ params }: PageProps<"/[lang]/indust
               {p}
             </p>
           ))}
-          <Link href={`/${lang}/contact`} className="btn btn-gold mt-8">
-            {t.industries.quote}
-            <ArrowRight aria-hidden="true" className="size-5 rtl:rotate-180" />
-          </Link>
+          <div className="mt-8 flex flex-wrap gap-4">
+            <Link href={`/${lang}/contact`} className="btn btn-gold">
+              {t.industries.quote}
+              <ArrowRight aria-hidden="true" className="size-5 rtl:rotate-180" />
+            </Link>
+            <CallButton t={t.reach} />
+          </div>
+          <ReplyNote t={t.reach} className="mt-4" />
         </div>
       </header>
 

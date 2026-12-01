@@ -10,6 +10,7 @@ import { CtaBand } from "@/components/site/sections"
 import { hasLocale, locales } from "@/lib/i18n"
 import { pageMeta, siteUrl } from "@/lib/seo"
 import { isSet, site, waHref } from "@/lib/site"
+import { CallButton, ReplyNote } from "@/components/site/reach"
 
 export const dynamicParams = false
 
@@ -115,7 +116,9 @@ export default async function ProductPage({ params }: PageProps<"/[lang]/product
                 {t.catalogue.quoteFor} {c.name}
                 <ArrowRight aria-hidden="true" className="size-5 shrink-0 rtl:rotate-180" />
               </a>
+              <CallButton t={t.reach} />
             </div>
+            <ReplyNote t={t.reach} className="mt-4" />
           </div>
           <div className="relative aspect-[4/3] overflow-hidden rounded-3xl border border-border bg-muted">
             <ProductVisual

@@ -1,4 +1,6 @@
 import Link from "next/link"
+import { Phone } from "lucide-react"
+import { isSet, site, telHref } from "@/lib/site"
 import type { Dict } from "@/content"
 import type { Locale } from "@/lib/i18n"
 import type { SearchEntry } from "@/lib/search"
@@ -30,7 +32,7 @@ export function Logo({ lang, label }: { lang: Locale; label: string }) {
       ) : (
         <Wordmark className="h-3 w-auto self-center sm:h-4" />
       )}
-      <SparkMark className="mt-0.5 size-5 shrink-0 transition-transform duration-700 group-hover:rotate-90" />
+      <SparkMark className="mt-0.5 size-4 shrink-0 sm:size-5 transition-transform duration-700 group-hover:rotate-90" />
     </Link>
   )
 }
@@ -41,11 +43,13 @@ export function Header({
   search,
   searchIndex,
   cats,
+  reach,
 }: {
   lang: Locale
   t: Dict["nav"]
   /** Catalogue filters; each becomes a dropdown item under "Catalogue". */
   cats: Dict["catalogue"]["filters"]
+  reach: Dict["reach"]
   search: Dict["search"]
   searchIndex: SearchEntry[]
 }) {
@@ -55,8 +59,8 @@ export function Header({
     .filter((c) => c.id !== "all")
     .map((c) => ({ href: `/${lang}#catalogue-${c.id}`, label: c.label }))
   return (
-    <header className="fixed inset-x-0 top-0 z-40 border-b border-border bg-ink/75 backdrop-blur-md">
-      <div className="wrap flex h-18 items-center justify-between gap-3">
+    <header data-site-header className="fixed inset-x-0 top-0 z-40 border-b border-border bg-ink/75 backdrop-blur-md">
+      <div className="wrap flex h-18 items-center justify-between gap-2 sm:gap-3">
         <Logo lang={lang} label={t.home} />
         <nav aria-label={t.primary} className="hidden xl:block">
           <ul className="flex items-center gap-1">
@@ -76,9 +80,19 @@ export function Header({
             ))}
           </ul>
         </nav>
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-1 sm:gap-2">
           <SiteSearch t={search} index={searchIndex} />
           <LangSwitch lang={lang} label={t.switchLabel} text={t.switchTo} />
+          {isSet(site.whatsapp) && (
+            <a
+              href={telHref(site.whatsapp)}
+              aria-label={reach.callLabel}
+              title={reach.callLabel}
+              className="grid size-10 shrink-0 place-items-center rounded-full border border-border hover:bg-white/10 sm:size-11"
+            >
+              <Phone aria-hidden="true" className="size-5" />
+            </a>
+          )}
           <Link
             href={`/${lang}/contact`}
             className="btn btn-gold hidden min-h-11 px-5 py-2 text-[0.9375rem] whitespace-nowrap sm:inline-flex"

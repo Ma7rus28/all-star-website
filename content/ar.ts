@@ -325,6 +325,12 @@ export const ar: Dict = {
     shortcut: "اضغط / للبحث",
     kinds: { page: "صفحة", service: "خدمة", product: "منتج", project: "مشروع" },
   },
+  reach: {
+    call: "اتصل بنا",
+    phone: "الهاتف",
+    callLabel: "اتصل بأول ستار للإنتاج",
+    reply: "نرد خلال ساعة واحدة، من السبت إلى الخميس، 9:00 – 21:00.",
+  },
   whatsapp: {
     label: "تواصل معنا عبر واتساب",
     message: "مرحباً أول ستار للإنتاج، أرغب في عرض سعر.",

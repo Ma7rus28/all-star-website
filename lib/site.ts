@@ -28,3 +28,6 @@ export const isSet = (value: string) => !value.startsWith("[")
 
 export const waHref = (value: string) =>
   `https://wa.me/${value.replace(/\D/g, "")}`
+
+/** Phone link for the same number (it takes calls as well as WhatsApp). */
+export const telHref = (value: string) => `tel:+${value.replace(/\D/g, "")}`

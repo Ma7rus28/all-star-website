@@ -8,6 +8,7 @@ import {
 import { notFound } from "next/navigation"
 import { getDict } from "@/content"
 import { ConsentedAnalytics, CookieConsent } from "@/components/site/cookie-consent"
+import { ClickTracker } from "@/components/site/click-tracker"
 import { Footer } from "@/components/site/footer"
 import { Header } from "@/components/site/header"
 import { Providers } from "@/components/site/providers"
@@ -79,7 +80,7 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
           {dict.nav.skip}
         </a>
         <Providers dir={dir}>
-          <Header lang={lang} t={dict.nav} search={dict.search} searchIndex={buildSearchIndex(lang)} cats={dict.catalogue.filters} />
+          <Header lang={lang} t={dict.nav} search={dict.search} searchIndex={buildSearchIndex(lang)} cats={dict.catalogue.filters} reach={dict.reach} />
           <main id="main" tabIndex={-1} className="flex-1 outline-none">
             {children}
           </main>
@@ -87,6 +88,7 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
           <WhatsAppButton t={dict.whatsapp} />
           <CookieConsent lang={lang} t={dict.cookie} />
           <ConsentedAnalytics />
+          <ClickTracker />
         </Providers>
       </body>
     </html>

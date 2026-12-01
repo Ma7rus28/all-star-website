@@ -106,7 +106,7 @@ export function SiteSearch({ t, index }: { t: Dict["search"]; index: SearchEntry
         onClick={() => setOpen(true)}
         aria-label={t.open}
         title={t.shortcut}
-        className="grid size-11 shrink-0 place-items-center rounded-full border border-border transition-colors hover:bg-white/10"
+        className="grid size-10 shrink-0 sm:size-11 place-items-center rounded-full border border-border transition-colors hover:bg-white/10"
       >
         <Search aria-hidden="true" className="size-5" />
       </button>

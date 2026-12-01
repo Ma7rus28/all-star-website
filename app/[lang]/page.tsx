@@ -17,7 +17,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
 
   return (
     <>
-      <Hero t={t.hero} lang={lang} />
+      <Hero t={t.hero} lang={lang} reach={t.reach} />
       <Marquee items={t.marquee} />
 
       <section id="services" className="py-24 md:py-32">

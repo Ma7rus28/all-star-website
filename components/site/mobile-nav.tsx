@@ -33,7 +33,7 @@ export function MobileNav({
     <Sheet open={open} onOpenChange={setOpen}>
       <SheetTrigger
         aria-label={t.menu}
-        className="grid size-11 place-items-center rounded-full border border-border hover:bg-white/10 xl:hidden"
+        className="grid size-10 place-items-center sm:size-11 rounded-full border border-border hover:bg-white/10 xl:hidden"
       >
         <Menu aria-hidden="true" className="size-5" />
       </SheetTrigger>

@@ -323,6 +323,12 @@ export const en = {
     shortcut: "Press / to search",
     kinds: { page: "Page", service: "Service", product: "Product", project: "Project" },
   },
+  reach: {
+    call: "Call us",
+    phone: "Phone",
+    callLabel: "Call All Star Productions",
+    reply: "We reply within 1 hour, Saturday to Thursday, 9:00–21:00.",
+  },
   whatsapp: {
     label: "Chat with us on WhatsApp",
     message: "Hello All Star Productions, I would like a quote.",

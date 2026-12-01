@@ -7,7 +7,8 @@ import { Reviews } from "@/components/site/reviews"
 import { PageHead } from "@/components/site/sections"
 import { hasLocale } from "@/lib/i18n"
 import { pageMeta } from "@/lib/seo"
-import { isSet, site, waHref } from "@/lib/site"
+import { isSet, site, telHref, waHref } from "@/lib/site"
+import { ReplyNote } from "@/components/site/reach"
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/contact">): Promise<Metadata> {
   const { lang } = await params
@@ -31,6 +32,7 @@ export default async function Contact({ params }: PageProps<"/[lang]/contact">) 
       more: { href: site.googleProfile, label: t.map },
     },
     { label: t.whatsapp, value: site.whatsapp, href: isSet(site.whatsapp) ? waHref(site.whatsapp) : undefined, ltr: true },
+    { label: dict.reach.phone, value: site.whatsapp, href: isSet(site.whatsapp) ? telHref(site.whatsapp) : undefined, ltr: true },
     { label: t.hours, value: lang === "ar" ? site.hoursAr : site.hours },
   ]
 
@@ -68,6 +70,7 @@ export default async function Contact({ params }: PageProps<"/[lang]/contact">) 
               </div>
             ))}
           </dl>
+          <ReplyNote t={dict.reach} className="mt-6" />
         </aside>
       </div>
       <Reviews t={dict.reviews} lang={lang} />
