@@ -63,6 +63,9 @@ export const industries: Industry[] = [
       faq: [
         { q: "Can you plan the wayfinding for a whole building?", a: "Yes. We walk the building with your team, list every sign from the entrance to each room, and give you a schedule and visuals to approve before production." },
         { q: "Do you brand patient transport and service vans?", a: "Yes. We design and apply vehicle graphics on vans and minibuses, as in our Joint Clinic project." },
+        { q: "Do you make clinic identification signs in Riyadh?", a: "Yes. We make the clinic's main façade sign, entrance and reception signs, and identification plates for every department, room and doctor's office, in Arabic and English, and install them across Riyadh and Saudi Arabia." },
+        { q: "Which healthcare and specialty signs do you make?", a: "Department and floor directories, room and door plates with changeable name inserts, restricted-area, X-ray and hygiene notices, parking and drop-off signs, and fire-exit and safety signs. Tell us your building and we list every sign it needs." },
+        { q: "Which materials are best for clinic signs?", a: "Acrylic and stainless steel look clean and are easy to wipe down, so they suit receptions and corridors. PVC (Forex) and aluminium suit room plates and notices, and illuminated letters suit the façade. We recommend a material for each sign in the schedule." },
       ],
     },
     ar: {
@@ -76,6 +79,9 @@ export const industries: Industry[] = [
       faq: [
         { q: "هل تخططون اللوحات الإرشادية لمبنى كامل؟", a: "نعم. نتجوّل في المبنى مع فريقك، ونحصر كل لوحة من المدخل إلى كل غرفة، ونرسل لك جدولاً وتصاميم للاعتماد قبل التنفيذ." },
         { q: "هل تغلّفون سيارات نقل المرضى وسيارات الخدمة؟", a: "نعم. نصمّم ملصقات المركبات ونركّبها على الفانات والحافلات الصغيرة، كما في مشروع جوينت كلينك." },
+        { q: "هل تصنعون لوحات تعريف العيادات في الرياض؟", a: "نعم. نصنع لوحة واجهة العيادة ولوحات المدخل والاستقبال ولوحات تعريف كل قسم وغرفة ومكتب طبيب باللغتين العربية والإنجليزية، ونركّبها في الرياض وأنحاء السعودية." },
+        { q: "ما اللوحات الطبية والتخصصية التي تصنعونها؟", a: "لوحات الأقسام والأدوار، ولوحات الغرف والأبواب بأسماء قابلة للتغيير، ولوحات المناطق المقيّدة والأشعة والتعقيم، ولوحات المواقف والإنزال، ولوحات مخارج الطوارئ والسلامة. أخبرنا عن مبناك ونحصر لك كل اللوحات التي يحتاجها." },
+        { q: "ما أفضل الخامات للوحات العيادات؟", a: "الأكريليك والستانلس ستيل مظهرهما نظيف وسهلا التنظيف، فيناسبان الاستقبال والممرات. والفوركس (PVC) والألمنيوم يناسبان لوحات الغرف والتنبيهات، والحروف المضيئة تناسب الواجهة. نرشّح خامة لكل لوحة في الجدول." },
       ],
     },
   },

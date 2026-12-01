@@ -4,11 +4,12 @@ import { notFound } from "next/navigation"
 import { ArrowRight, Check } from "lucide-react"
 import { getDict } from "@/content"
 import { getProduct, products } from "@/content/products"
+import { productExtras } from "@/content/product-faqs"
 import { ProductVisual } from "@/components/site/product-visual"
 import { RelatedProjects } from "@/components/site/related-projects"
 import { CtaBand } from "@/components/site/sections"
 import { hasLocale, locales } from "@/lib/i18n"
-import { pageMeta, siteUrl } from "@/lib/seo"
+import { faqJsonLd, pageMeta, siteUrl } from "@/lib/seo"
 import { isSet, site, waHref } from "@/lib/site"
 import { CallButton, ReplyNote } from "@/components/site/reach"
 
@@ -51,6 +52,8 @@ export default async function ProductPage({ params }: PageProps<"/[lang]/product
     ? `${waHref(site.whatsapp)}?text=${encodeURIComponent(`${t.whatsapp.productMessage} ${c.name}.\n${url}`)}`
     : `/${lang}/contact#service=advertising&needs=${encodeURIComponent(c.name)}`
 
+  const extra = productExtras[slug]?.[lang]
+
   const jsonLd = [
     {
       "@context": "https://schema.org",
@@ -75,6 +78,7 @@ export default async function ProductPage({ params }: PageProps<"/[lang]/product
         { "@type": "ListItem", position: 3, name: c.name, item: url },
       ],
     },
+    ...(extra ? [faqJsonLd(extra.faq)] : []),
   ]
 
   return (
@@ -162,8 +166,31 @@ export default async function ProductPage({ params }: PageProps<"/[lang]/product
             ))}
           </ul>
         </section>
+        {extra?.more.map((p) => (
+          <p key={p} className="text-lg md:col-span-2">
+            {p}
+          </p>
+        ))}
         <p className="text-lg text-muted-foreground md:col-span-2">{t.catalogue.area}</p>
       </div>
+
+      {extra && (
+        <section aria-labelledby="faq" className="border-t border-border py-16 md:py-24">
+          <div className="wrap max-w-4xl">
+            <h2 id="faq" className="text-3xl font-extrabold md:text-4xl">
+              {t.industries.faq}
+            </h2>
+            <dl className="mt-8 grid gap-6">
+              {extra.faq.map((f) => (
+                <div key={f.q} className="rounded-2xl border border-border bg-card p-6">
+                  <dt className="font-heading text-lg font-bold">{f.q}</dt>
+                  <dd className="mt-2 text-muted-foreground">{f.a}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        </section>
+      )}
 
       <RelatedProjects path={`/products/${slug}`} lang={lang} t={t.projectsPage} />
 
