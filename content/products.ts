@@ -1,9 +1,11 @@
 import type { Locale } from "@/lib/i18n"
 import { extraProducts } from "./products-extra"
+import { nfcProducts } from "./products-nfc"
 
 // One entry per catalogue product. Each has its own page at /{lang}/products/{slug},
 // written around the phrases Saudi buyers search for. Keep claims factual:
 // no "best", no client names, no prices or turnaround promises that cannot be kept.
+// Exception: the NFC/QR products in products-nfc.ts carry the owner's published prices.
 
 export type ProductCopy = {
   /** Short name on catalogue cards. */
@@ -977,6 +979,7 @@ export const products: Product[] = [
     },
   },
   ...extraProducts,
+  ...nfcProducts,
 ]
 
 export const getProduct = (slug: string) => products.find((p) => p.slug === slug)
