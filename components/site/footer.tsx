@@ -100,6 +100,9 @@ export function Footer({ lang, dict }: { lang: Locale; dict: Dict }) {
                 {dict.contact.whatsapp} <bdi dir="ltr">{site.whatsapp}</bdi>
               </a>
             )}
+            <a href={site.linkedin} target="_blank" rel="noopener noreferrer me" className={linkClass}>
+              LinkedIn
+            </a>
           </address>
         </div>
       </div>
