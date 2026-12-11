@@ -298,6 +298,7 @@ export const en = {
     company: "Company",
     legal: "Legal",
     contact: "Contact",
+    socials: "Socials",
     privacy: "Privacy Policy",
     terms: "Terms of Service",
     refund: "Refund Policy",

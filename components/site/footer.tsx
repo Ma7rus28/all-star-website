@@ -100,10 +100,24 @@ export function Footer({ lang, dict }: { lang: Locale; dict: Dict }) {
                 {dict.contact.whatsapp} <bdi dir="ltr">{site.whatsapp}</bdi>
               </a>
             )}
-            <a href={site.linkedin} target="_blank" rel="noopener noreferrer me" className={linkClass}>
-              LinkedIn
-            </a>
           </address>
+          <h2 className="mt-8 text-sm font-semibold tracking-wide text-foreground uppercase">
+            {t.socials}
+          </h2>
+          <ul className="mt-3 flex gap-2">
+            <li>
+              <a
+                href={site.linkedin}
+                target="_blank"
+                rel="noopener noreferrer me"
+                aria-label="LinkedIn"
+                title="LinkedIn"
+                className="inline-flex size-11 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-[#0A66C2] hover:text-white"
+              >
+                <LinkedInIcon />
+              </a>
+            </li>
+          </ul>
         </div>
       </div>
       <div className="border-t border-border">
@@ -115,5 +129,14 @@ export function Footer({ lang, dict }: { lang: Locale; dict: Dict }) {
         </div>
       </div>
     </footer>
+  )
+}
+
+/** LinkedIn brand mark (simple-icons path). */
+function LinkedInIcon() {
+  return (
+    <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true">
+      <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 1 1 0-4.125 2.062 2.062 0 0 1 0 4.125zM7.119 20.452H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
+    </svg>
   )
 }

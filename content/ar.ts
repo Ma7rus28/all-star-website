@@ -300,6 +300,7 @@ export const ar: Dict = {
     company: "الشركة",
     legal: "قانوني",
     contact: "تواصل",
+    socials: "حساباتنا",
     privacy: "سياسة الخصوصية",
     terms: "شروط الخدمة",
     refund: "سياسة الاسترداد",
