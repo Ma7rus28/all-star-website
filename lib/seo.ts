@@ -22,13 +22,14 @@ export const siteUrl = (
 ).replace(/\/$/, "")
 
 /** Date of the last content change on the site (not the legal pages). Update it with each content release; the sitemap shows it to search engines. */
-export const contentUpdated = "2026-12-10"
+export const contentUpdated = "2026-12-11"
 
 /** Every indexable page, without the language prefix. */
 export const indexablePaths = [
   "",
   "/services",
   "/projects",
+  "/offers",
   "/contact",
   ...landings.map((l) => `/riyadh/${l.slug}`),
   ...industries.map((i) => `/industries/${i.slug}`),

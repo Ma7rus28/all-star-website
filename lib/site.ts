@@ -28,7 +28,7 @@ export const site = {
   whatsapp: "+966 57 895 2076",
   hours: "Sat–Thu, 9:00–21:00 (AST)",
   hoursAr: "السبت – الخميس، 9:00 – 21:00",
-  legalUpdated: "2026-11-05",
+  legalUpdated: "2026-12-11",
 } as const
 
 export const isSet = (value: string) => !value.startsWith("[")

@@ -15,6 +15,7 @@ export const navLinks = (lang: Locale, t: Dict["nav"]) => [
   { href: `/${lang}/projects`, label: t.projects },
   { href: `/${lang}#process`, label: t.process },
   { href: `/${lang}#catalogue`, label: t.catalogue },
+  { href: `/${lang}/offers`, label: t.offers },
   { href: `/${lang}/contact`, label: t.contact },
 ]
 
@@ -71,7 +72,9 @@ export function Header({
                 ) : (
                   <Link
                     href={l.href}
-                    className="inline-flex min-h-11 items-center rounded-full px-3.5 text-[0.9375rem] font-medium whitespace-nowrap text-muted-foreground transition-colors hover:bg-white/10 hover:text-foreground"
+                    className={`inline-flex min-h-11 items-center rounded-full px-3.5 text-[0.9375rem] font-medium whitespace-nowrap transition-colors hover:bg-white/10 hover:text-foreground ${
+                      l.href.endsWith("/offers") ? "text-gold" : "text-muted-foreground"
+                    }`}
                   >
                     {l.label}
                   </Link>

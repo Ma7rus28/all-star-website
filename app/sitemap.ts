@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next"
+import { activeOffers, embedUrl, thumbUrl } from "@/content/offers"
 import { projects } from "@/content/projects"
 import { legalSlugs, locales, type Locale } from "@/lib/i18n"
 import { contentUpdated, indexablePaths, siteUrl } from "@/lib/seo"
@@ -28,6 +29,18 @@ const projectMedia = (lang: Locale) => ({
   ),
 })
 
+// The Offers page's YouTube videos.
+const offerMedia = (lang: Locale) => ({
+  videos: activeOffers().map((o) => ({
+    title: xmlText(o[lang].title),
+    description: xmlText(o[lang].text),
+    thumbnail_loc: thumbUrl(o.youtubeId),
+    player_loc: embedUrl(o.youtubeId),
+    duration: o.durationSeconds,
+    publication_date: `${o.uploaded}T00:00:00+03:00`,
+  })),
+})
+
 export default function sitemap(): MetadataRoute.Sitemap {
   return indexablePaths.flatMap((path) =>
     locales.map((lang) => ({
@@ -35,7 +48,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: legalPaths.has(path) ? site.legalUpdated : contentUpdated,
       changeFrequency: path === "" ? ("weekly" as const) : ("monthly" as const),
       priority:
-        path === "" ? 1 : path === "/services" || path === "/projects" || path === "/contact" ? 0.8 : path.startsWith("/riyadh/") ? 0.9 : path.startsWith("/industries/") ? 0.8 : path.startsWith("/products/") ? 0.7 : 0.4,
+        path === "" ? 1 : path === "/services" || path === "/projects" || path === "/offers" || path === "/contact" ? 0.8 : path.startsWith("/riyadh/") ? 0.9 : path.startsWith("/industries/") ? 0.8 : path.startsWith("/products/") ? 0.7 : 0.4,
       alternates: {
         languages: {
           ...Object.fromEntries(locales.map((l) => [l, `${siteUrl}/${l}${path}`])),
@@ -43,6 +56,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
         },
       },
       ...(path === "/projects" && projectMedia(lang)),
+      ...(path === "/offers" && activeOffers().length > 0 && offerMedia(lang)),
     }))
   )
 }

@@ -188,6 +188,10 @@ const en: Record<LegalSlug, LegalDoc> = {
         p: ["We do not use advertising cookies, tracking pixels or social media trackers. Fonts are served from our own domain, so loading a page does not contact a font provider."],
       },
       {
+        h: "Videos on the Offers page",
+        p: ["Videos on the Offers page are hosted on YouTube. Until you press play we show only a still image, so YouTube is not contacted. When you press play, the video loads from youtube-nocookie.com, YouTube's privacy-enhanced mode, and YouTube's own privacy policy applies to that video."],
+      },
+      {
         h: "Third parties",
         p: ["If you follow a link to WhatsApp or another website, that site sets its own cookies under its own policy."],
       },
@@ -321,6 +325,7 @@ const ar: Record<LegalSlug, LegalDoc> = {
       },
       { h: "التحليلات (اختيارية)", p: ["نستخدم Vercel Web Analytics لإحصاء زيارات الصفحات ومعرفة الصفحات المفيدة. لا تضع هذه الأداة ملفات تعريف ارتباط، ولا تحفظ عنوان IP الخاص بك، ولا تتتبّعك في المواقع الأخرى. وهي متوقفة افتراضياً ولا تعمل إلا إذا اخترت «قبول الكل» أو فعّلتها من إعدادات ملفات تعريف الارتباط."] },
       { h: "الإعلانات والتتبّع", p: ["لا نستخدم ملفات ارتباط إعلانية ولا بكسلات تتبّع ولا أدوات تتبّع لوسائل التواصل الاجتماعي. الخطوط تُحمَّل من نطاق موقعنا، فلا يتصل تحميل الصفحة بمزوّد خطوط."] },
+      { h: "الفيديوهات في صفحة العروض", p: ["فيديوهات صفحة العروض مستضافة على YouTube. قبل أن تضغط تشغيل نعرض صورة ثابتة فقط، فلا يتم الاتصال بـ YouTube. عند الضغط على تشغيل يُحمَّل الفيديو من youtube-nocookie.com (وضع الخصوصية المحسّن من YouTube)، وتنطبق سياسة خصوصية YouTube على ذلك الفيديو."] },
       { h: "الأطراف الأخرى", p: ["إذا انتقلت عبر رابط إلى واتساب أو موقع آخر، فإن ذلك الموقع يضع ملفات ارتباط خاصة به وفق سياسته."] },
       { h: "تغيير اختيارك", p: ["استخدم رابط «إعدادات ملفات تعريف الارتباط» أسفل الصفحة في أي وقت. رفض الملفات الاختيارية يتم بنقرة واحدة ولا يحدّ مما يمكنك فعله في الموقع."] },
     ],
