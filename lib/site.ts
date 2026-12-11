@@ -19,6 +19,7 @@ export const site = {
   mapsUrl: "https://maps.google.com/?cid=10262380881990550896",
   /** Company pages on other sites, used in the footer and in schema sameAs. */
   linkedin: "https://www.linkedin.com/company/all-star-productions",
+  instagram: "https://www.instagram.com/allstarproductions.sa/",
   geo: { latitude: 24.6310646, longitude: 46.7354642 },
   whatsapp: "+966 57 895 2076",
   hours: "Sat–Thu, 9:00–21:00 (AST)",

@@ -21,6 +21,7 @@ const header = () => `# ${site.name} (${site.nameAr})
 - Hours: Saturday to Thursday, 9:00–21:00 (Arabia Standard Time). First reply within 1 hour in working hours.
 - Google Maps listing: ${site.mapsUrl}
 - LinkedIn: ${site.linkedin}
+- Instagram: ${site.instagram}
 - Prices are quoted per project. Fixed prices are published only for NFC/QR products: Google review cards from 20 SAR, menu cards from 25 SAR, review stands from 40 SAR, and digital menus and starter websites from 50 SAR.
 - Last updated: ${contentUpdated}
 

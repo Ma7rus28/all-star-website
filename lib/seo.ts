@@ -114,7 +114,7 @@ export function businessJsonLd(lang: Locale, description: string, services: stri
     },
     geo: { "@type": "GeoCoordinates", latitude: site.geo.latitude, longitude: site.geo.longitude },
     hasMap: site.mapsUrl,
-    sameAs: [site.googleProfile, site.mapsUrl, site.linkedin, `https://wa.me/${site.whatsapp.replace(/\D/g, "")}`],
+    sameAs: [site.googleProfile, site.mapsUrl, site.linkedin, site.instagram, `https://wa.me/${site.whatsapp.replace(/\D/g, "")}`],
     knowsLanguage: ["en", "ar"],
     makesOffer: services.map((name) => ({
       "@type": "Offer",
