@@ -23,6 +23,8 @@ const header = () => `# ${site.name} (${site.nameAr})
 - LinkedIn: ${site.linkedin}
 - Instagram: ${site.instagram}
 - Threads: ${site.threads}
+- TikTok: ${site.tiktok}
+- X: ${site.x}
 - Prices are quoted per project. Fixed prices are published only for NFC/QR products: Google review cards from 20 SAR, menu cards from 25 SAR, review stands from 40 SAR, and digital menus and starter websites from 50 SAR.
 - Last updated: ${contentUpdated}
 
