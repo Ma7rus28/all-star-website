@@ -52,7 +52,7 @@ const pageLinks = () => `## Main pages
 - [Home](${url("")}): overview, product catalogue, process and reviews
 - [Services](${url("/services")}): events, exhibitions, advertising and fit-out
 - [Projects](${url("/projects")}): past work with photos and videos
-- [Offers](${url("/offers")}): current limited offers and featured items, each with a video
+- [Offers](${url("/offers")}): current limited offers and featured items, with videos and pictures
 - [Contact and quote request](${url("/contact")})
 
 ## Services in Riyadh

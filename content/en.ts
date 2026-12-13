@@ -338,7 +338,7 @@ export const en = {
   },
   offersPage: {
     title: "Offers",
-    sub: "Limited offers, one-off stock and featured products from our Riyadh workshop. Press play to watch, then order on WhatsApp.",
+    sub: "Limited offers, one-off stock and featured products from All Star Productions in Riyadh. Order on WhatsApp.",
     metaTitle: "Offers & Limited Deals in Riyadh | All Star Productions",
     metaDescription: "Current offers from All Star Productions in Riyadh: limited printing, signage and promotional items with video. Order on WhatsApp.",
     play: "Play video",

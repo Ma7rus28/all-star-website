@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next"
-import { activeOffers, embedUrl, thumbUrl } from "@/content/offers"
+import { activeOffers, embedUrl, thumbUrl, videoOffers } from "@/content/offers"
 import { projects } from "@/content/projects"
 import { legalSlugs, locales, type Locale } from "@/lib/i18n"
 import { contentUpdated, indexablePaths, siteUrl } from "@/lib/seo"
@@ -29,15 +29,16 @@ const projectMedia = (lang: Locale) => ({
   ),
 })
 
-// The Offers page's YouTube videos.
+// The Offers page's pictures and YouTube videos.
 const offerMedia = (lang: Locale) => ({
-  videos: activeOffers().map((o) => ({
+  images: activeOffers().flatMap((o) => (o.media.kind === "image" ? [`${siteUrl}${o.media.src}`] : [])),
+  videos: videoOffers().map((o) => ({
     title: xmlText(o[lang].title),
     description: xmlText(o[lang].text),
-    thumbnail_loc: thumbUrl(o.youtubeId),
-    player_loc: embedUrl(o.youtubeId),
-    duration: o.durationSeconds,
-    publication_date: `${o.uploaded}T00:00:00+03:00`,
+    thumbnail_loc: thumbUrl(o.media.youtubeId),
+    player_loc: embedUrl(o.media.youtubeId),
+    duration: o.media.durationSeconds,
+    publication_date: `${o.media.uploaded}T00:00:00+03:00`,
   })),
 })
 

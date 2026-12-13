@@ -1,9 +1,15 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowRight, CalendarClock, MessageCircle } from "lucide-react";
 import { getDict } from "@/content";
-import { activeOffers, embedUrl, thumbUrl } from "@/content/offers";
+import {
+  activeOffers,
+  embedUrl,
+  thumbUrl,
+  videoOffers,
+} from "@/content/offers";
 import { getProduct } from "@/content/products";
 import { PageHead } from "@/components/site/sections";
 import { YouTubePlayer } from "@/components/site/youtube-player";
@@ -42,17 +48,19 @@ export default async function Offers({ params }: PageProps<"/[lang]/offers">) {
   if (!hasLocale(lang)) notFound();
   const t = getDict(lang).offersPage;
   const list = activeOffers();
+  // With one or two offers, each gets a full row with its text beside it.
+  const sideBySide = list.length <= 2;
 
   // Lets each offer video appear in Google's video results; it plays from YouTube.
-  const videoLd = list.map((o) => ({
+  const videoLd = videoOffers().map((o) => ({
     "@context": "https://schema.org",
     "@type": "VideoObject",
     name: o[lang].title,
     description: o[lang].text,
-    thumbnailUrl: thumbUrl(o.youtubeId),
-    embedUrl: embedUrl(o.youtubeId),
-    uploadDate: `${o.uploaded}T00:00:00+03:00`,
-    duration: `PT${o.durationSeconds}S`,
+    thumbnailUrl: thumbUrl(o.media.youtubeId),
+    embedUrl: embedUrl(o.media.youtubeId),
+    uploadDate: `${o.media.uploaded}T00:00:00+03:00`,
+    duration: `PT${o.media.durationSeconds}S`,
     inLanguage: lang,
     publisher: { "@id": `${siteUrl}/#business` },
   }));
@@ -90,11 +98,9 @@ export default async function Offers({ params }: PageProps<"/[lang]/offers">) {
         ) : (
           <ul
             className={`grid gap-12 ${
-              list.length === 1
-                ? "max-w-5xl"
-                : list.length === 2
-                  ? "md:grid-cols-2"
-                  : "md:grid-cols-2 xl:grid-cols-3"
+              sideBySide
+                ? "max-w-5xl md:gap-20"
+                : "md:grid-cols-2 xl:grid-cols-3"
             }`}
           >
             {list.map((o) => {
@@ -105,22 +111,33 @@ export default async function Offers({ params }: PageProps<"/[lang]/offers">) {
                   <article
                     aria-labelledby={`${o.slug}-title`}
                     className={
-                      list.length === 1
+                      sideBySide
                         ? "grid items-center gap-8 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:gap-12"
                         : "flex flex-1 flex-col"
                     }
                   >
-                    <YouTubePlayer
-                      id={o.youtubeId}
-                      title={c.title}
-                      playLabel={t.play}
-                      vertical={o.vertical}
-                    />
+                    {o.media.kind === "video" ? (
+                      <YouTubePlayer
+                        id={o.media.youtubeId}
+                        title={c.title}
+                        playLabel={t.play}
+                        vertical={o.media.vertical}
+                      />
+                    ) : (
+                      <Image
+                        src={o.media.src}
+                        width={o.media.width}
+                        height={o.media.height}
+                        alt={c.alt ?? c.title}
+                        sizes="(min-width: 768px) 420px, 100vw"
+                        className="mx-auto h-auto w-full max-w-md rounded-2xl border border-border"
+                      />
+                    )}
                     <div className="flex flex-col">
                       <div className="mt-6 flex flex-wrap items-center gap-3 md:mt-0">
-                        {c.price && (
+                        {c.badge && (
                           <span className="rounded-full bg-gold px-3 py-1 text-sm font-bold text-ink">
-                            <bdi>{c.price}</bdi>
+                            <bdi>{c.badge}</bdi>
                           </span>
                         )}
                         {o.endsOn && (
