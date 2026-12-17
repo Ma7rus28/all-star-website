@@ -1,3 +1,4 @@
+import { reviewStats } from "@/content/reviews"
 export const en = {
   meta: {
     title: "Event & Exhibition Company in Riyadh | All Star Productions",
@@ -65,6 +66,7 @@ export const en = {
           "Gala dinners and award ceremonies",
           "National Day and Founding Day activations",
           "Stage, lighting, sound and screens",
+          "Accreditation: badges, QR check-in and access control",
           "Registration desks, ushers and crowd flow",
         ],
         art: "Line drawing of a stage with three spotlights and a star above it",
@@ -182,14 +184,14 @@ export const en = {
       { q: "Do you work outside Riyadh and Jeddah?", a: "Tell us the city in the form. Transport and accommodation for other locations are listed as separate lines in the quote." },
       { q: "How do I pay?", a: "Payment stages are written on your quote, and you pay by bank transfer. Message us on WhatsApp with your quote reference and we send the bank details." },
       { q: "What if I need to cancel?", a: "Cancellation and refund terms depend on how far the work has progressed. They are set out in our Refund Policy and repeated on your quote." },
-      { q: "Does All Star Productions have customer reviews?", a: "Yes. All Star Productions is rated 5.0 on Google from 24 customer reviews (November 2026), for exhibition stands, events and printing in Riyadh. You can read every review on our Google Business Profile." },
+      { q: "Does All Star Productions have customer reviews?", a: `Yes. All Star Productions is rated ${reviewStats.rating} on Google from ${reviewStats.count} customer reviews (${reviewStats.month.en}), for exhibition stands, events and printing in Riyadh. You can read every review on our Google Business Profile.` },
       { q: "What do you do with my details?", a: "We use them only to reply to your enquiry and deliver your project. See the Privacy Policy, or use the data request page to get a copy of your data or have it deleted." },
     ],
   },
   reviews: {
     eyebrow: "Google reviews",
-    title: "Rated 5.0 on Google by customers in Riyadh.",
-    sub: "24 reviews on our Google Business Profile, all five stars (November 2026). A few of them, in the customers' own words (translated where written in Arabic):",
+    title: `Rated ${reviewStats.rating} on Google by customers in Riyadh.`,
+    sub: `${reviewStats.count} reviews on our Google Business Profile, all five stars (${reviewStats.month.en}). A few of them, in the customers' own words (translated where written in Arabic):`,
     cta: "Read all reviews on Google",
     stars: "5 out of 5 stars",
   },

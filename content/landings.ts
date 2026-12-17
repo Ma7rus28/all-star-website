@@ -16,6 +16,16 @@ export type LandingCopy = {
   areaTitle: string
   area: string
   faq: { q: string; a: string }[]
+  /** A highlighted service shown right under the header. */
+  spotlight?: {
+    eyebrow: string
+    title: string
+    intro: string
+    points: { t: string; d: string }[]
+    cta: string
+    /** Pre-filled in the quote form's message. */
+    needs: string
+  }
 }
 
 export type Landing = {
@@ -26,6 +36,8 @@ export type Landing = {
   /** Hand-picked product slugs to list instead of whole categories (pages for one kind of event). */
   productSlugs?: string[]
   quoteService: "event" | "stand" | "advertising"
+  /** Product pages linked from the spotlight block. */
+  spotlightProducts?: string[]
   en: LandingCopy
   ar: LandingCopy
 }
@@ -47,6 +59,7 @@ export const landings: Landing[] = [
     pillar: "events",
     productCats: ["display", "print", "custom", "gifts"],
     quoteService: "event",
+    spotlightProducts: ["name-badges-name-tags", "event-giveaways-lanyards"],
     en: {
       title: "Event Management Company in Riyadh | All Star Productions",
       description: "Event management company in Riyadh: corporate events, conferences, product launches, gala dinners and National Day activations, with stage, AV and branding.",
@@ -63,18 +76,33 @@ export const landings: Landing[] = [
         "National Day and Founding Day events",
         "Stage, truss, lighting, sound and LED screens",
         "Backdrops, media walls, signage and event print",
-        "Registration desks, ushers, badges and crowd flow",
+        "Accreditation: badges, QR check-in and access control",
+        "Registration desks, ushers and crowd flow",
         "Photo and video coverage",
       ],
       whyTitle: "Why work with us",
       why: whyEn,
       areaTitle: "Where we work",
       area: "We set up events in hotels, halls, malls and outdoor venues across Riyadh, including Olaya, King Abdullah Financial District (KAFD), Al Malqa, Hittin and Diriyah, and travel to other Saudi cities on request.",
+      spotlight: {
+        eyebrow: "For event organisers",
+        title: "Event accreditation: badges, QR check-in and access control",
+        intro: "Accreditation is the first thing every guest meets at your event. We print the badges, run the check-in and control who goes where, so the doors open on time and each area only lets in the people it should.",
+        points: [
+          { t: "A badge for every guest", d: "Name, company and category printed in your event branding, each with its own QR code or barcode. Lanyards and holders supplied." },
+          { t: "Fast check-in at the door", d: "Guests scan their badge at the registration desk instead of waiting while names are found on a list. Our team staffs the desks." },
+          { t: "Access control by zone", d: "Each badge category opens only its own areas, such as VIP, speaker, media, staff and visitor zones, and is checked by scanning at the entrances." },
+          { t: "A record of who attended", d: "Every check-in scan is recorded, so after the event you know who came." },
+        ],
+        cta: "Get a quote for accreditation",
+        needs: "Event accreditation: badges, QR / barcode check-in and access control",
+      },
       faq: [
         { q: "What kinds of events do you manage in Riyadh?", a: "Corporate conferences and forums, product launches, openings, gala dinners, award ceremonies, mall activations and National Day or Founding Day events, for audiences from a meeting room to a full hall." },
         { q: "Can you handle the stage, sound and screens as well as the branding?", a: "Yes. Staging, lighting, sound, LED screens, backdrops, signage and printed material can all be in one quote, so one team is responsible for how the event looks and runs." },
         { q: "How do I get a price for an event in Riyadh?", a: "Send the quote form with the date, venue, expected guests and what you need. We reply with questions if anything is unclear, then send an itemised quote in SAR with VAT shown separately." },
         { q: "Do you work outside Riyadh?", a: "Yes. Tell us the city in the form; transport and accommodation for events outside Riyadh appear as separate lines in the quote." },
+        { q: "Do you provide event accreditation and access control in Riyadh?", a: "Yes. For event organisers we print a badge for every guest with a QR code or barcode, run check-in at the entrance by scanning the badge, and control who can enter each area, such as VIP, speaker, media and staff zones." },
         { q: "What makes All Star Productions different from other event management companies in Riyadh?", a: "We design, build and run the event with our own Riyadh team, make the branding, print and signage ourselves, and quote every item separately in SAR, so one company is responsible from the first 3D visual to the last guest leaving." },
       ],
     },
@@ -94,18 +122,33 @@ export const landings: Landing[] = [
         "فعاليات اليوم الوطني ويوم التأسيس",
         "المسرح والهياكل والإضاءة والصوت وشاشات LED",
         "الخلفيات والجدران الإعلامية واللوحات ومطبوعات الفعالية",
-        "مكاتب التسجيل والمنظّمون والبطاقات وتنظيم الحشود",
+        "الاعتماد: البطاقات وتسجيل الحضور بـQR والتحكم في الدخول",
+        "مكاتب التسجيل والمنظّمون وتنظيم الحشود",
         "التصوير الفوتوغرافي والفيديو",
       ],
       whyTitle: "لماذا نحن",
       why: whyAr,
       areaTitle: "أين نعمل",
       area: "نجهّز الفعاليات في الفنادق والقاعات والمولات والمواقع الخارجية في أنحاء الرياض، ومنها العليا ومركز الملك عبدالله المالي والملقا وحطين والدرعية، وننتقل إلى مدن المملكة الأخرى عند الطلب.",
+      spotlight: {
+        eyebrow: "لمنظّمي الفعاليات",
+        title: "اعتماد الفعاليات: البطاقات وتسجيل الحضور بـQR والتحكم في الدخول",
+        intro: "الاعتماد أول ما يقابله كل ضيف في فعاليتك. نطبع البطاقات وندير تسجيل الحضور ونتحكم في من يدخل أين، فتُفتح الأبواب في موعدها ولا تدخل كل منطقة إلا الأشخاص المسموح لهم.",
+        points: [
+          { t: "بطاقة لكل ضيف", d: "الاسم والشركة والفئة مطبوعة بهوية فعاليتك، ولكل بطاقة رمز QR أو باركود خاص بها. مع الأشرطة والحوامل." },
+          { t: "تسجيل حضور سريع عند المدخل", d: "يمسح الضيف بطاقته عند مكتب التسجيل بدل الانتظار حتى يُعثر على اسمه في قائمة. ويتولى فريقنا مكاتب التسجيل." },
+          { t: "التحكم في الدخول حسب المنطقة", d: "كل فئة بطاقة تفتح مناطقها فقط، مثل كبار الشخصيات والمتحدثين والإعلام والفريق والزوار، ويُتحقق منها بالمسح عند المداخل." },
+          { t: "سجلّ بمن حضر", d: "يُسجَّل كل مسح عند الدخول، فتعرف بعد الفعالية من حضر." },
+        ],
+        cta: "اطلب عرض سعر للاعتماد",
+        needs: "اعتماد الفعالية: بطاقات، تسجيل حضور بـQR أو باركود، والتحكم في الدخول",
+      },
       faq: [
         { q: "ما أنواع الفعاليات التي تنظّمونها في الرياض؟", a: "مؤتمرات ومنتديات الشركات، وحفلات التدشين والافتتاح، وحفلات العشاء وتوزيع الجوائز، والحملات في المولات، وفعاليات اليوم الوطني ويوم التأسيس، من قاعة اجتماعات إلى قاعة كاملة." },
         { q: "هل تتولون المسرح والصوت والشاشات إلى جانب الهوية؟", a: "نعم. المسرح والإضاءة والصوت وشاشات LED والخلفيات واللوحات والمطبوعات يمكن أن تكون في عرض سعر واحد، فيكون فريق واحد مسؤولاً عن شكل الفعالية وسيرها." },
         { q: "كيف أحصل على سعر لفعالية في الرياض؟", a: "أرسل نموذج عرض السعر مع التاريخ والموقع وعدد الضيوف المتوقع وما تحتاجه. نعود إليك بأسئلة إن لزم، ثم نرسل عرض سعر مفصّلاً بالريال مع بيان الضريبة منفصلة." },
         { q: "هل تعملون خارج الرياض؟", a: "نعم. اذكر المدينة في النموذج، وتظهر تكاليف النقل والإقامة للفعاليات خارج الرياض في بنود مستقلة في العرض." },
+        { q: "هل تقدّمون اعتماد الفعاليات والتحكم في الدخول في الرياض؟", a: "نعم. لمنظّمي الفعاليات نطبع بطاقة لكل ضيف تحمل رمز QR أو باركود، وندير تسجيل الحضور عند المدخل بمسح البطاقة، ونتحكم في من يدخل كل منطقة، مثل مناطق كبار الشخصيات والمتحدثين والإعلام والفريق." },
         { q: "ما الذي يميّز أول ستار للإنتاج عن شركات تنظيم الفعاليات الأخرى في الرياض؟", a: "نصمّم الفعالية وننفّذها وندير يومها بفريقنا في الرياض، ونصنع الهوية والمطبوعات واللوحات بأنفسنا، ونسعّر كل بند على حدة بالريال، فتكون شركة واحدة مسؤولة من أول تصور ثلاثي الأبعاد حتى مغادرة آخر ضيف." },
       ],
     },

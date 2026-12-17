@@ -2,9 +2,16 @@
 // Shown without reviewer names. Quoted in the customer's own words (shortened, never reworded); Arabic is a translation, except the review written in Arabic (English is Google's translation).
 // Admark Creative and Mahbub Murshed are included because the owner confirmed (2026-11-22)
 // they ordered printing from All Star as clients. Do not add AggregateRating schema: Google treats it as self-serving for a business's own reviews.
-// When the count changes, update `reviewStats` and the FAQ answers in en.ts and ar.ts.
+// When the count changes, update `reviewStats` only; en.ts and ar.ts read it.
 
-export const reviewStats = { rating: "5.0", count: 24, checked: "2026-11-22" }
+// Updated by the weekly review check (scheduled task "google-reviews-weekly"). The review text in
+// en.ts and ar.ts reads these values, so only this object changes when the count changes.
+export const reviewStats = {
+  rating: "5.0",
+  count: 32,
+  checked: "2026-12-17",
+  month: { en: "December 2026", ar: "ديسمبر 2026" },
+}
 
 export type Review = {
   en: { service: string; text: string }

@@ -39,6 +39,9 @@ export default async function RiyadhLanding({ params }: PageProps<"/[lang]/riyad
   const related = landing.productSlugs
     ? landing.productSlugs.map(getProduct).filter((p): p is NonNullable<typeof p> => !!p)
     : products.filter((p) => landing.productCats.includes(p.cat))
+  const spotlightProducts = (landing.spotlightProducts ?? [])
+    .map(getProduct)
+    .filter((p): p is NonNullable<typeof p> => !!p)
   // Other Riyadh pages in the same service area, linked by their headings.
   const siblings = landings.filter((l) => l.pillar === landing.pillar && l.slug !== slug)
   const url = `${siteUrl}/${lang}/riyadh/${slug}`
@@ -132,6 +135,47 @@ export default async function RiyadhLanding({ params }: PageProps<"/[lang]/riyad
           )}
         </div>
       </header>
+
+      {c.spotlight && (
+        <section aria-labelledby="spotlight" className="wrap pt-16 md:pt-24">
+          <div className="rounded-3xl border-2 border-gold bg-card p-6 md:p-12">
+            <p className="text-sm font-bold uppercase tracking-wider text-gold">{c.spotlight.eyebrow}</p>
+            <h2 id="spotlight" className="mt-3 max-w-3xl text-3xl font-extrabold md:text-5xl">
+              {c.spotlight.title}
+            </h2>
+            <p className="mt-5 max-w-3xl text-lg text-muted-foreground">{c.spotlight.intro}</p>
+            <ul className="mt-10 grid gap-6 sm:grid-cols-2">
+              {c.spotlight.points.map((p) => (
+                <li key={p.t} className="flex gap-4">
+                  <Check aria-hidden="true" className="mt-1 size-6 shrink-0 text-gold" />
+                  <div>
+                    <h3 className="font-heading text-lg font-bold">{p.t}</h3>
+                    <p className="mt-1 text-muted-foreground">{p.d}</p>
+                  </div>
+                </li>
+              ))}
+            </ul>
+            <div className="mt-10 flex flex-wrap items-center gap-4">
+              <Link
+                href={`${quoteHref}&needs=${encodeURIComponent(c.spotlight.needs)}`}
+                className="btn btn-gold"
+              >
+                {c.spotlight.cta}
+                <ArrowRight aria-hidden="true" className="size-5 rtl:rotate-180" />
+              </Link>
+              {spotlightProducts.map((p) => (
+                <Link
+                  key={p.slug}
+                  href={`/${lang}/products/${p.slug}`}
+                  className="font-semibold underline underline-offset-4 hover:text-gold"
+                >
+                  {p[lang].name}
+                </Link>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
 
       <div className="wrap grid gap-6 py-16 md:grid-cols-2 md:py-24">
         <section aria-labelledby="services" className="rounded-3xl border border-border bg-card p-6 md:p-10">
