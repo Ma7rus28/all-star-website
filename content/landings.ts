@@ -25,6 +25,9 @@ export type LandingCopy = {
     cta: string
     /** Pre-filled in the quote form's message. */
     needs: string
+    /** Title and description of the demo video, for its label and Google's video results. */
+    videoTitle?: string
+    videoDescription?: string
   }
 }
 
@@ -38,6 +41,8 @@ export type Landing = {
   quoteService: "event" | "stand" | "advertising"
   /** Product pages linked from the spotlight block. */
   spotlightProducts?: string[]
+  /** Self-hosted demo video shown in the spotlight block (click to play). */
+  spotlightVideo?: { src: string; poster: string; width: number; height: number; uploaded: string; durationSeconds: number }
   en: LandingCopy
   ar: LandingCopy
 }
@@ -60,6 +65,14 @@ export const landings: Landing[] = [
     productCats: ["display", "print", "custom", "gifts"],
     quoteService: "event",
     spotlightProducts: ["name-badges-name-tags", "event-giveaways-lanyards"],
+    spotlightVideo: {
+      src: "/videos/event-accreditation-system-riyadh.mp4",
+      poster: "/videos/event-accreditation-system-riyadh.jpg",
+      width: 1600,
+      height: 784,
+      uploaded: "2026-12-17",
+      durationSeconds: 30,
+    },
     en: {
       title: "Event Management Company in Riyadh | All Star Productions",
       description: "Event management company in Riyadh: corporate events, conferences, product launches, gala dinners and National Day activations, with stage, AV and branding.",
@@ -96,6 +109,8 @@ export const landings: Landing[] = [
         ],
         cta: "Get a quote for accreditation",
         needs: "Event accreditation: badges, QR / barcode check-in and access control",
+        videoTitle: "Event accreditation system for exhibitions and events in Riyadh",
+        videoDescription: "A 30-second look at the All Star Productions accreditation system for exhibitions and events in Riyadh: the live dashboard with check-ins by checkpoint, the attendee list, the badge print station, the badge designer with QR codes and the event setup.",
       },
       faq: [
         { q: "What kinds of events do you manage in Riyadh?", a: "Corporate conferences and forums, product launches, openings, gala dinners, award ceremonies, mall activations and National Day or Founding Day events, for audiences from a meeting room to a full hall." },
@@ -142,6 +157,8 @@ export const landings: Landing[] = [
         ],
         cta: "اطلب عرض سعر للاعتماد",
         needs: "اعتماد الفعالية: بطاقات، تسجيل حضور بـQR أو باركود، والتحكم في الدخول",
+        videoTitle: "نظام اعتماد المعارض والفعاليات في الرياض",
+        videoDescription: "جولة في 30 ثانية على نظام الاعتماد من أول ستار للإنتاج للمعارض والفعاليات في الرياض: لوحة متابعة مباشرة لتسجيل الدخول حسب نقاط التفتيش، وقائمة الحضور، ومحطة طباعة البطاقات، ومصمم البطاقات برموز QR، وإعداد الفعالية.",
       },
       faq: [
         { q: "ما أنواع الفعاليات التي تنظّمونها في الرياض؟", a: "مؤتمرات ومنتديات الشركات، وحفلات التدشين والافتتاح، وحفلات العشاء وتوزيع الجوائز، والحملات في المولات، وفعاليات اليوم الوطني ويوم التأسيس، من قاعة اجتماعات إلى قاعة كاملة." },

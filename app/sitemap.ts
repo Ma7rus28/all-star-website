@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next"
+import { landings } from "@/content/landings"
 import { activeOffers, embedUrl, thumbUrl, videoOffers } from "@/content/offers"
 import { projects } from "@/content/projects"
 import { legalSlugs, locales, type Locale } from "@/lib/i18n"
@@ -42,6 +43,27 @@ const offerMedia = (lang: Locale) => ({
   })),
 })
 
+// Demo videos on the Riyadh service pages.
+const landingMedia = (lang: Locale, path: string) => {
+  const l = landings.find((x) => `/riyadh/${x.slug}` === path)
+  const v = l?.spotlightVideo
+  const c = l?.[lang].spotlight
+  if (!v || !c?.videoTitle) return {}
+  return {
+    images: [`${siteUrl}${v.poster}`],
+    videos: [
+      {
+        title: xmlText(c.videoTitle),
+        description: xmlText(c.videoDescription ?? c.intro),
+        thumbnail_loc: `${siteUrl}${v.poster}`,
+        content_loc: `${siteUrl}${v.src}`,
+        duration: v.durationSeconds,
+        publication_date: `${v.uploaded}T00:00:00+03:00`,
+      },
+    ],
+  }
+}
+
 export default function sitemap(): MetadataRoute.Sitemap {
   return indexablePaths.flatMap((path) =>
     locales.map((lang) => ({
@@ -58,6 +80,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       },
       ...(path === "/projects" && projectMedia(lang)),
       ...(path === "/offers" && activeOffers().length > 0 && offerMedia(lang)),
+      ...(path.startsWith("/riyadh/") && landingMedia(lang, path)),
     }))
   )
 }

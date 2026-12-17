@@ -42,6 +42,7 @@ export default async function RiyadhLanding({ params }: PageProps<"/[lang]/riyad
   const spotlightProducts = (landing.spotlightProducts ?? [])
     .map(getProduct)
     .filter((p): p is NonNullable<typeof p> => !!p)
+  const video = landing.spotlightVideo
   // Other Riyadh pages in the same service area, linked by their headings.
   const siblings = landings.filter((l) => l.pillar === landing.pillar && l.slug !== slug)
   const url = `${siteUrl}/${lang}/riyadh/${slug}`
@@ -66,6 +67,22 @@ export default async function RiyadhLanding({ params }: PageProps<"/[lang]/riyad
       },
     },
     faqJsonLd(c.faq),
+    ...(video && c.spotlight?.videoTitle
+      ? [
+          {
+            "@context": "https://schema.org",
+            "@type": "VideoObject",
+            name: c.spotlight.videoTitle,
+            description: c.spotlight.videoDescription,
+            thumbnailUrl: `${siteUrl}${video.poster}`,
+            contentUrl: `${siteUrl}${video.src}`,
+            uploadDate: `${video.uploaded}T00:00:00+03:00`,
+            duration: `PT${video.durationSeconds}S`,
+            inLanguage: lang,
+            publisher: { "@id": `${siteUrl}/#business` },
+          },
+        ]
+      : []),
     {
       "@context": "https://schema.org",
       "@type": "BreadcrumbList",
@@ -144,6 +161,26 @@ export default async function RiyadhLanding({ params }: PageProps<"/[lang]/riyad
               {c.spotlight.title}
             </h2>
             <p className="mt-5 max-w-3xl text-lg text-muted-foreground">{c.spotlight.intro}</p>
+            {video && (
+              <figure className="mt-10">
+                <div className="overflow-hidden rounded-2xl border border-border bg-black">
+                  <video
+                    className="block w-full"
+                    style={{ aspectRatio: `${video.width} / ${video.height}` }}
+                    src={video.src}
+                    poster={video.poster}
+                    controls
+                    playsInline
+                    muted
+                    preload="none"
+                    aria-label={c.spotlight.videoTitle}
+                  />
+                </div>
+                {c.spotlight.videoTitle && (
+                  <figcaption className="mt-3 text-sm text-muted-foreground">{c.spotlight.videoTitle}</figcaption>
+                )}
+              </figure>
+            )}
             <ul className="mt-10 grid gap-6 sm:grid-cols-2">
               {c.spotlight.points.map((p) => (
                 <li key={p.t} className="flex gap-4">
