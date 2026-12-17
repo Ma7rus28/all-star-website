@@ -36,6 +36,12 @@ export const en = {
     cta: "Request a quote",
     cta2: "Explore services",
     canvasLabel: "Decorative animated night sky with stage spotlights",
+    demo: {
+      eyebrow: "New · Event accreditation",
+      title: "Badges, QR check-in and access control for exhibitions and events in Riyadh",
+      cta: "Watch the demo",
+      label: "Looping preview of the All Star Productions event accreditation system: the badge designer and event setup",
+    },
   },
   marquee: [
     "Exhibition stands",

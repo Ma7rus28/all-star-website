@@ -1,57 +1,79 @@
-"use client"
+"use client";
 
-import Link from "next/link"
-import { ReplyNote } from "./reach"
-import { useEffect, useRef, useState } from "react"
-import { ArrowRight } from "lucide-react"
-import type { Dict } from "@/content"
-import type { Locale } from "@/lib/i18n"
+import Link from "next/link";
+import { ReplyNote } from "./reach";
+import { useEffect, useRef, useState } from "react";
+import { ArrowRight } from "lucide-react";
+import type { Dict } from "@/content";
+import type { Locale } from "@/lib/i18n";
 
-export function Hero({ t, lang, reach }: { t: Dict["hero"]; lang: Locale; reach: Dict["reach"] }) {
-  const hostRef = useRef<HTMLElement>(null)
-  const [word, setWord] = useState(0)
+export function Hero({
+  t,
+  lang,
+  reach,
+}: {
+  t: Dict["hero"];
+  lang: Locale;
+  reach: Dict["reach"];
+}) {
+  const hostRef = useRef<HTMLElement>(null);
+  const demoRef = useRef<HTMLVideoElement>(null);
+  const [word, setWord] = useState(0);
 
   useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const id = window.setInterval(
       () => setWord((w) => (w + 1) % t.words.length),
-      2600
-    )
-    return () => window.clearInterval(id)
-  }, [t.words.length])
+      2600,
+    );
+    return () => window.clearInterval(id);
+  }, [t.words.length]);
+
+  // The demo loop plays only for people who have not asked for reduced motion.
+  useEffect(() => {
+    const v = demoRef.current;
+    if (!v || window.matchMedia("(prefers-reduced-motion: reduce)").matches)
+      return;
+    v.play().catch(() => {});
+  }, []);
 
   // The pointer carries a pool of light behind the dot screen.
   useEffect(() => {
-    const host = hostRef.current
-    if (!host) return
-    let raf = 0
+    const host = hostRef.current;
+    if (!host) return;
+    let raf = 0;
     const onMove = (e: PointerEvent) => {
-      cancelAnimationFrame(raf)
+      cancelAnimationFrame(raf);
       raf = requestAnimationFrame(() => {
-        const rect = host.getBoundingClientRect()
-        host.style.setProperty("--mx", `${e.clientX - rect.left}px`)
-        host.style.setProperty("--my", `${e.clientY - rect.top}px`)
-        host.style.setProperty("--glow", "1")
-      })
-    }
-    host.addEventListener("pointermove", onMove)
+        const rect = host.getBoundingClientRect();
+        host.style.setProperty("--mx", `${e.clientX - rect.left}px`);
+        host.style.setProperty("--my", `${e.clientY - rect.top}px`);
+        host.style.setProperty("--glow", "1");
+      });
+    };
+    host.addEventListener("pointermove", onMove);
     return () => {
-      cancelAnimationFrame(raf)
-      host.removeEventListener("pointermove", onMove)
-    }
-  }, [])
+      cancelAnimationFrame(raf);
+      host.removeEventListener("pointermove", onMove);
+    };
+  }, []);
 
   return (
     <section
       ref={hostRef}
       className="relative isolate flex min-h-[100svh] items-center overflow-hidden pt-28 pb-24"
-      style={{ "--mx": "70%", "--my": "30%", "--glow": "0" } as React.CSSProperties}
+      style={
+        { "--mx": "70%", "--my": "30%", "--glow": "0" } as React.CSSProperties
+      }
     >
       <div aria-hidden="true" className="halftone -z-10">
         <div className="halftone-blob -end-[12%] -top-[18%] h-[70%] w-[62%] opacity-90" />
         <div
           className="halftone-blob -start-[18%] bottom-[-22%] h-[62%] w-[58%] opacity-75"
-          style={{ animationDuration: "23s", animationDirection: "alternate-reverse" }}
+          style={{
+            animationDuration: "23s",
+            animationDirection: "alternate-reverse",
+          }}
         />
         <div
           className="absolute size-[30rem] -translate-x-1/2 -translate-y-1/2 rounded-full blur-3xl transition-opacity duration-500"
@@ -88,20 +110,65 @@ export function Hero({ t, lang, reach }: { t: Dict["hero"]; lang: Locale; reach:
             {t.after}
           </span>
         </h1>
-        <p className="mt-8 max-w-xl text-lg text-foreground/85 drop-shadow-[0_1px_12px_rgb(0_0_0)] md:text-xl">
-          {t.sub}
-        </p>
-        <div className="mt-10 flex flex-wrap gap-4">
-          <Link href={`/${lang}/contact`} className="btn btn-gold">
-            {t.cta}
-            <ArrowRight aria-hidden="true" className="size-5 rtl:rotate-180" />
-          </Link>
-          <Link href={`/${lang}/services`} className="btn btn-line bg-ink/60 backdrop-blur-sm">
-            {t.cta2}
+        <div className="mt-8 grid gap-12 lg:grid-cols-[minmax(0,1fr)_24rem] lg:items-end">
+          <div>
+            <p className="max-w-xl text-lg text-foreground/85 drop-shadow-[0_1px_12px_rgb(0_0_0)] md:text-xl">
+              {t.sub}
+            </p>
+            <div className="mt-10 flex flex-wrap gap-4">
+              <Link href={`/${lang}/contact`} className="btn btn-gold">
+                {t.cta}
+                <ArrowRight
+                  aria-hidden="true"
+                  className="size-5 rtl:rotate-180"
+                />
+              </Link>
+              <Link
+                href={`/${lang}/services`}
+                className="btn btn-line bg-ink/60 backdrop-blur-sm"
+              >
+                {t.cta2}
+              </Link>
+            </div>
+            <ReplyNote
+              t={reach}
+              className="mt-5 text-foreground/80 drop-shadow-[0_1px_12px_rgb(0_0_0)]"
+            />
+          </div>
+
+          <Link
+            href={`/${lang}/riyadh/event-management-company#spotlight`}
+            className="group block max-w-md overflow-hidden rounded-2xl border border-gold/60 bg-ink/80 shadow-2xl backdrop-blur-sm transition hover:border-gold"
+          >
+            <video
+              ref={demoRef}
+              className="block aspect-[960/470] w-full bg-black"
+              src="/videos/event-accreditation-hero-loop.mp4"
+              poster="/videos/event-accreditation-hero-loop.jpg"
+              muted
+              loop
+              playsInline
+              preload="none"
+              aria-label={t.demo.label}
+            />
+            <span className="block p-4">
+              <span className="block text-xs font-bold uppercase tracking-wider text-gold">
+                {t.demo.eyebrow}
+              </span>
+              <span className="mt-1 block font-heading font-bold leading-snug">
+                {t.demo.title}
+              </span>
+              <span className="mt-2 inline-flex items-center gap-2 text-sm font-semibold text-gold">
+                {t.demo.cta}
+                <ArrowRight
+                  aria-hidden="true"
+                  className="size-4 transition group-hover:translate-x-1 rtl:rotate-180 rtl:group-hover:-translate-x-1"
+                />
+              </span>
+            </span>
           </Link>
         </div>
-        <ReplyNote t={reach} className="mt-5 text-foreground/80 drop-shadow-[0_1px_12px_rgb(0_0_0)]" />
       </div>
     </section>
-  )
+  );
 }
