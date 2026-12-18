@@ -50,15 +50,13 @@ export const offers: Offer[] = [
     product: "corporate-gifts",
     en: {
       title: "Custom vacuum flask gift set",
-      badge: "From 500 sets",
       alt: "Vacuum flask gift set with two steel cups and a matching printed gift box, shown in four Arabian designs with camels, palms and mosques",
-      text: "One vacuum flask, two 80 ml cups and a printed gift box, all in a matching design. The flask is double-wall with a 304 stainless steel inside and comes in 700 ml, 1000 ml or 1200 ml. Choose one of four designs or have the set printed with your own artwork and logo. Minimum order 500 sets per design. Message us for a price.",
+      text: "One vacuum flask, two 80 ml cups and a printed gift box, all in a matching design. The flask is double-wall with a 304 stainless steel inside and comes in 700 ml, 1000 ml or 1200 ml. Choose one of four designs or have the set printed with your own artwork and logo. Message us for a price.",
     },
     ar: {
       title: "طقم هدايا ترمس بطباعة مخصصة",
-      badge: "ابتداءً من 500 طقم",
       alt: "طقم هدايا ترمس مع كوبين من الستيل وعلبة هدايا مطبوعة بنفس التصميم، بأربعة تصاميم عربية فيها جمال ونخيل ومساجد",
-      text: "ترمس وكوبان سعة 80 مل وعلبة هدايا مطبوعة، كلها بتصميم واحد متناسق. الترمس بجدار مزدوج ومن الداخل ستانلس ستيل 304، ومتوفر بسعة 700 أو 1000 أو 1200 مل. اختر أحد التصاميم الأربعة أو نطبع الطقم بتصميمك وشعار شركتك. أقل كمية 500 طقم لكل تصميم. راسلنا لمعرفة السعر.",
+      text: "ترمس وكوبان سعة 80 مل وعلبة هدايا مطبوعة، كلها بتصميم واحد متناسق. الترمس بجدار مزدوج ومن الداخل ستانلس ستيل 304، ومتوفر بسعة 700 أو 1000 أو 1200 مل. اختر أحد التصاميم الأربعة أو نطبع الطقم بتصميمك وشعار شركتك. راسلنا لمعرفة السعر.",
     },
   },
   {
