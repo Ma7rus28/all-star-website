@@ -2,6 +2,8 @@
 
 import { Analytics } from "@vercel/analytics/next"
 import Link from "next/link"
+import Script from "next/script"
+import { ADS_ID } from "@/lib/ads"
 import { useEffect, useState, useSyncExternalStore } from "react"
 import type { Dict } from "@/content"
 import type { Locale } from "@/lib/i18n"
@@ -56,7 +58,10 @@ export const hasAnalyticsConsent = () => {
   }
 }
 
-/** Vercel Web Analytics, loaded only after the visitor opts in to analytics. */
+/**
+ * Vercel Web Analytics and the Google tag (Google Ads conversion measurement),
+ * both loaded only after the visitor opts in to optional cookies.
+ */
 export function ConsentedAnalytics() {
   const stored = useSyncExternalStore(subscribe, read, () => null)
   let allowed = false
@@ -65,7 +70,16 @@ export function ConsentedAnalytics() {
   } catch {
     allowed = false
   }
-  return allowed ? <Analytics /> : null
+  if (!allowed) return null
+  return (
+    <>
+      <Analytics />
+      <Script src={`https://www.googletagmanager.com/gtag/js?id=${ADS_ID}`} strategy="afterInteractive" />
+      <Script id="google-tag" strategy="afterInteractive">
+        {`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}window.gtag=gtag;gtag('js',new Date());gtag('config','${ADS_ID}');`}
+      </Script>
+    </>
+  )
 }
 
 export function CookieSettingsButton({

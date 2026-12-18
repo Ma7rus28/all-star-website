@@ -2,6 +2,7 @@
 
 import { track } from "@vercel/analytics"
 import { useEffect } from "react"
+import { adsConversion } from "@/lib/ads"
 
 /**
  * Counts the clicks that lead to an order: WhatsApp, phone calls and quote buttons.
@@ -27,6 +28,7 @@ export function ClickTracker() {
         a.dataset.track ??
         (a.closest("[data-site-header]") ? "header" : a.closest("footer") ? "footer" : a.closest("#catalogue") ? "catalogue" : a.classList.contains("wa-bounce") ? "floating button" : "page")
       track(event, { page: window.location.pathname, placement })
+      if (event === "WhatsApp click") adsConversion("whatsapp")
     }
     document.addEventListener("click", onClick, { capture: true })
     return () => document.removeEventListener("click", onClick, { capture: true })

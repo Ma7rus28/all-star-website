@@ -1,6 +1,7 @@
 import type { Locale } from "@/lib/i18n"
 import { moreExtras } from "@/content/product-faqs-more"
 import { indexExtras } from "@/content/product-faqs-index"
+import { gscExtras } from "@/content/product-faqs-gsc"
 
 // Extra text and FAQs for product pages that already show up in Google near page 1
 // (Search Console, 28 days to 2026-12-01). Written around those searches:
@@ -97,4 +98,4 @@ const baseExtras: Record<string, Record<Locale, ProductExtra>> = {
   },
 }
 
-export const productExtras: Record<string, Record<Locale, ProductExtra>> = { ...baseExtras, ...moreExtras, ...indexExtras }
+export const productExtras: Record<string, Record<Locale, ProductExtra>> = { ...baseExtras, ...moreExtras, ...indexExtras, ...gscExtras }

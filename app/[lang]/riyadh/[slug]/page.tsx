@@ -220,12 +220,21 @@ export default async function RiyadhLanding({ params }: PageProps<"/[lang]/riyad
             {c.servicesTitle}
           </h2>
           <ul className="mt-6 grid gap-3">
-            {c.services.map((s) => (
-              <li key={s} className="flex gap-3">
-                <Check aria-hidden="true" className="mt-1 size-5 shrink-0 text-gold" />
-                {s}
-              </li>
-            ))}
+            {c.services.map((s, i) => {
+              const link = landing.serviceLinks?.[i]
+              return (
+                <li key={s} className="flex gap-3">
+                  <Check aria-hidden="true" className="mt-1 size-5 shrink-0 text-gold" />
+                  {link ? (
+                    <Link href={`/${lang}/products/${link}`} className="underline decoration-gold/50 underline-offset-4 hover:text-gold">
+                      {s}
+                    </Link>
+                  ) : (
+                    s
+                  )}
+                </li>
+              )
+            })}
           </ul>
         </section>
         <section aria-labelledby="why" className="rounded-3xl border border-border bg-card p-6 md:p-10">

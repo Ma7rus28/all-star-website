@@ -36,6 +36,8 @@ export type Landing = {
   pillar: "events" | "exhibitions" | "advertising"
   /** Catalogue categories linked from this page. */
   productCats: Product["cat"][]
+  /** Product page for each line of `services` (same order, null for none), so the list links to them. */
+  serviceLinks?: (string | null)[]
   /** Hand-picked product slugs to list instead of whole categories (pages for one kind of event). */
   productSlugs?: string[]
   quoteService: "event" | "stand" | "advertising"
@@ -242,6 +244,16 @@ export const landings: Landing[] = [
     slug: "advertising-signage-printing",
     pillar: "advertising",
     productCats: ["signage", "outdoor", "print", "services"],
+    serviceLinks: [
+      "3d-led-letter-signage",
+      "light-box-signage",
+      "large-format-banner-printing",
+      "building-wraps-hoarding-graphics",
+      "vehicle-wrapping-fleet-branding",
+      "flags-pole-banners",
+      "wayfinding-safety-signage",
+      "business-cards-stationery-printing",
+    ],
     quoteService: "advertising",
     en: {
       title: "Advertising Agency & Signage Company in Riyadh",

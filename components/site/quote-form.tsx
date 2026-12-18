@@ -2,6 +2,7 @@
 
 import Link from "next/link"
 import { track } from "@vercel/analytics"
+import { adsConversion } from "@/lib/ads"
 import { useEffect, useRef, useState } from "react"
 import type { Dict } from "@/content"
 import type { Locale } from "@/lib/i18n"
@@ -65,6 +66,7 @@ export function QuoteForm({ t, lang }: { t: Dict["form"]; lang: Locale }) {
       if (res.ok) {
         setState("done")
         track("Quote form sent", { service: data.service })
+        adsConversion("quoteForm")
         form.reset()
       } else if (res.status === 503) {
         // No delivery service is connected: hand the visitor a ready-to-send message instead.
@@ -84,6 +86,7 @@ export function QuoteForm({ t, lang }: { t: Dict["form"]; lang: Locale }) {
         )
         setState("manual")
         track("Quote form sent", { service: data.service, delivery: "WhatsApp fallback" })
+        adsConversion("quoteForm")
       } else {
         setState("failed")
       }
