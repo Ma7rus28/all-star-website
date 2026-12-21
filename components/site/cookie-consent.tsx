@@ -4,7 +4,7 @@ import { Analytics } from "@vercel/analytics/next"
 import Link from "next/link"
 import Script from "next/script"
 import { ADS_ID } from "@/lib/ads"
-import { useEffect, useState, useSyncExternalStore } from "react"
+import { useEffect, useRef, useState, useSyncExternalStore } from "react"
 import type { Dict } from "@/content"
 import type { Locale } from "@/lib/i18n"
 import {
@@ -105,6 +105,25 @@ export function CookieConsent({ lang, t }: { lang: Locale; t: Dict["cookie"] }) 
   const stored = useSyncExternalStore(subscribe, read, () => "ssr")
   const [prefsOpen, setPrefsOpen] = useState(false)
   const [analytics, setAnalytics] = useState(false)
+  const bannerRef = useRef<HTMLElement>(null)
+  const showBanner = stored === null && !prefsOpen
+
+  // While the banner is open, publish the space it takes at the bottom of the screen
+  // (its height plus its 0.75rem bottom offset) so the floating WhatsApp button can sit
+  // above it instead of being hidden under it on phones.
+  useEffect(() => {
+    const el = bannerRef.current
+    if (!showBanner || !el) return
+    const root = document.documentElement
+    const update = () => root.style.setProperty("--consent-space", `${el.offsetHeight + 12}px`)
+    update()
+    const observer = new ResizeObserver(update)
+    observer.observe(el)
+    return () => {
+      observer.disconnect()
+      root.style.removeProperty("--consent-space")
+    }
+  }, [showBanner])
 
   useEffect(() => {
     const open = () => {
@@ -122,8 +141,9 @@ export function CookieConsent({ lang, t }: { lang: Locale; t: Dict["cookie"] }) 
 
   return (
     <>
-      {stored === null && !prefsOpen && (
+      {showBanner && (
         <section
+          ref={bannerRef}
           aria-label={t.title}
           className="fixed inset-x-3 bottom-3 z-50 mx-auto max-w-3xl rounded-2xl border border-border bg-card p-5 shadow-2xl shadow-black/60 md:p-6"
         >
