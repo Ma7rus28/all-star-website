@@ -77,11 +77,11 @@ export function DataRequestForm({
       </fieldset>
 
       <Field id="d-email" label={t.email} required hint={t.emailHint} error={err("email")}>
-        <Input id="d-email" name="email" type="email" inputMode="email" autoComplete="email" dir="ltr" required aria-invalid={!!err("email")} aria-describedby={describedBy("d-email", t.emailHint, err("email"))} className="field" />
+        <Input id="d-email" placeholder=" " name="email" type="email" inputMode="email" autoComplete="email" dir="ltr" required aria-invalid={!!err("email")} aria-describedby={describedBy("d-email", t.emailHint, err("email"))} className="field" />
       </Field>
 
       <Field id="d-details" label={t.details} optionalText={optional}>
-        <Textarea id="d-details" name="details" rows={4} className="min-h-28 text-base" />
+        <Textarea id="d-details" placeholder=" " name="details" rows={4} className="min-h-28 text-base" />
       </Field>
 
       <Honeypot label={honeypot} />

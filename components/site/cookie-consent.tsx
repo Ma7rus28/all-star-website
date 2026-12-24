@@ -14,6 +14,7 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog"
+import { usePresence } from "@/lib/presence"
 import { Switch } from "@/components/ui/switch"
 
 const KEY = "asp-consent"
@@ -107,6 +108,7 @@ export function CookieConsent({ lang, t }: { lang: Locale; t: Dict["cookie"] }) 
   const [analytics, setAnalytics] = useState(false)
   const bannerRef = useRef<HTMLElement>(null)
   const showBanner = stored === null && !prefsOpen
+  const banner = usePresence(showBanner)
 
   // While the banner is open, publish the space it takes at the bottom of the screen
   // (its height plus its 0.75rem bottom offset) so the floating WhatsApp button can sit
@@ -141,11 +143,12 @@ export function CookieConsent({ lang, t }: { lang: Locale; t: Dict["cookie"] }) 
 
   return (
     <>
-      {showBanner && (
+      {banner.mounted && (
         <section
+          {...banner.props}
           ref={bannerRef}
           aria-label={t.title}
-          className="fixed inset-x-3 bottom-3 z-50 mx-auto max-w-3xl rounded-2xl border border-border bg-card p-5 shadow-2xl shadow-black/60 md:p-6"
+          className="sheet-spring fixed inset-x-3 bottom-3 z-50 mx-auto max-w-3xl rounded-2xl border border-border bg-card p-5 shadow-2xl shadow-black/60 md:p-6"
         >
           <h2 className="font-heading text-lg font-bold">{t.title}</h2>
           <p className="mt-2 text-[0.9375rem] text-muted-foreground">

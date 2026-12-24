@@ -8,7 +8,9 @@ import { SparkMark, Wordmark } from "./illustrations"
 import { LangSwitch } from "./lang-switch"
 import { MobileNav } from "./mobile-nav"
 import { SiteSearch } from "./site-search"
-import { CatalogueMenu, type CatalogueLink } from "./catalogue-menu"
+import type { CatalogueLink } from "./catalogue-menu"
+import { DesktopNav } from "./desktop-nav"
+import { HeaderCompact } from "./header-compact"
 
 export const navLinks = (lang: Locale, t: Dict["nav"]) => [
   { href: `/${lang}/services`, label: t.services },
@@ -24,7 +26,7 @@ export function Logo({ lang, label }: { lang: Locale; label: string }) {
     <Link
       href={`/${lang}`}
       aria-label={label}
-      className="group inline-flex min-h-11 items-start gap-1.5 whitespace-nowrap"
+      className="site-logo group inline-flex min-h-11 items-start gap-1.5 whitespace-nowrap"
     >
       {lang === "ar" ? (
         <span aria-hidden="true" className="self-center font-heading text-2xl leading-none font-bold">
@@ -61,28 +63,10 @@ export function Header({
     .map((c) => ({ href: `/${lang}#catalogue-${c.id}`, label: c.label }))
   return (
     <header data-site-header className="fixed inset-x-0 top-0 z-40 border-b border-border bg-ink/75 backdrop-blur-md">
-      <div className="wrap flex h-18 items-center justify-between gap-2 sm:gap-3">
+      <HeaderCompact />
+      <div className="site-bar wrap flex h-18 items-center justify-between gap-2 sm:gap-3">
         <Logo lang={lang} label={t.home} />
-        <nav aria-label={t.primary} className="hidden xl:block">
-          <ul className="flex items-center gap-1">
-            {links.map((l) => (
-              <li key={l.href}>
-                {l.href === catalogueHref ? (
-                  <CatalogueMenu label={l.label} items={catLinks} />
-                ) : (
-                  <Link
-                    href={l.href}
-                    className={`inline-flex min-h-11 items-center rounded-full px-3.5 text-[0.9375rem] font-medium whitespace-nowrap transition-colors hover:bg-white/10 hover:text-foreground ${
-                      l.href.endsWith("/offers") ? "text-gold" : "text-muted-foreground"
-                    }`}
-                  >
-                    {l.label}
-                  </Link>
-                )}
-              </li>
-            ))}
-          </ul>
-        </nav>
+        <DesktopNav label={t.primary} links={links} catalogueHref={catalogueHref} catLinks={catLinks} />
         <div className="flex items-center gap-1 sm:gap-2">
           <SiteSearch t={search} index={searchIndex} />
           <LangSwitch key={lang} lang={lang} label={t.switchLabel} />

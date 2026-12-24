@@ -229,7 +229,7 @@ html[lang="ar"] {
   .reveal {
     opacity: 0;
     transform: translateY(24px);
-    transition: opacity 0.7s cubic-bezier(0.2, 0.7, 0.2, 1), transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+    transition: opacity 0.4s cubic-bezier(0.2, 0.7, 0.2, 1), transform 0.4s cubic-bezier(0.2, 0.7, 0.2, 1);
     transition-delay: var(--d, 0ms);
   }
   .reveal.is-in { opacity: 1; transform: none; }
@@ -469,6 +469,75 @@ html[lang="ar"] {
 .heart-liquid { fill: var(--gold); transform: translate(0, 24px); transition: transform 0.45s ease-in; }
 .heart-btn[aria-pressed="true"] .heart-liquid { transform: translate(12px, -4px); transition: transform 0.9s cubic-bezier(0.3, 0.6, 0.3, 1); }
 @keyframes heart-pop { 35% { scale: 1.22 1.12; } 65% { scale: 0.94 1.03; } }
+
+/* ---- Second set of transitions (2026-12-24). Filter reflow is in use-reflow.ts. ---- */
+
+/* Spotlight border: motion-fx.tsx sets --mx/--my. Two backgrounds, so cards that clip still show it. */
+@property --spot { syntax: "<number>"; inherits: false; initial-value: 0; }
+[data-spot] {
+  background-image:
+    linear-gradient(var(--card), var(--card)),
+    radial-gradient(17rem circle at var(--mx, 50%) var(--my, 0px), rgb(243 220 154 / calc(var(--spot) * 100%)) 25%, transparent),
+    linear-gradient(var(--border), var(--border));
+  background-origin: border-box;
+  background-clip: padding-box, border-box, border-box;
+  border-color: transparent;
+  border-width: 1.5px;
+  transition: --spot 0.3s ease, translate 0.3s ease, box-shadow 0.3s ease;
+}
+@media (hover: hover) and (pointer: fine) { [data-spot]:hover { --spot: 1; } }
+
+/* Bottom sheet: the cookie banner and the saved list spring up, settle, and slide away. */
+.sheet-spring { animation: sheet-in 0.4s cubic-bezier(0.25, 1.25, 0.45, 1) backwards; }
+.sheet-spring[data-leaving] { animation: sheet-out 0.22s ease-in forwards; pointer-events: none; }
+@keyframes sheet-in { from { transform: translateY(calc(100% + 2rem)); } }
+@keyframes sheet-out { to { transform: translateY(calc(100% + 2rem)); } }
+
+/* Floating label: the label rests in the empty field and moves up to its own line. */
+.float-field > label { transform-origin: 0 50%; transition: translate 0.22s cubic-bezier(0.25, 1.1, 0.4, 1), scale 0.22s ease, color 0.22s ease; scale: 0.94; }
+[dir="rtl"] .float-field > label { transform-origin: 100% 50%; }
+.float-field:has(> :is(input, textarea):placeholder-shown:not(:focus, :autofill)) > label {
+  translate: 0.8rem 2.65rem;
+  scale: 1;
+  color: var(--muted-foreground);
+  pointer-events: none;
+}
+.float-field:has(> textarea:placeholder-shown:not(:focus)) > label { translate: 0.8rem 2.1rem; }
+[dir="rtl"] .float-field:has(> input:placeholder-shown:not(:focus, :autofill)) > label { translate: -0.8rem 2.65rem; }
+[dir="rtl"] .float-field:has(> textarea:placeholder-shown:not(:focus)) > label { translate: -0.8rem 2.1rem; }
+
+/* Header that compacts on scroll (header-compact.tsx). */
+.site-bar { transition: height 0.3s cubic-bezier(0.3, 0.9, 0.3, 1); }
+[data-compact] .site-bar { height: 3.5rem; }
+.site-logo { transform-origin: 0 50%; transition: scale 0.3s cubic-bezier(0.3, 0.9, 0.3, 1); }
+[dir="rtl"] .site-logo { transform-origin: 100% 50%; }
+@media (min-width: 40rem) { [data-compact] .site-logo { scale: 0.86; } }
+
+/* Accordion. */
+[data-slot="accordion-content"] { animation-duration: 0.32s; animation-timing-function: cubic-bezier(0.3, 0.9, 0.3, 1); }
+
+/* Counts pop when they change. */
+.badge-pop { display: inline-block; animation: badge-pop 0.36s var(--spring); }
+@keyframes badge-pop { from { scale: 0.4; opacity: 0; } }
+
+/* Underline that slides to the current page in the main menu. */
+.nav-underline {
+  position: absolute;
+  left: 0;
+  bottom: 0.25rem;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--gold);
+  opacity: 0;
+  scale: 0.3 1;
+  pointer-events: none;
+  transition: translate 0.36s cubic-bezier(0.3, 1.1, 0.4, 1), width 0.36s cubic-bezier(0.3, 1.1, 0.4, 1), opacity 0.2s ease, scale 0.3s ease;
+}
+.nav-underline[data-on] { opacity: 1; scale: 1; }
+
+/* Gold highlight sliding between the three service tabs. */
+.glide-pill.is-gold { border-radius: 1rem; background: var(--gold-grad); }
+[data-glide] > [data-active="true"].gold-fill { background-image: none; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

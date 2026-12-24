@@ -6,6 +6,7 @@ import { getDict } from "@/content"
 import { getProduct, products } from "@/content/products"
 import { productExtras } from "@/content/product-faqs"
 import { ProductVisual } from "@/components/site/product-visual"
+import { Reveal } from "@/components/site/reveal"
 import { RelatedProjects } from "@/components/site/related-projects"
 import { CtaBand } from "@/components/site/sections"
 import { hasLocale, locales } from "@/lib/i18n"
@@ -201,8 +202,10 @@ export default async function ProductPage({ params }: PageProps<"/[lang]/product
               {t.catalogue.related}
             </h2>
             <ul className="mt-8 grid gap-4 sm:grid-cols-3">
-              {related.map((p) => (
-                <li key={p.slug} className="group overflow-hidden rounded-2xl border border-border bg-card">
+              {related.map((p, i) => (
+                <li key={p.slug}>
+<Reveal delay={(i % 3) * 70} className="h-full">
+<div data-spot="" className="group h-full overflow-hidden rounded-2xl border border-border bg-card">
                   <Link href={`/${lang}/products/${p.slug}`} className="block">
                     <div className="relative aspect-[4/3] overflow-hidden bg-muted">
                       <ProductVisual
@@ -222,7 +225,9 @@ export default async function ProductPage({ params }: PageProps<"/[lang]/product
                       <p className="mt-2 text-[0.9375rem] text-muted-foreground">{p[lang].card}</p>
                     </div>
                   </Link>
-                </li>
+                </div>
+</Reveal>
+</li>
               ))}
             </ul>
           </div>

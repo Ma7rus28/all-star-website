@@ -60,7 +60,7 @@ export function Process({ t }: { t: Dict["process"] }) {
         <ol className="mt-14 grid gap-px overflow-hidden rounded-3xl border border-border bg-border md:grid-cols-5">
           {t.steps.map((s, i) => (
             <li key={s.t} className="group bg-card p-6 transition-colors duration-300 hover:bg-secondary md:p-7">
-              <Reveal delay={i * 90}>
+              <Reveal delay={i * 70}>
                 <span aria-hidden="true" className="font-heading text-5xl font-extrabold text-gold/40 transition-colors group-hover:text-gold">
                   {i + 1}
                 </span>
@@ -87,13 +87,15 @@ export function Pricing({ t }: { t: Dict["pricing"] }) {
             const Icon = pricingIcons[i]
             return (
               <li key={p.t}>
-                <Reveal delay={i * 80} className="flex h-full gap-5 rounded-2xl border border-border bg-card p-6 md:p-8">
+                <Reveal delay={(i % 2) * 70} className="h-full">
+                  <div data-spot="" className="flex h-full gap-5 rounded-2xl border border-border bg-card p-6 md:p-8">
                   <span className="grid size-12 shrink-0 place-items-center rounded-full gold-fill">
                     <Icon aria-hidden="true" className="size-5" />
                   </span>
                   <div>
                     <h3 className="font-heading text-xl font-bold">{p.t}</h3>
                     <p className="mt-2 text-muted-foreground">{p.d}</p>
+                  </div>
                   </div>
                 </Reveal>
               </li>

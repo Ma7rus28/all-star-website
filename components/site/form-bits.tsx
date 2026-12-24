@@ -23,7 +23,7 @@ export function Field({
   children: ReactNode
 }) {
   return (
-    <div className="grid gap-2">
+    <div className="float-field grid gap-2">
       <Label htmlFor={id} className="text-[0.9375rem] font-semibold">
         {label}
         {required ? (

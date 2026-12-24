@@ -19,7 +19,7 @@ export function WhatsAppButton({ t }: { t: Dict["whatsapp"] }) {
       rel="noopener noreferrer"
       aria-label={t.label}
       title={t.label}
-      className="wa-bounce fixed right-5 bottom-[calc(var(--consent-space,0px)_+_1.25rem)] z-40 grid size-14 place-items-center rounded-full bg-[#25D366] text-white shadow-lg shadow-black/40 transition-transform hover:scale-110 focus-visible:outline-white md:right-7 md:bottom-[calc(var(--consent-space,0px)_+_1.75rem)] md:size-16 lg:bottom-7"
+      className="wa-bounce fixed right-5 bottom-[calc(var(--consent-space,0px)_+_1.25rem)] z-40 grid size-14 place-items-center rounded-full bg-[#25D366] text-white shadow-lg shadow-black/40 transition-[scale,bottom] duration-300 hover:scale-110 focus-visible:outline-white md:right-7 md:bottom-[calc(var(--consent-space,0px)_+_1.75rem)] md:size-16 lg:bottom-7"
     >
       <span aria-hidden="true" className="wa-ring absolute inset-0 rounded-full bg-[#25D366]" />
       <svg viewBox="0 0 24 24" aria-hidden="true" className="relative size-7 md:size-8" fill="currentColor">

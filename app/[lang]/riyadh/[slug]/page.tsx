@@ -7,6 +7,7 @@ import { ArrowRight, Check } from "lucide-react"
 import { getDict } from "@/content"
 import { getLanding, landings } from "@/content/landings"
 import { getProduct, products } from "@/content/products"
+import { Reveal } from "@/components/site/reveal"
 import { RelatedProjects } from "@/components/site/related-projects"
 import { CtaBand } from "@/components/site/sections"
 import { hasLocale, locales } from "@/lib/i18n"
@@ -267,8 +268,9 @@ export default async function RiyadhLanding({ params }: PageProps<"/[lang]/riyad
               {t.riyadh.products}
             </h2>
             <ul className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-              {related.map((p) => (
+              {related.map((p, i) => (
                 <li key={p.slug}>
+<Reveal delay={(i % 4) * 70}>
                   <Link
                     href={`/${lang}/products/${p.slug}`}
                     className="flex min-h-14 items-center justify-between gap-3 rounded-xl border border-border bg-card px-4 py-3 font-semibold hover:border-gold"
@@ -276,7 +278,8 @@ export default async function RiyadhLanding({ params }: PageProps<"/[lang]/riyad
                     {p[lang].name}
                     <ArrowRight aria-hidden="true" className="size-4 shrink-0 text-gold rtl:rotate-180" />
                   </Link>
-                </li>
+                </Reveal>
+</li>
               ))}
             </ul>
           </div>
@@ -290,8 +293,9 @@ export default async function RiyadhLanding({ params }: PageProps<"/[lang]/riyad
               {t.riyadh.related}
             </h2>
             <ul className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-              {siblings.map((l) => (
+              {siblings.map((l, i) => (
                 <li key={l.slug}>
+<Reveal delay={(i % 3) * 70}>
                   <Link
                     href={`/${lang}/riyadh/${l.slug}`}
                     className="flex min-h-14 items-center justify-between gap-3 rounded-xl border border-border bg-card px-4 py-3 font-semibold hover:border-gold"
@@ -299,7 +303,8 @@ export default async function RiyadhLanding({ params }: PageProps<"/[lang]/riyad
                     {l[lang].h1}
                     <ArrowRight aria-hidden="true" className="size-4 shrink-0 text-gold rtl:rotate-180" />
                   </Link>
-                </li>
+                </Reveal>
+</li>
               ))}
             </ul>
           </div>

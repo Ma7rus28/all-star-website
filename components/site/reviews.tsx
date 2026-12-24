@@ -25,7 +25,8 @@ export function Reviews({ t, lang }: { t: Dict["reviews"]; lang: Locale }) {
         <ul className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {reviews.map((r, i) => (
             <li key={r.en.text}>
-              <Reveal delay={i * 80} className="flex h-full flex-col rounded-2xl border border-border bg-card p-6">
+              <Reveal delay={(i % 3) * 70} className="h-full">
+                <div data-spot="" className="flex h-full flex-col rounded-2xl border border-border bg-card p-6">
                 <Stars label={t.stars} />
                 <blockquote className="mt-4 flex-1 text-[0.9375rem]">
                   <p>{lang === "ar" ? `«${r.ar.text}»` : `“${r.en.text}”`}</p>
@@ -33,6 +34,7 @@ export function Reviews({ t, lang }: { t: Dict["reviews"]; lang: Locale }) {
                 <p className="mt-5 text-sm">
                   <span className="text-muted-foreground">{r[lang].service}</span>
                 </p>
+                </div>
               </Reveal>
             </li>
           ))}

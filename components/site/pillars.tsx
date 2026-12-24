@@ -8,6 +8,7 @@ import type { Dict } from "@/content"
 import type { Locale } from "@/lib/i18n"
 import { pillarPhotos } from "@/lib/photos"
 import { cn } from "@/lib/utils"
+import { GlidePill } from "./glide-pill"
 import { artById } from "./illustrations"
 
 const quoteParam: Record<string, string> = {
@@ -40,7 +41,8 @@ export function Pillars({ t, lang }: { t: Dict["pillars"]; lang: Locale }) {
 
   return (
     <div className="mt-12 grid gap-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-12">
-      <div role="tablist" aria-label={t.tablist} aria-orientation="vertical" className="grid content-start gap-3">
+      <div role="tablist" aria-label={t.tablist} aria-orientation="vertical" className="relative grid content-start gap-3">
+        <GlidePill active={item.id} className="is-gold" />
         {t.items.map((it, i) => {
           const selected = i === active
           return (
@@ -50,6 +52,7 @@ export function Pillars({ t, lang }: { t: Dict["pillars"]; lang: Locale }) {
                 tabs.current[i] = el
               }}
               role="tab"
+              data-active={selected}
               type="button"
               id={`pillar-tab-${it.id}`}
               aria-selected={selected}

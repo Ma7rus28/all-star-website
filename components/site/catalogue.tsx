@@ -5,12 +5,14 @@ import { useEffect, useState } from "react"
 import type { Dict } from "@/content"
 import type { Product } from "@/content/products"
 import { catIcons, ProductVisual } from "@/components/site/product-visual"
+import { useReflow } from "./use-reflow"
 import { GlidePill } from "@/components/site/glide-pill"
 import { HoldButton } from "@/components/site/hold-button"
 import { SaveHeart } from "@/components/site/save-heart"
 import type { Locale } from "@/lib/i18n"
 import { clearSaved, toggleSaved, useSaved } from "@/lib/saved"
 import { isSet, site, waHref } from "@/lib/site"
+import { usePresence } from "@/lib/presence"
 import { cn } from "@/lib/utils"
 
 export type CatalogueItem = {
@@ -37,8 +39,14 @@ export function Catalogue({
   pageBase: string
 }) {
   const [filter, setFilter] = useState("all")
+  const { list, ghosts, capture } = useReflow(filter)
+  const pick = (id: string) => {
+    capture()
+    setFilter(id)
+  }
   const saved = useSaved()
   const savedItems = all.filter((i) => saved.includes(i.slug))
+  const savedBar = usePresence(savedItems.length > 0)
 
   // The header's Catalogue dropdown links to `#catalogue-<filter id>`: select that filter and scroll here.
   // "instant" overrides the site's CSS smooth scrolling, which images loading above can cut short.
@@ -73,7 +81,7 @@ export function Catalogue({
             type="button"
             aria-pressed={filter === f.id}
             data-active={filter === f.id}
-            onClick={() => setFilter(f.id)}
+            onClick={() => pick(f.id)}
             className={cn(
               "min-h-11 rounded-full border px-5 text-[0.9375rem] font-semibold transition-colors",
               filter === f.id
@@ -85,16 +93,18 @@ export function Catalogue({
           </button>
         ))}
       </div>
-      <p className="mt-4 text-sm text-muted-foreground" aria-live="polite">
-        {items.length} {t.count}
+      <p className="mt-4 text-sm text-muted-foreground" aria-live="polite" aria-atomic="true">
+        <span key={items.length} className="badge-pop">{items.length}</span> {t.count}
       </p>
-      <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="relative mt-6">
+      <ul ref={list} className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {items.map((item) => {
           const Icon = catIcons[item.cat]
           return (
             <li
               key={item.slug}
               data-tilt=""
+              data-spot=""
               className="group flex flex-col overflow-hidden rounded-2xl border border-border bg-card transition-[translate,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-black/15"
               style={{ animation: "word-in 0.4s ease-out" }}
             >
@@ -157,12 +167,14 @@ export function Catalogue({
           )
         })}
       </ul>
+      <div ref={ghosts} aria-hidden="true" inert className="pointer-events-none absolute inset-0" />
+      </div>
       {/* Sticks to the bottom of the screen while the catalogue is in view, clear of the WhatsApp button
           (always at the right) and the cookie banner. Placed after the list so saving never moves the cards. */}
-      {savedItems.length > 0 && (
-        <div className="sticky bottom-[calc(var(--consent-space,0px)_+_1.25rem)] z-30 mt-6 mr-18 grid w-fit grid-cols-[auto_auto] items-center gap-x-4 gap-y-2 sm:grid-cols-[auto_auto_auto] rounded-3xl border border-gold/50 bg-ink/95 py-2.5 ps-5 pe-2.5 shadow-xl shadow-black/50">
-          <p className="font-semibold" aria-live="polite">
-            {t.saved}: {savedItems.length}
+      {savedBar.mounted && (
+        <div {...savedBar.props} className="sheet-spring sticky bottom-[calc(var(--consent-space,0px)_+_1.25rem)] z-30 mt-6 mr-18 grid w-fit grid-cols-[auto_auto] items-center gap-x-4 gap-y-2 sm:grid-cols-[auto_auto_auto] rounded-3xl border border-gold/50 bg-ink/95 py-2.5 ps-5 pe-2.5 shadow-xl shadow-black/50">
+          <p className="font-semibold" aria-live="polite" aria-atomic="true">
+            {t.saved}: <span key={savedItems.length} className="badge-pop">{savedItems.length}</span>
           </p>
           <a
             href={

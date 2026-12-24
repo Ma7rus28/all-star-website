@@ -7,6 +7,7 @@ import { getDict } from "@/content"
 import { getIndustry, industries } from "@/content/industries"
 import { getProduct } from "@/content/products"
 import { ProductVisual } from "@/components/site/product-visual"
+import { Reveal } from "@/components/site/reveal"
 import { RelatedProjects } from "@/components/site/related-projects"
 import { CtaBand } from "@/components/site/sections"
 import { hasLocale, locales } from "@/lib/i18n"
@@ -118,8 +119,10 @@ export default async function IndustryPage({ params }: PageProps<"/[lang]/indust
             {t.industries.products}
           </h2>
           <ul className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {items.map((p) => (
-              <li key={p.slug} className="group overflow-hidden rounded-2xl border border-border bg-card">
+            {items.map((p, i) => (
+              <li key={p.slug}>
+<Reveal delay={(i % 3) * 70} className="h-full">
+<div data-spot="" className="group h-full overflow-hidden rounded-2xl border border-border bg-card">
                 <Link href={`/${lang}/products/${p.slug}`} className="block">
                   <div className="relative aspect-[4/3] overflow-hidden bg-muted">
                     <ProductVisual
@@ -135,7 +138,9 @@ export default async function IndustryPage({ params }: PageProps<"/[lang]/indust
                     <p className="mt-2 text-muted-foreground">{p[lang].card}</p>
                   </div>
                 </Link>
-              </li>
+              </div>
+</Reveal>
+</li>
             ))}
           </ul>
         </div>

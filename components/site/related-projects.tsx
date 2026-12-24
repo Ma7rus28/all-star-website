@@ -3,6 +3,7 @@ import Link from "next/link"
 import { ArrowRight, MapPin } from "lucide-react"
 import type { Dict } from "@/content"
 import { isPanoramic, projectsFor } from "@/content/projects"
+import { Reveal } from "./reveal"
 import type { Locale } from "@/lib/i18n"
 
 /** Real jobs behind a service or product page, linking to their cards on the Projects page. */
@@ -24,10 +25,12 @@ export function RelatedProjects({
           {t.related}
         </h2>
         <ul className={`mt-8 grid gap-6 ${items.length > 1 ? "md:grid-cols-2" : "max-w-2xl"}`}>
-          {items.map(({ slug, media, ...p }) => {
+          {items.map(({ slug, media, ...p }, i) => {
             const c = p[lang]
             return (
-              <li key={slug} className="group overflow-hidden rounded-2xl border border-border bg-card">
+              <li key={slug}>
+<Reveal delay={(i % 2) * 70} className="h-full">
+<div data-spot="" className="group h-full overflow-hidden rounded-2xl border border-border bg-card">
                 <Link href={`/${lang}/projects#${slug}`} className="block">
                   <div
                     className="relative overflow-hidden bg-black"
@@ -56,7 +59,9 @@ export function RelatedProjects({
                     </p>
                   </div>
                 </Link>
-              </li>
+              </div>
+</Reveal>
+</li>
             )
           })}
         </ul>

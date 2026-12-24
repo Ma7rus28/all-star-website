@@ -8,6 +8,7 @@ const clamp = (v: number, max: number) => Math.max(-max, Math.min(max, v))
  * Pointer and scroll effects for server-rendered markup, from one place:
  * - magnetic gold buttons inside <main> lean towards a nearby mouse (`translate`)
  * - `[data-tilt]` cards rotate with how fast the mouse crosses them (`rotate`)
+ * - `[data-spot]` cards get the mouse position for the light on their border (`--mx`, `--my`)
  * - `[data-lean]` strips skew with how fast the page scrolls (`transform`)
  * Each writes its own CSS property, so hover, press and entrance effects keep working.
  * Nothing runs for visitors who asked for reduced motion.
@@ -70,6 +71,13 @@ export function MotionFx() {
         px = e.clientX
         py = e.clientY
         frame ||= requestAnimationFrame(magnet)
+
+        const spot = (e.target as Element | null)?.closest?.<HTMLElement>("[data-spot]")
+        if (spot) {
+          const r = spot.getBoundingClientRect()
+          spot.style.setProperty("--mx", `${(px - r.left).toFixed(0)}px`)
+          spot.style.setProperty("--my", `${(py - r.top).toFixed(0)}px`)
+        }
 
         const over = (e.target as Element | null)?.closest?.<HTMLElement>("[data-tilt]") ?? null
         if (over !== card) {

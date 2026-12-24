@@ -126,16 +126,16 @@ export function QuoteForm({ t, lang }: { t: Dict["form"]; lang: Locale }) {
 
       <div className="grid gap-6 sm:grid-cols-2">
         <Field id="q-name" label={t.name} required error={err("name")}>
-          <Input id="q-name" name="name" autoComplete="name" required aria-invalid={!!err("name")} aria-describedby={describedBy("q-name", undefined, err("name"))} className="field" />
+          <Input id="q-name" placeholder=" " name="name" autoComplete="name" required aria-invalid={!!err("name")} aria-describedby={describedBy("q-name", undefined, err("name"))} className="field" />
         </Field>
         <Field id="q-company" label={t.company} optionalText={t.optional}>
-          <Input id="q-company" name="company" autoComplete="organization" className="field" />
+          <Input id="q-company" placeholder=" " name="company" autoComplete="organization" className="field" />
         </Field>
         <Field id="q-email" label={t.email} required error={err("email")}>
-          <Input id="q-email" name="email" type="email" inputMode="email" autoComplete="email" dir="ltr" required aria-invalid={!!err("email")} aria-describedby={describedBy("q-email", undefined, err("email"))} className="field" />
+          <Input id="q-email" placeholder=" " name="email" type="email" inputMode="email" autoComplete="email" dir="ltr" required aria-invalid={!!err("email")} aria-describedby={describedBy("q-email", undefined, err("email"))} className="field" />
         </Field>
         <Field id="q-phone" label={t.phone} optionalText={t.optional}>
-          <Input id="q-phone" name="phone" type="tel" inputMode="tel" autoComplete="tel" dir="ltr" className="field" />
+          <Input id="q-phone" placeholder=" " name="phone" type="tel" inputMode="tel" autoComplete="tel" dir="ltr" className="field" />
         </Field>
         <Field id="q-service" label={t.service} required error={err("service")}>
           <select ref={serviceRef} id="q-service" name="service" required defaultValue="" aria-invalid={!!err("service")} aria-describedby={describedBy("q-service", undefined, err("service"))} className={selectClass}>
@@ -150,7 +150,7 @@ export function QuoteForm({ t, lang }: { t: Dict["form"]; lang: Locale }) {
           </select>
         </Field>
         <Field id="q-city" label={t.city} optionalText={t.optional}>
-          <Input id="q-city" name="city" autoComplete="address-level2" className="field" />
+          <Input id="q-city" placeholder=" " name="city" autoComplete="address-level2" className="field" />
         </Field>
         <Field id="q-date" label={t.date} optionalText={t.optional}>
           <Input id="q-date" name="date" type="date" className="field" />
@@ -158,7 +158,7 @@ export function QuoteForm({ t, lang }: { t: Dict["form"]; lang: Locale }) {
       </div>
 
       <Field id="q-message" label={t.message} required hint={t.messageHint} error={err("message")}>
-        <Textarea ref={messageRef} id="q-message" name="message" rows={6} required aria-invalid={!!err("message")} aria-describedby={describedBy("q-message", t.messageHint, err("message"))} className="min-h-36 text-base" />
+        <Textarea ref={messageRef} id="q-message" placeholder=" " name="message" rows={6} required aria-invalid={!!err("message")} aria-describedby={describedBy("q-message", t.messageHint, err("message"))} className="min-h-36 text-base" />
       </Field>
 
       <div className="grid gap-4">
