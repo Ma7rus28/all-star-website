@@ -633,8 +633,8 @@ export const products: Product[] = [
     en: {
       name: "Acrylic works",
       card: "Acrylic podiums, display cases, menu holders, awards and office signs made to order.",
-      title: "Acrylic Fabrication & Display Works in Riyadh",
-      description: "Acrylic fabrication & display works in Riyadh, Saudi Arabia: laser-cut podiums, display cases, menu holders, trophies, awards and office signs, made to size.",
+      title: "Acrylic Signage, Fabrication & Displays in Riyadh",
+      description: "Acrylic signage and fabrication in Riyadh, Saudi Arabia: office signs, name plates, podiums, display cases, menu holders and awards, laser-cut to size.",
       h1: "Acrylic fabrication and display works",
       intro: "Acrylic is cut, bent, printed and polished in our Riyadh workshop into almost any display item. Tell us what it has to hold and where it will stand, and we make it to measure, wherever you are in Saudi Arabia.",
       features: ["Laser cutting, bending and edge polishing", "Clear, frosted, coloured and mirrored acrylic", "UV printing and engraving on acrylic", "One-off pieces and repeat quantities"],
@@ -643,8 +643,8 @@ export const products: Product[] = [
     ar: {
       name: "أعمال الأكريليك",
       card: "منصات وخزائن عرض وحوامل قوائم ودروع ولوحات مكاتب من الأكريليك حسب الطلب.",
-      title: "أعمال الأكريليك وتصنيع وسائل العرض في الرياض",
-      description: "أعمال الأكريليك وتصنيع وسائل العرض في الرياض: منصات وخزائن عرض وحوامل قوائم وبروشورات ودروع وجوائز ولوحات مكاتب بقص الليزر وبالمقاس، لعملائنا في أنحاء السعودية.",
+      title: "لوحات أكريليك وتصنيع وسائل العرض في الرياض",
+      description: "لوحات أكريليك ووسائل عرض في الرياض: لوحات أسماء ومنصات وخزائن عرض وحوامل قوائم وبروشورات ودروع وجوائز ولوحات مكاتب بقص الليزر وبالمقاس، لعملائنا في أنحاء السعودية.",
       h1: "أعمال الأكريليك ووسائل العرض",
       intro: "نقصّ الأكريليك ونثنيه ونطبع عليه ونلمّعه في ورشتنا بالرياض ليصبح أي وسيلة عرض تقريباً. أخبرنا بما يجب أن يحمله وأين سيوضع، ونصنعه بالمقاس أينما كنت في السعودية.",
       features: ["قص بالليزر وثني وتلميع الحواف", "أكريليك شفاف ومغشّى وملوّن ومرايا", "طباعة UV وحفر على الأكريليك", "قطع مفردة وكميات متكررة"],
@@ -730,6 +730,7 @@ export const products: Product[] = [
     slug: "corporate-gifts",
     cat: "gifts",
     photo: img("gifts.png", true),
+    related: ["ramadan-eid-giveaway-bags"],
     en: {
       name: "Corporate gifts",
       card: "Branded corporate gift sets: notebooks, pens, mugs, bottles and boxed sets with your logo.",
@@ -755,6 +756,7 @@ export const products: Product[] = [
     slug: "event-giveaways-lanyards",
     cat: "gifts",
     photo: img("lanyard.jpg"),
+    related: ["ramadan-eid-giveaway-bags"],
     en: {
       name: "Event giveaways & lanyards",
       card: "Printed lanyards, ID badges, tote bags, T-shirts and caps for events and exhibitions.",
@@ -856,6 +858,7 @@ export const products: Product[] = [
     slug: "custom-bags-caps-mugs",
     cat: "custom",
     photo: img("custom-merch.webp"),
+    related: ["ramadan-eid-giveaway-bags"],
     en: {
       name: "Custom bags, caps & mugs",
       card: "Paper bags, tote and travel bags, caps and mugs printed with your logo or artwork.",

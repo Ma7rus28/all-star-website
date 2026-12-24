@@ -8,6 +8,33 @@ import type { Locale } from "@/lib/i18n"
 // no client names. Facts are taken from each product's own intro, features and uses.
 
 export const indexExtras: Record<string, Record<Locale, ProductExtra>> = {
+  // Chosen from Google Trends for Saudi Arabia, 2026-12-24 (seo/trends-2026-12-24.md).
+  "ramadan-eid-giveaway-bags": {
+    en: {
+      more: [
+        "Start with what goes inside. Dates, sweets, perfume, a candle or a toy each need a different size and strength, so tell us the contents and we suggest a bag or a box that fits. A bag is quick to fill and hand out; a box protects the contents and feels more like a gift.",
+        "One design can run across the whole set: the bag or box, the sticker that closes it and the card inside. Companies usually keep their brand colours with a small Ramadan or Eid greeting, while families often add the family name or the children's names.",
+      ],
+      faq: [
+        { q: "Do you print Ramadan giveaway bags in Riyadh?", a: "Yes. We print paper giveaway bags for Ramadan and Eid in Riyadh with your logo, family name or own design, and deliver across Saudi Arabia." },
+        { q: "Bags or boxes: which is better for giveaways?", a: "Bags suit light items and large numbers because they are quick to fill and hand out. Boxes suit perfume, chocolate and fragile items, and gifts for clients." },
+        { q: "When should I order for Ramadan or Eid?", a: "Order as early as you can, as the weeks before Ramadan and Eid are the busiest. Send us the quantity, the size and the date you need them, and we confirm the timing with your quote." },
+        { q: "Can you design the bag for me?", a: "Yes. Send your logo or the names and the greeting you want, and our designers prepare the artwork in Arabic, English or both for you to approve before printing." },
+      ],
+    },
+    ar: {
+      more: [
+        "ابدأ بما ستضعه في الداخل. التمر والحلويات والعطر والشموع والألعاب يحتاج كل منها إلى مقاس ومتانة مختلفة، فأخبرنا بالمحتوى لنقترح الكيس أو البوكس المناسب. الكيس أسرع في التعبئة والتوزيع، والبوكس يحمي المحتوى ويعطي إحساس الهدية.",
+        "يمكن أن يجمع تصميم واحد الطقم كاملاً: الكيس أو البوكس، والستيكر الذي يغلقه، والبطاقة في داخله. تحتفظ الشركات عادة بألوان هويتها مع تهنئة قصيرة برمضان أو العيد، وتضيف العائلات غالباً اسم العائلة أو أسماء الأطفال.",
+      ],
+      faq: [
+        { q: "هل تطبعون أكياس توزيعات رمضان في الرياض؟", a: "نعم. نطبع أكياس توزيعات رمضان والعيد الورقية في الرياض بشعارك أو اسم العائلة أو تصميمك الخاص، ونوصلها إلى أنحاء السعودية." },
+        { q: "أيهما أفضل للتوزيعات: الأكياس أم البوكسات؟", a: "الأكياس تناسب القطع الخفيفة والأعداد الكبيرة لأنها سريعة التعبئة والتوزيع. والبوكسات تناسب العطور والشوكولاتة والقطع القابلة للكسر وهدايا العملاء." },
+        { q: "متى أطلب توزيعات رمضان أو العيد؟", a: "اطلب في أقرب وقت ممكن، فالأسابيع التي تسبق رمضان والعيد هي الأكثر ازدحاماً. أرسل لنا الكمية والمقاس وتاريخ الاستلام، ونؤكد لك الموعد مع عرض السعر." },
+        { q: "هل يمكنكم تصميم الكيس لي؟", a: "نعم. أرسل شعارك أو الأسماء وعبارة التهنئة التي تريدها، ويجهّز مصممونا التصميم بالعربية أو الإنجليزية أو باللغتين لتعتمده قبل الطباعة." },
+      ],
+    },
+  },
   "cnc-cutting": {
     en: {
       more: [
