@@ -3,7 +3,6 @@ import { Phone } from "lucide-react"
 import { isSet, site, telHref } from "@/lib/site"
 import type { Dict } from "@/content"
 import type { Locale } from "@/lib/i18n"
-import type { SearchEntry } from "@/lib/search"
 import { SparkMark, Wordmark } from "./illustrations"
 import { LangSwitch } from "./lang-switch"
 import { MobileNav } from "./mobile-nav"
@@ -44,7 +43,6 @@ export function Header({
   lang,
   t,
   search,
-  searchIndex,
   cats,
   reach,
 }: {
@@ -54,7 +52,6 @@ export function Header({
   cats: Dict["catalogue"]["filters"]
   reach: Dict["reach"]
   search: Dict["search"]
-  searchIndex: SearchEntry[]
 }) {
   const links = navLinks(lang, t)
   const catalogueHref = `/${lang}#catalogue`
@@ -68,7 +65,7 @@ export function Header({
         <Logo lang={lang} label={t.home} />
         <DesktopNav label={t.primary} links={links} catalogueHref={catalogueHref} catLinks={catLinks} />
         <div className="flex items-center gap-1 sm:gap-2">
-          <SiteSearch t={search} index={searchIndex} />
+          <SiteSearch key={`search-${lang}`} t={search} lang={lang} />
           <LangSwitch key={lang} lang={lang} label={t.switchLabel} />
           {isSet(site.whatsapp) && (
             <a

@@ -104,7 +104,7 @@ export default async function Offers({ params }: PageProps<"/[lang]/offers">) {
                 : "md:grid-cols-2 xl:grid-cols-3"
             }`}
           >
-            {list.map((o) => {
+            {list.map((o, i) => {
               const c = o[lang];
               const product = o.product ? getProduct(o.product) : undefined;
               return (
@@ -130,6 +130,7 @@ export default async function Offers({ params }: PageProps<"/[lang]/offers">) {
                         images={o.media.images.map(({ en, ar, ...i }) => ({ ...i, caption: lang === "ar" ? ar : en }))}
                         previous={t.previous}
                         next={t.next}
+                        eager={i === 0}
                       />
                     ) : (
                       <Image
@@ -137,6 +138,7 @@ export default async function Offers({ params }: PageProps<"/[lang]/offers">) {
                         width={o.media.width}
                         height={o.media.height}
                         alt={c.alt ?? c.title}
+                        loading={i === 0 ? "eager" : "lazy"}
                         sizes="(min-width: 768px) 420px, 100vw"
                         className="mx-auto h-auto w-full max-w-md rounded-2xl border border-border"
                       />

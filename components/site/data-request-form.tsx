@@ -7,16 +7,19 @@ import { parseDataRequest, type DataRequestField } from "@/lib/validate"
 import { Input } from "@/components/ui/input"
 import { Textarea } from "@/components/ui/textarea"
 import { describedBy, Field, Honeypot, Notice } from "./form-bits"
-import { finish, SubmitButton } from "./submit-button"
+import { finish, FocusOnShow, OptimisticNotice, SubmitButton } from "./submit-button"
 
 export function DataRequestForm({
   t,
   optional,
   honeypot,
+  connected,
 }: {
   t: Dict["dataRequest"]
   optional: string
   honeypot: string
+  /** False when no delivery service is set up: the WhatsApp message is offered straight away. */
+  connected: boolean
 }) {
   const [state, setState] = useState<"idle" | "sending" | "finished" | "done" | "failed" | "manual">("idle")
   const [errors, setErrors] = useState<DataRequestField[]>([])
@@ -29,18 +32,23 @@ export function DataRequestForm({
     const { data, errors: found } = parseDataRequest(raw)
     setErrors(found)
     if (found.length) return
+    const offerWhatsApp = () => {
+      const type = t.types.find((o) => o.v === data.type)?.l ?? data.type
+      setDraft([type, "", `${t.email}: ${data.email}`, data.details].filter(Boolean).join("\n"))
+      setState("manual")
+    }
+    if (!connected && isSet(site.whatsapp)) return offerWhatsApp()
+    // The form steps aside at once; it stays mounted, so a failure brings it back with everything typed.
     setState("sending")
     try {
       const res = await fetch("/api/data-request", {
         method: "POST",
         headers: { "content-type": "application/json" },
         body: JSON.stringify(raw),
+        keepalive: true, // still arrives if the visitor moves to another page
       })
       if (res.status === 503 && isSet(site.whatsapp)) {
-        const type = t.types.find((o) => o.v === data.type)?.l ?? data.type
-        setDraft([type, "", `${t.email}: ${data.email}`, data.details].filter(Boolean).join("\n"))
-        await finish(() => setState("finished"))
-        setState("manual")
+        offerWhatsApp()
       } else {
         if (res.ok) await finish(() => setState("finished"))
         setState(res.ok ? "done" : "failed")
@@ -50,10 +58,19 @@ export function DataRequestForm({
     }
   }
 
-  if (state === "done") return <Notice tone="success">{t.success}</Notice>
+  if (state === "done")
+    return (
+      <FocusOnShow>
+        <Notice tone="success">{t.success}</Notice>
+      </FocusOnShow>
+    )
+
+  const pending = state === "sending" || state === "finished"
 
   return (
-    <form onSubmit={onSubmit} noValidate className="relative grid gap-6">
+    <>
+    {pending && <OptimisticNotice phase={state} text={t.optimistic} sending={t.sending} />}
+    <form onSubmit={onSubmit} noValidate hidden={pending} className="relative grid gap-6">
       <fieldset aria-describedby={err("type") ? "d-type-error" : undefined}>
         <legend className="text-[0.9375rem] font-semibold">
           {t.type} <span aria-hidden="true" className="text-gold">*</span>
@@ -86,8 +103,13 @@ export function DataRequestForm({
 
       <Honeypot label={honeypot} />
       <p className="text-sm text-muted-foreground">{t.verify}</p>
-      {state === "failed" && <Notice tone="error">{t.error}</Notice>}
+      {state === "failed" && (
+        <FocusOnShow>
+          <Notice tone="error">{t.error}</Notice>
+        </FocusOnShow>
+      )}
       {state === "manual" && (
+        <FocusOnShow key={draft}>
         <Notice tone="success">
           <p>{t.manual}</p>
           <a
@@ -99,11 +121,13 @@ export function DataRequestForm({
             {t.viaWhatsapp}
           </a>
         </Notice>
+        </FocusOnShow>
       )}
 
       <div>
-        <SubmitButton phase={state === "sending" || state === "finished" ? state : "idle"} label={t.submit} sending={t.sending} />
+        <SubmitButton phase="idle" label={t.submit} sending={t.sending} />
       </div>
     </form>
+    </>
   )
 }

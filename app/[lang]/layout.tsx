@@ -15,7 +15,6 @@ import { MotionFx } from "@/components/site/motion-fx"
 import { Providers } from "@/components/site/providers"
 import { WhatsAppButton } from "@/components/site/whatsapp-button"
 import { dirOf, hasLocale, locales } from "@/lib/i18n"
-import { buildSearchIndex } from "@/lib/search"
 import { businessJsonLd, pageMeta, siteUrl } from "@/lib/seo"
 import "../globals.css"
 
@@ -81,7 +80,7 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
           {dict.nav.skip}
         </a>
         <Providers dir={dir}>
-          <Header lang={lang} t={dict.nav} search={dict.search} searchIndex={buildSearchIndex(lang)} cats={dict.catalogue.filters} reach={dict.reach} />
+          <Header lang={lang} t={dict.nav} search={dict.search} cats={dict.catalogue.filters} reach={dict.reach} />
           <main id="main" tabIndex={-1} className="flex-1 outline-none">
             {children}
           </main>

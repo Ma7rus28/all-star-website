@@ -1,4 +1,6 @@
 import { Check } from "lucide-react"
+import { useEffect, useRef } from "react"
+import { Notice } from "./form-bits"
 
 /** Shows the full bar and tick for a moment before the form moves on (skipped for reduced motion). */
 export async function finish(show: () => void) {
@@ -19,5 +21,33 @@ export function SubmitButton({ phase, label, sending }: { phase: SubmitPhase; la
         {phase === "idle" ? label : sending}
       </span>
     </button>
+  )
+}
+
+/**
+ * Stands in for the form the moment it is submitted, while the server confirms in the background.
+ * It says the request is being sent, never that it has arrived.
+ */
+export function OptimisticNotice({ phase, text, sending }: { phase: SubmitPhase; text: string; sending: string }) {
+  const ref = useRef<HTMLDivElement>(null)
+  useEffect(() => ref.current?.focus(), [])
+  return (
+    <div ref={ref} tabIndex={-1} className="scroll-mt-28 outline-none">
+      <Notice tone="success">
+        <p className="mb-4">{text}</p>
+        <SubmitButton phase={phase} label={sending} sending={sending} />
+      </Notice>
+    </div>
+  )
+}
+
+/** Moves focus (and the screen) to a result that appears after submitting. */
+export function FocusOnShow({ children }: { children: React.ReactNode }) {
+  const ref = useRef<HTMLDivElement>(null)
+  useEffect(() => ref.current?.focus(), [])
+  return (
+    <div ref={ref} tabIndex={-1} className="scroll-mt-28 outline-none">
+      {children}
+    </div>
   )
 }

@@ -7,6 +7,7 @@ import { getDict } from "@/content"
 import { getIndustry } from "@/content/industries"
 import { getLanding } from "@/content/landings"
 import { getProduct } from "@/content/products"
+import { LazyVideo } from "@/components/site/lazy-video"
 import { isPanoramic, projects, type Project } from "@/content/projects"
 import { PageHead } from "@/components/site/sections"
 import { hasLocale, type Locale } from "@/lib/i18n"
@@ -63,7 +64,7 @@ export default async function Projects({ params }: PageProps<"/[lang]/projects">
       />
       <PageHead title={t.title} sub={t.sub} />
       <div className="wrap grid gap-10 py-16 md:py-24">
-        {projects.map((p) => {
+        {projects.map((p, i) => {
           const c = p[lang]
           const portrait = p.media.height > p.media.width
           // Panoramic photos run across the whole card, with the text underneath.
@@ -81,7 +82,7 @@ export default async function Projects({ params }: PageProps<"/[lang]/projects">
                     : "md:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]"
               }`}
             >
-              <ProjectMedia project={p} title={c.title} alt={c.alt} videoLabel={t.video} portrait={portrait} />
+              <ProjectMedia project={p} title={c.title} alt={c.alt} videoLabel={t.video} portrait={portrait} first={i === 0} />
               <div className={wide ? "max-w-3xl" : undefined}>
                 {c.location && (
                   <p className="eyebrow mb-4">
@@ -140,12 +141,15 @@ function ProjectMedia({
   alt,
   videoLabel,
   portrait,
+  first,
 }: {
   project: Project
   title: string
   alt?: string
   videoLabel: string
   portrait: boolean
+  /** The first project is at the top of the page: its picture loads straight away. */
+  first: boolean
 }) {
   const frame = `w-full overflow-hidden rounded-2xl border border-border bg-black ${portrait ? "mx-auto max-w-sm" : ""}`
   if (m.kind === "photo") {
@@ -156,6 +160,7 @@ function ProjectMedia({
           alt={alt ?? title}
           width={m.width}
           height={m.height}
+          loading={first ? "eager" : "lazy"}
           sizes={
             isPanoramic(m)
               ? "(min-width: 1280px) 1200px, 100vw"
@@ -168,16 +173,7 @@ function ProjectMedia({
   }
   return (
     <div className={frame}>
-      <video
-        className="block w-full"
-        style={{ aspectRatio: `${m.width} / ${m.height}` }}
-        src={m.src}
-        poster={m.poster}
-        controls
-        playsInline
-        preload="none"
-        aria-label={`${videoLabel}: ${title}`}
-      />
+      <LazyVideo src={m.src} poster={m.poster} width={m.width} height={m.height} label={`${videoLabel}: ${title}`} eager={first} />
     </div>
   )
 }

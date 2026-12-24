@@ -44,7 +44,7 @@ export default async function Services({ params }: PageProps<"/[lang]/services">
               >
                 {photo ? (
                   <div className={`relative aspect-[4/3] overflow-hidden rounded-2xl bg-black ${i % 2 ? "md:order-2" : ""}`}>
-                    <Image src={photo.src} alt={photo.alt[lang]} fill sizes="(min-width: 768px) 45vw, 90vw" className={photo.contain ? "object-contain" : "object-cover"} />
+                    <Image src={photo.src} alt={photo.alt[lang]} fill loading={i === 0 ? "eager" : "lazy"} sizes="(min-width: 768px) 45vw, 90vw" className={photo.contain ? "object-contain" : "object-cover"} />
                   </div>
                 ) : (
                   <Art label={item.art} className={`w-full text-foreground/85 ${i % 2 ? "md:order-2" : ""}`} />

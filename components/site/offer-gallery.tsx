@@ -13,11 +13,14 @@ export function OfferGallery({
   images,
   previous,
   next,
+  eager = false,
 }: {
   title: string
   images: { src: string; width: number; height: number; caption: string }[]
   previous: string
   next: string
+  /** The offer is at the top of the page: load its first picture straight away. */
+  eager?: boolean
 }) {
   const track = useRef<HTMLUListElement>(null)
   const [index, setIndex] = useState(0)
@@ -61,6 +64,7 @@ export function OfferGallery({
                 src={p.src}
                 alt={p.caption}
                 fill
+                loading={eager && i === 0 ? "eager" : "lazy"}
                 sizes="(min-width: 768px) 420px, 100vw"
                 className="object-contain"
               />

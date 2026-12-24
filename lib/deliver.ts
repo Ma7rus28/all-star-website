@@ -1,5 +1,11 @@
 import "server-only"
 
+/**
+ * Whether submissions can be delivered at all. Read when a page is built, so a form that would only be
+ * told "not connected" can offer WhatsApp at once instead of asking the server first.
+ */
+export const formsConnected = !!process.env.FORMS_WEBHOOK_URL || process.env.NODE_ENV !== "production"
+
 type Outcome = "sent" | "dev" | "unconfigured" | "failed"
 
 /**

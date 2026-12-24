@@ -4,7 +4,9 @@ import { useRouter } from "next/navigation"
 import { useCallback, useEffect, useMemo, useRef, useState } from "react"
 import { ArrowRight, Search } from "lucide-react"
 import type { Dict } from "@/content"
+import type { Locale } from "@/lib/i18n"
 import type { SearchEntry } from "@/lib/search"
+import { loadSearchIndex } from "@/lib/search-client"
 import { cn } from "@/lib/utils"
 import {
   Dialog,
@@ -48,8 +50,15 @@ function rank(items: Prepared[], query: string) {
     .map((r) => r.it)
 }
 
-export function SiteSearch({ t, index }: { t: Dict["search"]; index: SearchEntry[] }) {
+export function SiteSearch({ t, lang }: { t: Dict["search"]; lang: Locale }) {
   const router = useRouter()
+  // null while loading; the search data arrives when the visitor reaches for the button or opens search.
+  const [index, setIndex] = useState<SearchEntry[] | null>(null)
+  const [failed, setFailed] = useState(false)
+  const load = useCallback(() => {
+    setFailed(false)
+    loadSearchIndex(lang).then(setIndex, () => setFailed(true))
+  }, [lang])
   const [open, setOpen] = useState(false)
   const [query, setQuery] = useState("")
   const [active, setActive] = useState(0)
@@ -69,11 +78,12 @@ export function SiteSearch({ t, index }: { t: Dict["search"]; index: SearchEntry
         "--from-s": b.width / width,
       } as React.CSSProperties)
     }
+    load()
     setOpen(true)
-  }, [])
+  }, [load])
 
   const prepared = useMemo<Prepared[]>(
-    () => index.map((e) => ({ ...e, t: fold(e.title), body: fold(`${e.snippet} ${e.terms}`) })),
+    () => (index ?? []).map((e) => ({ ...e, t: fold(e.title), body: fold(`${e.snippet} ${e.terms}`) })),
     [index]
   )
   const suggested = useMemo(() => prepared.filter((e) => e.kind === "service").slice(0, 6), [prepared])
@@ -122,6 +132,8 @@ export function SiteSearch({ t, index }: { t: Dict["search"]; index: SearchEntry
         ref={buttonRef}
         type="button"
         onClick={show}
+        onPointerEnter={load}
+        onFocus={load}
         aria-label={t.open}
         title={t.shortcut}
         className="grid size-10 shrink-0 sm:size-11 place-items-center rounded-full border border-border transition-colors hover:bg-white/10"
@@ -170,12 +182,21 @@ export function SiteSearch({ t, index }: { t: Dict["search"]; index: SearchEntry
                 {t.suggested}
               </p>
             )}
-            {query.trim() && (
+            {index && query.trim() && (
               <p className="sr-only" aria-live="polite">
                 {results.length} {t.results}
               </p>
             )}
-            {results.length === 0 ? (
+            {!index ? (
+              <div className="px-3 py-8 text-center" role="status">
+                <p className="font-semibold">{failed ? t.failed : t.loading}</p>
+                {failed && (
+                  <button type="button" onClick={load} className="mt-3 min-h-11 font-semibold text-gold underline underline-offset-4">
+                    {t.retry}
+                  </button>
+                )}
+              </div>
+            ) : results.length === 0 ? (
               <div className="px-3 py-8 text-center">
                 <p className="font-semibold">
                   {t.empty} “{query}”

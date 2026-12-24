@@ -1,11 +1,20 @@
 "use client";
 
+import { getImageProps } from "next/image";
 import Link from "next/link";
 import { ReplyNote } from "./reach";
 import { useEffect, useRef, useState } from "react";
 import { ArrowRight } from "lucide-react";
 import type { Dict } from "@/content";
 import type { Locale } from "@/lib/i18n";
+
+// Resized copy of the cover picture (the original is about 90 KB).
+const demoPoster = getImageProps({
+  src: "/videos/event-accreditation-hero-loop.jpg",
+  alt: "",
+  width: 480,
+  height: 235,
+}).props.src;
 
 export function Hero({
   t,
@@ -29,12 +38,28 @@ export function Hero({
     return () => window.clearInterval(id);
   }, [t.words.length]);
 
-  // The demo loop plays only for people who have not asked for reduced motion.
+  // The demo loop (1.7 MB) downloads and plays only once most of it is on screen, and pauses when it
+  // leaves. Not for people who asked for reduced motion or to save data.
   useEffect(() => {
     const v = demoRef.current;
-    if (!v || window.matchMedia("(prefers-reduced-motion: reduce)").matches)
+    const saveData = (
+      navigator as Navigator & { connection?: { saveData?: boolean } }
+    ).connection?.saveData;
+    if (
+      !v ||
+      saveData ||
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    )
       return;
-    v.play().catch(() => {});
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) v.play().catch(() => {});
+        else v.pause();
+      },
+      { threshold: 0.75 },
+    );
+    io.observe(v);
+    return () => io.disconnect();
   }, []);
 
   // The pointer carries a pool of light behind the dot screen.
@@ -144,7 +169,7 @@ export function Hero({
               ref={demoRef}
               className="block aspect-[960/470] w-full bg-black"
               src="/videos/event-accreditation-hero-loop.mp4"
-              poster="/videos/event-accreditation-hero-loop.jpg"
+              poster={demoPoster}
               muted
               loop
               playsInline

@@ -12,11 +12,20 @@ import { Checkbox } from "@/components/ui/checkbox"
 import { Input } from "@/components/ui/input"
 import { Textarea } from "@/components/ui/textarea"
 import { describedBy, Field, Honeypot, Notice, selectClass } from "./form-bits"
-import { finish, SubmitButton } from "./submit-button"
+import { finish, FocusOnShow, OptimisticNotice, SubmitButton } from "./submit-button"
 
 type State = "idle" | "sending" | "finished" | "done" | "failed" | "manual"
 
-export function QuoteForm({ t, lang }: { t: Dict["form"]; lang: Locale }) {
+export function QuoteForm({
+  t,
+  lang,
+  connected,
+}: {
+  t: Dict["form"]
+  lang: Locale
+  /** False when no delivery service is set up: the WhatsApp message is offered straight away. */
+  connected: boolean
+}) {
   // Quote buttons pre-fill the form via `#service=…&needs=…` (a hash is not a separate URL for crawlers,
   // unlike `?service=`, which made many duplicate contact URLs). Old `?service=` links still work.
   const serviceRef = useRef<HTMLSelectElement>(null)
@@ -57,12 +66,33 @@ export function QuoteForm({ t, lang }: { t: Dict["form"]; lang: Locale }) {
       requestAnimationFrame(() => summaryRef.current?.focus())
       return
     }
+    // No delivery service is connected: hand the visitor a ready-to-send message instead.
+    const offerWhatsApp = () => {
+      const service = t.serviceOptions.find((o) => o.v === data.service)?.l ?? data.service
+      const lines: [string, string][] = [
+        [t.name, data.name],
+        [t.company, data.company],
+        [t.email, data.email],
+        [t.phone, data.phone],
+        [t.service, service],
+        [t.city, data.city],
+        [t.date, data.date],
+        [t.message, data.message],
+      ]
+      setDraft([t.subject, "", ...lines.filter(([, v]) => v).map(([k, v]) => `${k}: ${v}`)].join("\n"))
+      track("Quote form sent", { service: data.service, delivery: "WhatsApp fallback" })
+      adsConversion("quoteForm")
+      setState("manual")
+    }
+    if (!connected) return offerWhatsApp()
+    // The form steps aside at once; it stays mounted, so a failure brings it back with everything typed.
     setState("sending")
     try {
       const res = await fetch("/api/quote", {
         method: "POST",
         headers: { "content-type": "application/json" },
         body: JSON.stringify(raw),
+        keepalive: true, // still arrives if the visitor moves to another page
       })
       if (res.ok) {
         track("Quote form sent", { service: data.service })
@@ -71,25 +101,7 @@ export function QuoteForm({ t, lang }: { t: Dict["form"]; lang: Locale }) {
         await finish(() => setState("finished"))
         setState("done")
       } else if (res.status === 503) {
-        // No delivery service is connected: hand the visitor a ready-to-send message instead.
-        const service = t.serviceOptions.find((o) => o.v === data.service)?.l ?? data.service
-        const lines: [string, string][] = [
-          [t.name, data.name],
-          [t.company, data.company],
-          [t.email, data.email],
-          [t.phone, data.phone],
-          [t.service, service],
-          [t.city, data.city],
-          [t.date, data.date],
-          [t.message, data.message],
-        ]
-        setDraft(
-          [t.subject, "", ...lines.filter(([, v]) => v).map(([k, v]) => `${k}: ${v}`)].join("\n")
-        )
-        track("Quote form sent", { service: data.service, delivery: "WhatsApp fallback" })
-        adsConversion("quoteForm")
-        await finish(() => setState("finished"))
-        setState("manual")
+        offerWhatsApp()
       } else {
         setState("failed")
       }
@@ -99,11 +111,19 @@ export function QuoteForm({ t, lang }: { t: Dict["form"]; lang: Locale }) {
   }
 
   if (state === "done") {
-    return <Notice tone="success">{t.success}</Notice>
+    return (
+      <FocusOnShow>
+        <Notice tone="success">{t.success}</Notice>
+      </FocusOnShow>
+    )
   }
 
+  const pending = state === "sending" || state === "finished"
+
   return (
-    <form onSubmit={onSubmit} noValidate className="relative grid gap-6">
+    <>
+    {pending && <OptimisticNotice phase={state} text={t.optimistic} sending={t.sending} />}
+    <form onSubmit={onSubmit} noValidate hidden={pending} className="relative grid gap-6">
       {errors.length > 0 && (
         <div
           ref={summaryRef}
@@ -189,8 +209,13 @@ export function QuoteForm({ t, lang }: { t: Dict["form"]; lang: Locale }) {
 
       <Honeypot label={t.honeypot} />
 
-      {state === "failed" && <Notice tone="error">{t.error}</Notice>}
+      {state === "failed" && (
+        <FocusOnShow>
+          <Notice tone="error">{t.error}</Notice>
+        </FocusOnShow>
+      )}
       {state === "manual" && (
+        <FocusOnShow key={draft}>
         <Notice tone="success">
           <p>{t.manual}</p>
           <div className="mt-4 flex flex-wrap gap-3">
@@ -206,14 +231,16 @@ export function QuoteForm({ t, lang }: { t: Dict["form"]; lang: Locale }) {
             )}
           </div>
         </Notice>
+        </FocusOnShow>
       )}
 
       <div className="flex flex-wrap items-center gap-4">
-        <SubmitButton phase={state === "sending" || state === "finished" ? state : "idle"} label={t.submit} sending={t.sending} />
+        <SubmitButton phase="idle" label={t.submit} sending={t.sending} />
         <p className="text-sm text-muted-foreground">
           <span aria-hidden="true" className="text-gold">*</span> {t.required}
         </p>
       </div>
     </form>
+    </>
   )
 }

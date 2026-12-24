@@ -5,6 +5,7 @@ import { getDict } from "@/content"
 import { QuoteForm } from "@/components/site/quote-form"
 import { Reviews } from "@/components/site/reviews"
 import { PageHead } from "@/components/site/sections"
+import { formsConnected } from "@/lib/deliver"
 import { hasLocale } from "@/lib/i18n"
 import { pageMeta } from "@/lib/seo"
 import { isSet, site, telHref, waHref } from "@/lib/site"
@@ -41,7 +42,7 @@ export default async function Contact({ params }: PageProps<"/[lang]/contact">) 
       <PageHead title={t.title} sub={t.sub} />
       <div className="wrap grid gap-12 py-16 md:py-24 lg:grid-cols-[minmax(0,7fr)_minmax(0,4fr)]">
         <Suspense fallback={null}>
-          <QuoteForm t={dict.form} lang={lang} />
+          <QuoteForm t={dict.form} lang={lang} connected={formsConnected} />
         </Suspense>
         <aside aria-labelledby="business-details" className="h-fit rounded-3xl border border-border bg-card p-6 md:p-8">
           <h2 id="business-details" className="font-heading text-2xl font-bold">

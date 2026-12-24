@@ -3,6 +3,7 @@ import { notFound } from "next/navigation"
 import { getDict } from "@/content"
 import { DataRequestForm } from "@/components/site/data-request-form"
 import { PageHead } from "@/components/site/sections"
+import { formsConnected } from "@/lib/deliver"
 import { hasLocale } from "@/lib/i18n"
 import { pageMeta } from "@/lib/seo"
 
@@ -23,7 +24,7 @@ export default async function DataRequest({ params }: PageProps<"/[lang]/data-re
     <>
       <PageHead title={dict.dataRequest.title} sub={dict.dataRequest.sub} />
       <div className="wrap max-w-3xl py-16 md:py-24">
-        <DataRequestForm t={dict.dataRequest} optional={dict.form.optional} honeypot={dict.form.honeypot} />
+        <DataRequestForm t={dict.dataRequest} optional={dict.form.optional} honeypot={dict.form.honeypot} connected={formsConnected} />
       </div>
     </>
   )

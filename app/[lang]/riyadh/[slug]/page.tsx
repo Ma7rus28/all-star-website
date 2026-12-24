@@ -7,6 +7,7 @@ import { ArrowRight, Check } from "lucide-react"
 import { getDict } from "@/content"
 import { getLanding, landings } from "@/content/landings"
 import { getProduct, products } from "@/content/products"
+import { LazyVideo } from "@/components/site/lazy-video"
 import { Reveal } from "@/components/site/reveal"
 import { RelatedProjects } from "@/components/site/related-projects"
 import { CtaBand } from "@/components/site/sections"
@@ -165,17 +166,7 @@ export default async function RiyadhLanding({ params }: PageProps<"/[lang]/riyad
             {video && (
               <figure className="mt-10">
                 <div className="overflow-hidden rounded-2xl border border-border bg-black">
-                  <video
-                    className="block w-full"
-                    style={{ aspectRatio: `${video.width} / ${video.height}` }}
-                    src={video.src}
-                    poster={video.poster}
-                    controls
-                    playsInline
-                    muted
-                    preload="none"
-                    aria-label={c.spotlight.videoTitle}
-                  />
+                  <LazyVideo src={video.src} poster={video.poster} width={video.width} height={video.height} label={c.spotlight.videoTitle} muted />
                 </div>
                 {c.spotlight.videoTitle && (
                   <figcaption className="mt-3 text-sm text-muted-foreground">{c.spotlight.videoTitle}</figcaption>
