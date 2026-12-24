@@ -470,6 +470,9 @@ html[lang="ar"] {
 .heart-btn[aria-pressed="true"] .heart-liquid { transform: translate(12px, -4px); transition: transform 0.9s cubic-bezier(0.3, 0.6, 0.3, 1); }
 @keyframes heart-pop { 35% { scale: 1.22 1.12; } 65% { scale: 0.94 1.03; } }
 
+/* Arabic letters reach further above and below the line, so large headings need more room. */
+[dir="rtl"] main h1 { line-height: 1.2; }
+
 /* ---- Second set of transitions (2026-12-24). Filter reflow is in use-reflow.ts. ---- */
 
 /* Spotlight border: motion-fx.tsx sets --mx/--my. Two backgrounds, so cards that clip still show it. */

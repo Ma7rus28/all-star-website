@@ -507,6 +507,7 @@ export const extraProducts: Product[] = [
   },
   {
     slug: "ramadan-eid-giveaway-bags",
+    photo: { src: "/images/offers/ramadan-eid-gift-box.webp" },
     cat: "gifts",
     related: ["gift-boxes-packaging", "custom-bags-caps-mugs", "sticker-label-printing", "invitation-greeting-cards"],
     en: {

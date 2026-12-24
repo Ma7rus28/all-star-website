@@ -45,6 +45,21 @@ export type Offer = {
 
 export const offers: Offer[] = [
   {
+    slug: "ramadan-eid-gift-box",
+    media: { kind: "image", src: "/images/offers/ramadan-eid-gift-box.webp", width: 1152, height: 864 },
+    product: "ramadan-eid-giveaway-bags",
+    en: {
+      title: "Ramadan & Eid gift boxes",
+      alt: "Dark green Ramadan and Eid al-Fitr gift box with gold print and ribbon, divided inside for dates, sweets and a small lantern",
+      text: "Rigid gift boxes for Ramadan and Eid with gold print, printed ribbon and dividers sized to what goes inside. We print your logo, family name or greeting in Arabic, English or both, with matching bags, stickers and cards. The box in the picture is an example design. Message us with your quantity and date for a price.",
+    },
+    ar: {
+      title: "بوكسات هدايا رمضان والعيد",
+      alt: "بوكس هدايا أخضر داكن لرمضان وعيد الفطر بطباعة ذهبية وشريط ذهبي، مقسّم من الداخل للتمر والحلويات وفانوس صغير",
+      text: "بوكسات هدايا صلبة لرمضان والعيد بطباعة ذهبية وشريط مطبوع وفواصل داخلية بمقاس ما تضعه فيها. نطبع شعارك أو اسم العائلة أو عبارة التهنئة بالعربية أو الإنجليزية أو باللغتين، مع أكياس وستيكرات وبطاقات مطابقة. البوكس في الصورة تصميم توضيحي. راسلنا بالكمية والتاريخ لمعرفة السعر.",
+    },
+  },
+  {
     slug: "vacuum-flask-gift-set",
     media: { kind: "image", src: "/images/offers/vacuum-flask-gift-set.webp", width: 1024, height: 1280 },
     product: "corporate-gifts",
