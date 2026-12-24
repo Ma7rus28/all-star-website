@@ -94,6 +94,29 @@ export const projects: Project[] = [
     },
   },
   {
+    slug: "my-ideas-wall-lettering",
+    media: {
+      kind: "video",
+      src: "/videos/my-ideas-wall-lettering.mp4",
+      poster: "/images/projects/my-ideas-wall-lettering.jpg",
+      width: 720,
+      height: 1280,
+      uploaded: "2026-12-24",
+      durationSeconds: 16,
+    },
+    links: ["/riyadh/advertising-signage-printing"],
+    en: {
+      title: "MY IDEAS corridor wall lettering",
+      summary: "Giant wall lettering that spells MY IDEAS along a corridor, almost from floor to ceiling: MY in red and IDEAS in black with a red accent, applied flat to the wall.",
+      scope: ["Oversized MY IDEAS wall lettering", "Red and black letters with a red accent", "Application on the corridor wall"],
+    },
+    ar: {
+      title: "حروف جدارية لممر MY IDEAS",
+      summary: "حروف جدارية عملاقة تكتب MY IDEAS على امتداد الممر، تكاد تصل من الأرض إلى السقف: كلمة MY بالأحمر وكلمة IDEAS بالأسود مع لمسة حمراء، مثبّتة بشكل مسطّح على الجدار.",
+      scope: ["حروف جدارية كبيرة لاسم MY IDEAS", "حروف حمراء وسوداء مع لمسة حمراء", "التركيب على جدار الممر"],
+    },
+  },
+  {
     slug: "isuzu-3d-letter-signs",
     media: { kind: "photo", src: "/images/projects/isuzu-3d-letter-signs.jpg", width: 1600, height: 492 },
     links: ["/products/3d-led-letter-signage", "/riyadh/advertising-signage-printing"],
