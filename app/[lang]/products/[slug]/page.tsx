@@ -3,6 +3,7 @@ import Link from "next/link"
 import { notFound } from "next/navigation"
 import { ArrowRight, Check } from "lucide-react"
 import { getDict } from "@/content"
+import { hubFor } from "@/content/product-hubs"
 import { getProduct, products } from "@/content/products"
 import { productExtras } from "@/content/product-faqs"
 import { ProductVisual } from "@/components/site/product-visual"
@@ -81,6 +82,8 @@ export default async function ProductPage({ params }: PageProps<"/[lang]/product
     },
     ...(extra ? [faqJsonLd(extra.faq)] : []),
   ]
+
+  const hub = hubFor(slug, lang)
 
   return (
     <>
@@ -173,6 +176,15 @@ export default async function ProductPage({ params }: PageProps<"/[lang]/product
           </p>
         ))}
         <p className="text-lg text-muted-foreground md:col-span-2">{t.catalogue.area}</p>
+        {hub && (
+          <p className="text-lg md:col-span-2">
+            {hub.lead}{" "}
+            <Link href={hub.href} className="font-semibold text-gold underline underline-offset-4">
+              {hub.link}
+            </Link>
+            .
+          </p>
+        )}
       </div>
 
       {extra && (
