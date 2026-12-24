@@ -32,9 +32,16 @@ export type OfferImage = {
   height: number
 }
 
+/** Several pictures in one card, browsed with arrows, a swipe or a tap (components/site/offer-gallery.tsx). */
+export type OfferGallery = {
+  kind: "gallery"
+  /** `en` and `ar` are the caption, also read out by screen readers. */
+  images: { src: string; width: number; height: number; en: string; ar: string }[]
+}
+
 export type Offer = {
   slug: string
-  media: OfferVideo | OfferImage
+  media: OfferVideo | OfferImage | OfferGallery
   /** Last day of the offer, YYYY-MM-DD (Riyadh time). Leave out for no end date. */
   endsOn?: string
   /** Slug of a related product page in content/products.ts. */
@@ -44,6 +51,35 @@ export type Offer = {
 }
 
 export const offers: Offer[] = [
+  {
+    slug: "ramadan-brand-decoration-package",
+    media: {
+      kind: "gallery",
+      images: [
+        { src: "/images/offers/ramadan-decoration/light-tunnel.webp", width: 520, height: 347, en: "Light tunnel with stars and crescents", ar: "نفق إضاءة بالنجوم والأهلة" },
+        { src: "/images/offers/ramadan-decoration/mihrab-arch.webp", width: 347, height: 520, en: "Mihrab arch gateway", ar: "بوابة على شكل محراب" },
+        { src: "/images/offers/ramadan-decoration/mashrabiya-arch.webp", width: 347, height: 520, en: "Mashrabiya arch", ar: "قوس مشربية مضيء" },
+        { src: "/images/offers/ramadan-decoration/copper-crescent.webp", width: 347, height: 520, en: "Copper crescent sculpture", ar: "مجسم هلال نحاسي" },
+        { src: "/images/offers/ramadan-decoration/photo-corner.webp", width: 435, height: 520, en: "Neon photo corner", ar: "ركن تصوير بإضاءة نيون" },
+        { src: "/images/offers/ramadan-decoration/hanging-lanterns.webp", width: 520, height: 347, en: "Hanging lanterns", ar: "فوانيس معلّقة" },
+        { src: "/images/offers/ramadan-decoration/hanging-stars.webp", width: 520, height: 347, en: "Hanging 3D stars", ar: "نجوم مجسّمة معلّقة" },
+        { src: "/images/offers/ramadan-decoration/prayer-beads.webp", width: 520, height: 347, en: "Giant hanging prayer beads", ar: "سبحة عملاقة معلّقة" },
+        { src: "/images/offers/ramadan-decoration/ground-crescents.webp", width: 520, height: 347, en: "Illuminated ground crescents", ar: "أهلة أرضية مضيئة" },
+        { src: "/images/offers/ramadan-decoration/light-curtains.webp", width: 520, height: 347, en: "LED light curtains", ar: "ستائر إضاءة LED" },
+        { src: "/images/offers/ramadan-decoration/gift-wrapping-corner.webp", width: 520, height: 347, en: "Branded gift-wrapping corner", ar: "ركن تغليف هدايا بهوية علامتك" },
+        { src: "/images/offers/ramadan-decoration/door-decoration.webp", width: 520, height: 494, en: "Door decoration", ar: "تزيين الأبواب" },
+        { src: "/images/offers/ramadan-decoration/ceiling-drapes.webp", width: 520, height: 185, en: "Ceiling-hung fabric drapes", ar: "أقمشة معلّقة من السقف" },
+      ],
+    },
+    en: {
+      title: "Ramadan brand decoration package",
+      text: "Ramadan decorations for showrooms, shops, malls, hotels and offices, supplied and installed in Riyadh and across Saudi Arabia. Choose the pieces you want: light tunnels, walk-through arches, lanterns, hanging stars, crescents, a photo corner and a gift-wrapping counter with your logo. The pictures show example designs, and sizes are confirmed for your space. Message us with your location and date for a price.",
+    },
+    ar: {
+      title: "باقة ديكور رمضان لعلامتك التجارية",
+      text: "ديكورات رمضانية للمعارض التجارية والمحلات والمولات والفنادق والمكاتب، توريد وتركيب في الرياض وأنحاء السعودية. اختر القطع التي تناسبك: أنفاق إضاءة وبوابات وأقواس وفوانيس ونجوم معلّقة وأهلة وركن تصوير وركن تغليف هدايا بشعارك. الصور تصاميم توضيحية، ونؤكد المقاسات حسب مساحتك. راسلنا بالموقع والتاريخ لمعرفة السعر.",
+    },
+  },
   {
     slug: "ramadan-eid-gift-box",
     media: { kind: "image", src: "/images/offers/ramadan-eid-gift-box.webp", width: 1152, height: 864 },

@@ -32,7 +32,13 @@ const projectMedia = (lang: Locale) => ({
 
 // The Offers page's pictures and YouTube videos.
 const offerMedia = (lang: Locale) => ({
-  images: activeOffers().flatMap((o) => (o.media.kind === "image" ? [`${siteUrl}${o.media.src}`] : [])),
+  images: activeOffers().flatMap((o) => 
+    o.media.kind === "image"
+      ? [`${siteUrl}${o.media.src}`]
+      : o.media.kind === "gallery"
+        ? o.media.images.map((i) => `${siteUrl}${i.src}`)
+        : [],
+  ),
   videos: videoOffers().map((o) => ({
     title: xmlText(o[lang].title),
     description: xmlText(o[lang].text),

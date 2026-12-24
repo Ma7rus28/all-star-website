@@ -11,6 +11,7 @@ import {
   videoOffers,
 } from "@/content/offers";
 import { getProduct } from "@/content/products";
+import { OfferGallery } from "@/components/site/offer-gallery";
 import { PageHead } from "@/components/site/sections";
 import { YouTubePlayer } from "@/components/site/youtube-player";
 import { hasLocale, type Locale } from "@/lib/i18n";
@@ -122,6 +123,13 @@ export default async function Offers({ params }: PageProps<"/[lang]/offers">) {
                         title={c.title}
                         playLabel={t.play}
                         vertical={o.media.vertical}
+                      />
+                    ) : o.media.kind === "gallery" ? (
+                      <OfferGallery
+                        title={c.title}
+                        images={o.media.images.map(({ en, ar, ...i }) => ({ ...i, caption: lang === "ar" ? ar : en }))}
+                        previous={t.previous}
+                        next={t.next}
                       />
                     ) : (
                       <Image

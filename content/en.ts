@@ -352,6 +352,8 @@ export const en = {
     metaTitle: "Offers & Limited Deals in Riyadh | All Star Productions",
     metaDescription: "Current offers from All Star Productions in Riyadh: limited printing, signage and promotional items with video. Order on WhatsApp.",
     play: "Play video",
+    previous: "Previous picture",
+    next: "Next picture",
     order: "Order on WhatsApp",
     orderMessage: "Hello, I'm interested in this offer:",
     endsOn: "Offer ends",
