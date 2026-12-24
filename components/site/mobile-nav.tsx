@@ -1,7 +1,7 @@
 "use client"
 
 import Link from "next/link"
-import { useState } from "react"
+import { useRef, useState } from "react"
 import { Menu, X } from "lucide-react"
 import type { Dict } from "@/content"
 import type { Locale } from "@/lib/i18n"
@@ -28,10 +28,25 @@ export function MobileNav({
   catLinks: { href: string; label: string }[]
 }) {
   const [open, setOpen] = useState(false)
+  const triggerRef = useRef<HTMLButtonElement>(null)
+  const [origin, setOrigin] = useState<React.CSSProperties>({})
+
+  // The panel sits 0.5rem from the screen edges; grow it out of the middle of the button.
+  const onOpenChange = (next: boolean) => {
+    const b = triggerRef.current?.getBoundingClientRect()
+    if (next && b) {
+      const vw = document.documentElement.clientWidth
+      const width = Math.min(vw - 16, 416)
+      const left = lang === "ar" ? 8 : vw - 8 - width
+      setOrigin({ transformOrigin: `${b.left + b.width / 2 - left}px ${b.top + b.height / 2 - 8}px` })
+    }
+    setOpen(next)
+  }
 
   return (
-    <Sheet open={open} onOpenChange={setOpen}>
+    <Sheet open={open} onOpenChange={onOpenChange}>
       <SheetTrigger
+        ref={triggerRef}
         aria-label={t.menu}
         className="grid size-10 place-items-center sm:size-11 rounded-full border border-border hover:bg-white/10 xl:hidden"
       >
@@ -40,7 +55,8 @@ export function MobileNav({
       <SheetContent
         side={lang === "ar" ? "left" : "right"}
         showCloseButton={false}
-        className="w-[88%] gap-0 border-border bg-ink p-6"
+        style={origin}
+        className="menu-panel gap-0 overflow-y-auto border border-border bg-ink p-6"
       >
         <div className="flex items-center justify-between">
           <SheetTitle className="font-heading text-lg font-bold">

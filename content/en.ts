@@ -24,7 +24,6 @@ export const en = {
     skip: "Skip to main content",
     home: "All Star Productions home",
     primary: "Primary",
-    switchTo: "العربية",
     switchLabel: "التبديل إلى العربية",
   },
   hero: {
@@ -162,6 +161,9 @@ export const en = {
     ],
     count: "items shown",
     ask: "Ask for a quote",
+    save: "Save",
+    saved: "Saved",
+    holdToClear: "Hold to clear",
     details: "View details",
     features: "What you get",
     uses: "Popular uses",

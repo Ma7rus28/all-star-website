@@ -60,7 +60,7 @@ export function CatalogueMenu({ label, items }: { label: string; items: Catalogu
         <ChevronDown aria-hidden="true" className={cn("size-4 transition-transform", open && "rotate-180")} />
       </button>
       {/* pt-2 keeps the hover area continuous between the button and the panel. */}
-      <div className={cn("absolute start-0 top-full z-50 pt-2", open ? "block" : "hidden")}>
+      <div className="origin-menu absolute start-0 top-full z-50 pt-2" data-open={open}>
         <ul className="min-w-56 rounded-2xl border border-border bg-ink p-2 shadow-xl shadow-black/40">
           {items.map((i) => (
             <li key={i.href}>

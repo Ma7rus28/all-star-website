@@ -1,5 +1,6 @@
 import Image from "next/image"
 import { Flag, Gift, Hammer, Lightbulb, PenTool, Printer, RectangleVertical, Shirt } from "lucide-react"
+import { SkeletonImage } from "@/components/site/skeleton-image"
 import type { Product } from "@/content/products"
 import { cn } from "@/lib/utils"
 
@@ -42,16 +43,11 @@ export function ProductVisual({
   large?: boolean
 }) {
   if (photo) {
-    return (
-      <Image
-        src={photo.src}
-        alt={alt}
-        fill
-        sizes={sizes}
-        className={className}
-        loading={hero ? "eager" : undefined}
-        fetchPriority={hero ? "high" : undefined}
-      />
+    // The first big photo on a page paints directly; the rest hand over from a skeleton.
+    return hero ? (
+      <Image src={photo.src} alt={alt} fill sizes={sizes} className={className} loading="eager" fetchPriority="high" />
+    ) : (
+      <SkeletonImage src={photo.src} alt={alt} fill sizes={sizes} className={className} />
     )
   }
   const Icon = catIcons[cat]

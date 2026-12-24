@@ -31,7 +31,7 @@ export function Logo({ lang, label }: { lang: Locale; label: string }) {
           أول <span className="gold-text">ستار</span>
         </span>
       ) : (
-        <Wordmark className="h-3 w-auto self-center sm:h-4" />
+        <Wordmark className="h-2.5 w-auto self-center min-[26.01rem]:h-3 sm:h-4" />
       )}
       <SparkMark className="mt-0.5 size-4 shrink-0 sm:size-5 transition-transform duration-700 group-hover:rotate-90" />
     </Link>
@@ -85,7 +85,7 @@ export function Header({
         </nav>
         <div className="flex items-center gap-1 sm:gap-2">
           <SiteSearch t={search} index={searchIndex} />
-          <LangSwitch lang={lang} label={t.switchLabel} text={t.switchTo} />
+          <LangSwitch key={lang} lang={lang} label={t.switchLabel} />
           {isSet(site.whatsapp) && (
             <a
               href={telHref(site.whatsapp)}

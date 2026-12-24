@@ -26,7 +26,6 @@ export const ar: Dict = {
     skip: "انتقل إلى المحتوى الرئيسي",
     home: "الصفحة الرئيسية لأول ستار للإنتاج",
     primary: "القائمة الرئيسية",
-    switchTo: "English",
     switchLabel: "Switch to English",
   },
   hero: {
@@ -163,6 +162,9 @@ export const ar: Dict = {
       { id: "services", label: "خدمات" },
     ],
     count: "منتجاً معروضاً",
+    save: "حفظ",
+    saved: "المحفوظات",
+    holdToClear: "اضغط مطوّلاً للمسح",
     ask: "اطلب عرض سعر",
     details: "عرض التفاصيل",
     features: "ما الذي تحصل عليه",

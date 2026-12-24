@@ -12,8 +12,9 @@ import { Checkbox } from "@/components/ui/checkbox"
 import { Input } from "@/components/ui/input"
 import { Textarea } from "@/components/ui/textarea"
 import { describedBy, Field, Honeypot, Notice, selectClass } from "./form-bits"
+import { finish, SubmitButton } from "./submit-button"
 
-type State = "idle" | "sending" | "done" | "failed" | "manual"
+type State = "idle" | "sending" | "finished" | "done" | "failed" | "manual"
 
 export function QuoteForm({ t, lang }: { t: Dict["form"]; lang: Locale }) {
   // Quote buttons pre-fill the form via `#service=…&needs=…` (a hash is not a separate URL for crawlers,
@@ -64,10 +65,11 @@ export function QuoteForm({ t, lang }: { t: Dict["form"]; lang: Locale }) {
         body: JSON.stringify(raw),
       })
       if (res.ok) {
-        setState("done")
         track("Quote form sent", { service: data.service })
         adsConversion("quoteForm")
         form.reset()
+        await finish(() => setState("finished"))
+        setState("done")
       } else if (res.status === 503) {
         // No delivery service is connected: hand the visitor a ready-to-send message instead.
         const service = t.serviceOptions.find((o) => o.v === data.service)?.l ?? data.service
@@ -84,9 +86,10 @@ export function QuoteForm({ t, lang }: { t: Dict["form"]; lang: Locale }) {
         setDraft(
           [t.subject, "", ...lines.filter(([, v]) => v).map(([k, v]) => `${k}: ${v}`)].join("\n")
         )
-        setState("manual")
         track("Quote form sent", { service: data.service, delivery: "WhatsApp fallback" })
         adsConversion("quoteForm")
+        await finish(() => setState("finished"))
+        setState("manual")
       } else {
         setState("failed")
       }
@@ -206,9 +209,7 @@ export function QuoteForm({ t, lang }: { t: Dict["form"]; lang: Locale }) {
       )}
 
       <div className="flex flex-wrap items-center gap-4">
-        <button type="submit" disabled={state === "sending"} className="btn btn-gold">
-          {state === "sending" ? t.sending : t.submit}
-        </button>
+        <SubmitButton phase={state === "sending" || state === "finished" ? state : "idle"} label={t.submit} sending={t.sending} />
         <p className="text-sm text-muted-foreground">
           <span aria-hidden="true" className="text-gold">*</span> {t.required}
         </p>

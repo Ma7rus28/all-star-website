@@ -7,6 +7,7 @@ import { parseDataRequest, type DataRequestField } from "@/lib/validate"
 import { Input } from "@/components/ui/input"
 import { Textarea } from "@/components/ui/textarea"
 import { describedBy, Field, Honeypot, Notice } from "./form-bits"
+import { finish, SubmitButton } from "./submit-button"
 
 export function DataRequestForm({
   t,
@@ -17,7 +18,7 @@ export function DataRequestForm({
   optional: string
   honeypot: string
 }) {
-  const [state, setState] = useState<"idle" | "sending" | "done" | "failed" | "manual">("idle")
+  const [state, setState] = useState<"idle" | "sending" | "finished" | "done" | "failed" | "manual">("idle")
   const [errors, setErrors] = useState<DataRequestField[]>([])
   const [draft, setDraft] = useState("")
   const err = (f: DataRequestField) => (errors.includes(f) ? t.errors[f] : undefined)
@@ -38,8 +39,10 @@ export function DataRequestForm({
       if (res.status === 503 && isSet(site.whatsapp)) {
         const type = t.types.find((o) => o.v === data.type)?.l ?? data.type
         setDraft([type, "", `${t.email}: ${data.email}`, data.details].filter(Boolean).join("\n"))
+        await finish(() => setState("finished"))
         setState("manual")
       } else {
+        if (res.ok) await finish(() => setState("finished"))
         setState(res.ok ? "done" : "failed")
       }
     } catch {
@@ -99,9 +102,7 @@ export function DataRequestForm({
       )}
 
       <div>
-        <button type="submit" disabled={state === "sending"} className="btn btn-gold">
-          {state === "sending" ? t.sending : t.submit}
-        </button>
+        <SubmitButton phase={state === "sending" || state === "finished" ? state : "idle"} label={t.submit} sending={t.sending} />
       </div>
     </form>
   )

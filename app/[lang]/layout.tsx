@@ -11,6 +11,7 @@ import { ConsentedAnalytics, CookieConsent } from "@/components/site/cookie-cons
 import { ClickTracker } from "@/components/site/click-tracker"
 import { Footer } from "@/components/site/footer"
 import { Header } from "@/components/site/header"
+import { MotionFx } from "@/components/site/motion-fx"
 import { Providers } from "@/components/site/providers"
 import { WhatsAppButton } from "@/components/site/whatsapp-button"
 import { dirOf, hasLocale, locales } from "@/lib/i18n"
@@ -89,6 +90,7 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
           <CookieConsent lang={lang} t={dict.cookie} />
           <ConsentedAnalytics />
           <ClickTracker />
+          <MotionFx />
         </Providers>
       </body>
     </html>

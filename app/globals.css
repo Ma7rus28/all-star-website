@@ -278,6 +278,198 @@ html[lang="ar"] {
   50% { opacity: 1; }
 }
 
+/* ---- Micro-interactions. Unlayered on purpose: they refine utility classes set in components. ---- */
+:root { --spring: cubic-bezier(0.34, 1.56, 0.64, 1); }
+
+/* 1. Toggle: the thumb squashes as it travels and presses in under a finger. */
+@keyframes thumb-squash-on { 40% { scale: 1.45 0.72; } 72% { scale: 0.88 1.1; } }
+@keyframes thumb-squash-off { 40% { scale: 1.45 0.72; } 72% { scale: 0.88 1.1; } }
+[data-slot="switch-thumb"] { transition: translate 0.32s cubic-bezier(0.3, 1.2, 0.5, 1), scale 0.15s ease; }
+[data-slot="switch-thumb"][data-state="checked"] { animation: thumb-squash-on 0.38s ease-out; }
+[data-slot="switch-thumb"][data-state="unchecked"] { animation: thumb-squash-off 0.38s ease-out; }
+[data-slot="switch"]:active [data-slot="switch-thumb"] { scale: 1.15 0.88; }
+
+/* Language toggle: same squash. Always laid out left to right (EN | ع) in both languages. */
+.lang-toggle {
+  --seg: 2rem;
+  position: relative;
+  display: inline-grid;
+  grid-template-columns: repeat(2, var(--seg));
+  align-items: center;
+  height: 2.75rem;
+  padding: 3px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  text-align: center;
+  touch-action: manipulation;
+}
+.lang-toggle:hover { border-color: rgb(212 175 55 / 60%); }
+.lang-toggle > [data-lang] { position: relative; color: var(--muted-foreground); transition: color 0.25s ease; }
+.lang-toggle[data-on="en"] > [data-lang="en"],
+.lang-toggle[data-on="ar"] > [data-lang="ar"] { color: #0a0803; }
+.lang-thumb {
+  position: absolute;
+  top: calc(50% - var(--seg) / 2);
+  left: 3px;
+  width: var(--seg);
+  height: var(--seg);
+  border-radius: 999px;
+  background: var(--gold);
+  transition: translate 0.28s cubic-bezier(0.4, 0, 0.2, 1), scale 0.15s ease;
+}
+.lang-toggle[data-on="ar"] .lang-thumb { translate: var(--seg) 0; }
+.lang-toggle:active .lang-thumb { scale: 1.12 0.88; }
+.lang-toggle[data-leaving] .lang-thumb { animation: thumb-squash-on 0.28s ease-out; }
+/* Small phones: keep every header button on screen. */
+@media (max-width: 26rem) { .lang-toggle { --seg: 1.375rem; font-size: 0.6875rem; } }
+@media (min-width: 40rem) { .lang-toggle { --seg: 2.25rem; font-size: 0.875rem; } }
+
+/* 2. Hold to confirm. */
+.hold-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.75rem;
+  padding-inline: 1.1rem;
+  overflow: hidden;
+  border: 1px solid rgb(243 239 230 / 30%);
+  border-radius: 999px;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  transition: scale 0.2s ease;
+}
+.hold-btn-fill {
+  position: absolute;
+  inset: 0;
+  background: #8f2f2f;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.25s ease-out;
+}
+[dir="rtl"] .hold-btn-fill { transform-origin: right; }
+.hold-btn[data-holding] { scale: 0.97; }
+.hold-btn[data-holding] .hold-btn-fill { transform: none; transition: transform var(--hold) linear; }
+
+/* 3. Magnetic gold buttons (motion-fx.tsx sets `translate`). */
+.btn { transition: transform 0.2s ease, translate 0.35s cubic-bezier(0.2, 1.3, 0.4, 1), background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease; }
+
+/* 4. Gliding highlight behind the selected option. */
+.glide-pill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+  border-radius: 999px;
+  background: var(--foreground);
+  pointer-events: none;
+}
+.glide-pill.is-ready {
+  transition: translate 0.42s cubic-bezier(0.3, 1.25, 0.5, 1), width 0.42s cubic-bezier(0.3, 1.25, 0.5, 1), height 0.42s ease;
+}
+[data-glide] > [data-active="true"] { background-color: transparent; border-color: transparent; }
+[data-glide] > [data-active] { position: relative; }
+
+/* 5. Skeleton: shimmers only while the photo after it is loading, then the photo fades in over it. */
+.skeleton { position: absolute; inset: 0; overflow: hidden; visibility: hidden; }
+.skeleton::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(100deg, transparent 20%, rgb(243 220 154 / 14%) 50%, transparent 80%);
+  transform: translateX(-100%);
+}
+.skeleton:has(+ [data-loading]) { visibility: visible; }
+.skeleton:has(+ [data-loading])::after { animation: shimmer 1.4s ease-in-out infinite; }
+@keyframes shimmer { to { transform: translateX(100%); } }
+[data-skeleton] { transition: opacity 0.5s ease, filter 0.5s ease, scale 0.5s ease; }
+[data-skeleton][data-loading] { opacity: 0; filter: blur(12px); }
+
+/* 6. Submit button that becomes its progress bar. */
+.btn-progress { position: relative; overflow: hidden; min-width: 11rem; transition: min-width 0.4s cubic-bezier(0.3, 1.2, 0.5, 1), translate 0.35s cubic-bezier(0.2, 1.3, 0.4, 1), background-color 0.3s ease, color 0.3s ease; }
+.btn-progress:disabled { min-width: min(100%, 19rem); opacity: 1; cursor: progress; background: var(--secondary); color: var(--foreground); border-color: rgb(212 175 55 / 50%); filter: none; box-shadow: none; }
+.btn-progress-fill { position: absolute; inset: 0; background: rgb(212 175 55 / 38%); transform: scaleX(0); transform-origin: left; }
+[dir="rtl"] .btn-progress-fill { transform-origin: right; }
+.btn-progress[data-phase="sending"] .btn-progress-fill { transform: scaleX(0.92); transition: transform 5s cubic-bezier(0.1, 0.8, 0.2, 1); }
+.btn-progress[data-phase="finished"] .btn-progress-fill { transform: none; transition: transform 0.25s ease-out; }
+.btn-progress-tick { color: var(--gold-light); animation: tick-in 0.4s var(--spring); }
+@keyframes tick-in { from { scale: 0; rotate: -40deg; } }
+
+/* 7. Menu that grows out of the button that opened it. */
+.origin-menu {
+  visibility: hidden;
+  pointer-events: none;
+  opacity: 0;
+  scale: 0.85;
+  transform-origin: 3.5rem 0;
+  transition: opacity 0.14s ease, scale 0.14s ease, visibility 0.14s;
+}
+[dir="rtl"] .origin-menu { transform-origin: calc(100% - 3.5rem) 0; }
+.origin-menu[data-open="true"] {
+  visibility: visible;
+  pointer-events: auto;
+  opacity: 1;
+  scale: 1;
+  transition: opacity 0.16s ease, scale 0.32s cubic-bezier(0.3, 1.3, 0.5, 1), visibility 0s;
+}
+
+/* The three-line menu: a panel that grows out of its button (mobile-nav.tsx sets the origin). */
+.menu-panel[data-slot="sheet-content"] {
+  inset: 0.5rem 0.5rem auto auto;
+  width: min(100vw - 1rem, 26rem);
+  max-width: none;
+  height: auto;
+  max-height: calc(100dvh - 1rem);
+  border-radius: 1.75rem;
+  transition: none;
+}
+[dir="rtl"] .menu-panel[data-slot="sheet-content"] { inset: 0.5rem auto auto 0.5rem; }
+.menu-panel[data-state="open"] { animation: menu-open 0.38s cubic-bezier(0.25, 1.15, 0.4, 1); }
+.menu-panel[data-state="closed"] { animation: menu-close 0.18s ease-in forwards; }
+@keyframes menu-open { from { transform: scale(0.08); opacity: 0; } 45% { opacity: 1; } }
+@keyframes menu-close { to { transform: scale(0.08); opacity: 0; } }
+
+/* 8. Search panel that expands from the search button (site-search.tsx sets the offsets). */
+.search-panel { transform-origin: 50% 0; }
+.search-panel[data-state="open"] { animation: search-open 0.36s cubic-bezier(0.2, 0.9, 0.25, 1); }
+.search-panel[data-state="closed"] { animation: search-close 0.2s ease-in forwards; }
+.search-panel[data-state="open"] > * { animation: search-body 0.36s ease-out; }
+.search-panel[data-state="closed"] > * { opacity: 0; }
+@keyframes search-open {
+  from { transform: translate(var(--from-x, 0), var(--from-y, 0)) scale(var(--from-s, 0.9), 0.1); border-radius: 4rem; opacity: 0.6; }
+}
+@keyframes search-close {
+  to { transform: translate(var(--from-x, 0), var(--from-y, 0)) scale(var(--from-s, 0.9), 0.1); border-radius: 4rem; opacity: 0; }
+}
+@keyframes search-body { 0%, 45% { opacity: 0; } }
+
+/* 10. Heart that fills with liquid. */
+.heart-btn {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 999px;
+  background: var(--card);
+  color: var(--foreground);
+  touch-action: manipulation;
+  transition: scale 0.2s ease, color 0.3s ease;
+}
+.heart-btn:hover { color: var(--gold); }
+.heart-btn:active { scale: 0.86; }
+.heart-btn[aria-pressed="true"] { color: var(--gold); }
+.heart-btn[aria-pressed="true"] svg { animation: heart-pop 0.6s 0.35s ease-out; }
+.heart-liquid { fill: var(--gold); transform: translate(0, 24px); transition: transform 0.45s ease-in; }
+.heart-btn[aria-pressed="true"] .heart-liquid { transform: translate(12px, -4px); transition: transform 0.9s cubic-bezier(0.3, 0.6, 0.3, 1); }
+@keyframes heart-pop { 35% { scale: 1.22 1.12; } 65% { scale: 0.94 1.03; } }
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .reveal { opacity: 1; transform: none; transition: none; }

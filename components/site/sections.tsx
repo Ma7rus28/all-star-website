@@ -42,9 +42,11 @@ export function Marquee({ items }: { items: string[] }) {
   )
   return (
     <div className="marquee-host overflow-hidden gold-fill py-5 md:py-7">
-      <div className="marquee">
-        {row(false)}
-        {row(true)}
+      <div data-lean="">
+        <div className="marquee">
+          {row(false)}
+          {row(true)}
+        </div>
       </div>
     </div>
   )

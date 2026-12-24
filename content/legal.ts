@@ -182,6 +182,13 @@ const en: Record<LegalSlug, LegalDoc> = {
         p: ["This does not track you and cannot be switched off, because the site needs them to work."],
       },
       {
+        h: "Products you save",
+        ul: [
+          "asp-saved (local storage): the products you tap the heart on, so your list is still there next time. Created only when you save a product, and removed when you clear the list.",
+        ],
+        p: ["The list stays in your browser. We see it only if you choose to send it to us on WhatsApp."],
+      },
+      {
         h: "Analytics (optional)",
         p: ["We use Vercel Web Analytics to count page visits and see which pages are useful. It does not set cookies, does not store your IP address and does not follow you across other websites. It is off by default and loads only if you choose “Accept all” or switch it on in Cookie settings."],
       },
@@ -330,6 +337,13 @@ const ar: Record<LegalSlug, LegalDoc> = {
           "asp-consent (تخزين محلي): يحفظ اختيارك لملفات تعريف الارتباط حتى لا نسألك في كل زيارة. يبقى حتى تمسحه أو تغيّر اختيارك.",
         ],
         p: ["هذا العنصر لا يتتبّعك ولا يمكن إيقافه لأن الموقع يحتاج إليها ليعمل."],
+      },
+      {
+        h: "المنتجات التي تحفظها",
+        ul: [
+          "asp-saved (تخزين محلي): المنتجات التي تضغط على القلب فيها، لتجد قائمتك في زيارتك القادمة. يُنشأ فقط عندما تحفظ منتجاً، ويُحذف عند مسح القائمة.",
+        ],
+        p: ["تبقى القائمة في متصفحك، ولا نراها إلا إذا اخترت إرسالها إلينا عبر واتساب."],
       },
       { h: "التحليلات (اختيارية)", p: ["نستخدم Vercel Web Analytics لإحصاء زيارات الصفحات ومعرفة الصفحات المفيدة. لا تضع هذه الأداة ملفات تعريف ارتباط، ولا تحفظ عنوان IP الخاص بك، ولا تتتبّعك في المواقع الأخرى. وهي متوقفة افتراضياً ولا تعمل إلا إذا اخترت «قبول الكل» أو فعّلتها من إعدادات ملفات تعريف الارتباط."] },
       { h: "قياس إعلانات Google (اختياري)", p: ["إذا اخترت «قبول الكل» أو فعّلت «التحليلات وقياس الإعلانات» من إعدادات ملفات تعريف الارتباط، نحمّل علامة Google (googletagmanager.com). تضع ملفات ارتباط إعلانات Google مثل _gcl_au، وتُبلغ إعلانات Google عندما يضغط زائر جاء من أحد إعلاناتنا على واتساب أو يرسل نموذج طلب السعر، لنعرف الإعلانات التي تجلب الاستفسارات. لا تستلم ما تكتبه في النموذج. تنطبق سياسة خصوصية Google على هذه البيانات. وهي متوقفة افتراضياً."] },

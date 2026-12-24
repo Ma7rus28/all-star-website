@@ -6,6 +6,7 @@ import { ArrowRight, Check, Plus } from "lucide-react"
 import type { Dict } from "@/content"
 import type { Locale } from "@/lib/i18n"
 import { cn } from "@/lib/utils"
+import { GlidePill } from "./glide-pill"
 
 type TypeId = "event" | "stand" | "advertising"
 
@@ -24,10 +25,12 @@ export function BriefBuilder({ t, lang }: { t: Dict["builder"]; lang: Locale }) 
       <div className="grid gap-8 rounded-3xl border border-border bg-card p-6 md:p-8">
         <fieldset>
           <legend className="font-heading text-lg font-bold">{t.typeLegend}</legend>
-          <div className="mt-4 grid gap-3 sm:grid-cols-3">
+          <div className="relative mt-4 grid gap-3 sm:grid-cols-3">
+            <GlidePill active={type} className="rounded-xl" />
             {t.types.map((ty) => (
               <label
                 key={ty.id}
+                data-active={type === ty.id}
                 className={cn(
                   "flex min-h-14 cursor-pointer items-center justify-center rounded-xl border px-4 text-center font-semibold transition-colors has-focus-visible:outline-3 has-focus-visible:outline-offset-3 has-focus-visible:outline-ring",
                   type === ty.id

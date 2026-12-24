@@ -1,7 +1,7 @@
 "use client"
 
 import { useRouter } from "next/navigation"
-import { useEffect, useMemo, useRef, useState } from "react"
+import { useCallback, useEffect, useMemo, useRef, useState } from "react"
 import { ArrowRight, Search } from "lucide-react"
 import type { Dict } from "@/content"
 import type { SearchEntry } from "@/lib/search"
@@ -54,6 +54,23 @@ export function SiteSearch({ t, index }: { t: Dict["search"]; index: SearchEntry
   const [query, setQuery] = useState("")
   const [active, setActive] = useState(0)
   const listRef = useRef<HTMLUListElement>(null)
+  const buttonRef = useRef<HTMLButtonElement>(null)
+  const [from, setFrom] = useState<React.CSSProperties>({})
+
+  // The panel is centred at 12vh and at most 42rem wide; work out how far the button is from there.
+  const show = useCallback(() => {
+    const b = buttonRef.current?.getBoundingClientRect()
+    if (b) {
+      const vw = document.documentElement.clientWidth
+      const width = Math.min(vw - 32, vw >= 640 ? 672 : Infinity)
+      setFrom({
+        "--from-x": `${b.left + b.width / 2 - vw / 2}px`,
+        "--from-y": `${b.top - window.innerHeight * 0.12}px`,
+        "--from-s": b.width / width,
+      } as React.CSSProperties)
+    }
+    setOpen(true)
+  }, [])
 
   const prepared = useMemo<Prepared[]>(
     () => index.map((e) => ({ ...e, t: fold(e.title), body: fold(`${e.snippet} ${e.terms}`) })),
@@ -68,12 +85,12 @@ export function SiteSearch({ t, index }: { t: Dict["search"]; index: SearchEntry
       const typing = (e.target as HTMLElement)?.closest("input, textarea, select, [contenteditable]")
       if ((e.key === "/" && !typing) || (e.key.toLowerCase() === "k" && (e.metaKey || e.ctrlKey))) {
         e.preventDefault()
-        setOpen(true)
+        show()
       }
     }
     window.addEventListener("keydown", onKey)
     return () => window.removeEventListener("keydown", onKey)
-  }, [])
+  }, [show])
 
   const go = (href: string) => {
     setOpen(false)
@@ -102,8 +119,9 @@ export function SiteSearch({ t, index }: { t: Dict["search"]; index: SearchEntry
   return (
     <>
       <button
+        ref={buttonRef}
         type="button"
-        onClick={() => setOpen(true)}
+        onClick={show}
         aria-label={t.open}
         title={t.shortcut}
         className="grid size-10 shrink-0 sm:size-11 place-items-center rounded-full border border-border transition-colors hover:bg-white/10"
@@ -120,7 +138,8 @@ export function SiteSearch({ t, index }: { t: Dict["search"]; index: SearchEntry
       >
         <DialogContent
           showCloseButton={false}
-          className="top-[12vh] max-h-[76vh] translate-y-0 gap-0 overflow-hidden border border-border bg-card p-0 sm:max-w-2xl"
+          style={from}
+          className="search-panel top-[12vh] max-h-[76vh] translate-y-0 gap-0 overflow-hidden border border-border bg-card p-0 sm:max-w-2xl"
         >
           <DialogTitle className="sr-only">{t.title}</DialogTitle>
           <DialogDescription className="sr-only">{t.placeholder}</DialogDescription>
