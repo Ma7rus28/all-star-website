@@ -2,15 +2,14 @@
 
 import { track } from "@vercel/analytics"
 import { useEffect, useMemo, useRef, useState } from "react"
-import { ArrowLeft, ArrowRight, Check, Copy, Pencil, X } from "lucide-react"
+import { ArrowLeft, ArrowRight, Check, Copy, Pencil } from "lucide-react"
 import type { Dict } from "@/content"
 import type { Locale } from "@/lib/i18n"
+import type { Job } from "@/lib/intelligence"
 import type { SearchEntry } from "@/lib/search"
-import { loadSearchIndex } from "@/lib/search-client"
 import { isSet, site, waHref } from "@/lib/site"
 import { suggestProducts } from "@/lib/suggest"
 import { cn } from "@/lib/utils"
-import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog"
 
 const steps = ["product", "use", "qty", "size", "spec", "when", "summary"] as const
 type Step = (typeof steps)[number]
@@ -18,25 +17,21 @@ type Step = (typeof steps)[number]
 const blank = { product: "", options: [] as string[], use: "", qty: "", size: "", picks: [] as string[], spec: "", date: "", city: "", name: "", notes: "" }
 
 const latinDigits = (s: string) => s.replace(/[٠-٩]/g, (d) => String("٠١٢٣٤٥٦٧٨٩".indexOf(d)))
-const today = () => new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 10)
+export const today = () => new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 10)
 
-export function QuoteHelperPanel({
-  t,
-  lang,
-  product,
-  open,
-  onOpenChange,
-  onClosed,
-}: {
-  t: Dict["helper"]
-  lang: Locale
-  product?: { name: string; options: string[] }
-  open: boolean
-  onOpenChange: (open: boolean) => void
-  /** Puts keyboard focus back on the button that opened the helper. */
-  onClosed: () => void
-}) {
-  const fresh = () => ({ ...blank, product: product?.name ?? "", options: product?.options ?? [] })
+/**
+ * The guided part of All Star Intelligence: six questions that end in a ready WhatsApp message.
+ * Questions the conversation already answered (`product`, `job`) are skipped; the summary can change them.
+ */
+export function QuoteSteps({ t, lang, catalogue, product, job }: { t: Dict["helper"]; lang: Locale; catalogue: SearchEntry[]; product?: SearchEntry; job: Job }) {
+  const fresh = () => ({ ...blank, ...job, product: product?.title ?? "", options: product?.options ?? [] })
+  const known: Step[] = [
+    ...(product ? (["product"] as const) : []),
+    ...(job.qty ? (["qty"] as const) : []),
+    ...(job.size ? (["size"] as const) : []),
+    ...(job.date && job.city ? (["when"] as const) : []),
+  ]
+  const [skip, setSkip] = useState(known)
   const [a, setA] = useState(fresh)
   const [step, setStep] = useState<Step>(product ? "use" : "product")
   // True once the summary has been seen: changing one answer then goes straight back to it.
@@ -45,15 +40,8 @@ export function QuoteHelperPanel({
   const [group, setGroup] = useState<number | null>(null)
   const [error, setError] = useState("")
   const [copied, setCopied] = useState<"" | "done" | "blocked">("")
-  const [catalogue, setCatalogue] = useState<SearchEntry[]>([])
   const headingRef = useRef<HTMLHeadingElement>(null)
   const moved = useRef(false)
-
-  useEffect(() => {
-    track("Quote helper opened", { page: window.location.pathname })
-    // If this fails, the visitor can still go on with their own words.
-    loadSearchIndex(lang).then((all) => setCatalogue(all.filter((e) => e.kind === "product")), () => {})
-  }, [lang])
 
   // Each question is a new screen: move focus to it so screen readers announce it.
   useEffect(() => {
@@ -79,13 +67,14 @@ export function QuoteHelperPanel({
     setError("")
     setCopied("")
     if (to === "summary") {
-      if (!seen) track("Quote helper finished", { page: window.location.pathname })
+      if (!seen) track("Intelligence quote ready", { page: window.location.pathname })
       setSeen(true)
     }
     setStep(to)
   }
   const at = steps.indexOf(step)
-  const next = () => go(seen ? "summary" : steps[at + 1])
+  const before = steps.findLast((s, i) => i < at && !skip.includes(s))
+  const next = () => go(seen ? "summary" : steps.find((s, i) => i > at && !skip.includes(s))!)
 
   const choose = (name: string, options: string[]) => {
     // Another product has other options, so the old picks no longer apply.
@@ -185,19 +174,7 @@ export function QuoteHelperPanel({
   )
 
   return (
-    <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent
-        showCloseButton={false}
-        onCloseAutoFocus={onClosed}
-        className="flex max-h-[88dvh] flex-col gap-0 overflow-hidden border border-border bg-card p-0 text-base sm:max-w-2xl"
-      >
-        <div className="flex items-center justify-between gap-4 border-b border-border px-5 py-3">
-          <DialogTitle className="font-heading text-lg font-bold">{t.title}</DialogTitle>
-          <button type="button" onClick={() => onOpenChange(false)} aria-label={t.close} className="grid size-11 shrink-0 place-items-center rounded-full border border-border hover:bg-white/10">
-            <X aria-hidden="true" className="size-5" />
-          </button>
-        </div>
-        <DialogDescription className="sr-only">{t.cardText}</DialogDescription>
+    <>
         <div aria-hidden="true" className="h-1 shrink-0 bg-white/5">
           <div className="gold-fill h-full transition-[width] duration-300 motion-reduce:transition-none" style={{ width: `${(Math.min(at + 1, 6) / 6) * 100}%` }} />
         </div>
@@ -344,7 +321,7 @@ export function QuoteHelperPanel({
             {step === "summary" ? (
               <>
                 {isSet(site.whatsapp) && (
-                  <a href={`${waHref(site.whatsapp)}?text=${encodeURIComponent(message)}`} target="_blank" rel="noopener noreferrer" data-track="quote helper" className="btn btn-gold flex-1">
+                  <a href={`${waHref(site.whatsapp)}?text=${encodeURIComponent(message)}`} target="_blank" rel="noopener noreferrer" data-track="intelligence quote" className="btn btn-gold flex-1">
                     {t.send}
                   </a>
                 )}
@@ -355,7 +332,8 @@ export function QuoteHelperPanel({
                 <button
                   type="button"
                   onClick={() => {
-                    setA(fresh())
+                    setA({ ...blank, product: product?.title ?? "", options: product?.options ?? [] })
+                    setSkip(product ? ["product"] : [])
                     setText("")
                     setGroup(null)
                     setSeen(false)
@@ -368,8 +346,8 @@ export function QuoteHelperPanel({
               </>
             ) : (
               <>
-                {at > 0 && (
-                  <button type="button" onClick={() => go(seen ? "summary" : steps[at - 1])} className="btn btn-line px-5">
+                {(seen || before) && (
+                  <button type="button" onClick={() => go(seen ? "summary" : before!)} className="btn btn-line px-5">
                     <ArrowLeft aria-hidden="true" className="size-5 rtl:rotate-180" />
                     {t.back}
                   </button>
@@ -379,7 +357,7 @@ export function QuoteHelperPanel({
                   <ArrowRight aria-hidden="true" className="size-5 rtl:rotate-180" />
                 </button>
                 {isSet(site.whatsapp) && (
-                  <a href={waHref(site.whatsapp)} target="_blank" rel="noopener noreferrer" data-track="quote helper person" className="flex min-h-11 w-full items-center justify-center text-sm text-muted-foreground underline underline-offset-4">
+                  <a href={waHref(site.whatsapp)} target="_blank" rel="noopener noreferrer" data-track="intelligence person" className="flex min-h-11 w-full items-center justify-center text-sm text-muted-foreground underline underline-offset-4">
                     {t.person}
                   </a>
                 )}
@@ -387,7 +365,6 @@ export function QuoteHelperPanel({
             )}
           </div>
         </form>
-      </DialogContent>
-    </Dialog>
+    </>
   )
 }

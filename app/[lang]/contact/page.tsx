@@ -3,7 +3,7 @@ import { notFound } from "next/navigation"
 import { Suspense } from "react"
 import { getDict } from "@/content"
 import { QuoteForm } from "@/components/site/quote-form"
-import { QuoteHelper } from "@/components/site/quote-helper"
+import { Intelligence } from "@/components/site/intelligence"
 import { Reviews } from "@/components/site/reviews"
 import { PageHead } from "@/components/site/sections"
 import { formsConnected } from "@/lib/deliver"
@@ -42,7 +42,7 @@ export default async function Contact({ params }: PageProps<"/[lang]/contact">) 
     <>
       <PageHead title={t.title} sub={t.sub} />
       <div className="wrap pt-12 md:pt-16">
-        <QuoteHelper key={lang} t={dict.helper} lang={lang} />
+        <Intelligence key={lang} t={dict.helper} lang={lang} />
       </div>
       <div className="wrap grid gap-12 py-16 md:py-24 lg:grid-cols-[minmax(0,7fr)_minmax(0,4fr)]">
         <Suspense fallback={null}>

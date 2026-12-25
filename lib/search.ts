@@ -15,7 +15,7 @@ export type SearchEntry = {
   snippet: string
   /** Extra words that should match but are not displayed. */
   terms: string
-  /** Products only: the "What you get" points. Searchable, and offered as choices in the quote helper. */
+  /** Products only: the "What you get" points. Searchable, and offered as choices in All Star Intelligence. */
   options?: string[]
   href: string
 }
