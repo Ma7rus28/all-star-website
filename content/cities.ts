@@ -35,6 +35,8 @@ export type City = {
   slug: string
   /** The search this page is written for. No two pages may share one: the build checks. */
   target: Target
+  /** Set when the page covers more than one city. */
+  areas?: { en: string[]; ar: string[] }
   works: CityWork[]
   products: string[]
   en: CityCopy
@@ -139,6 +141,92 @@ export const cities: City[] = [
       ],
       linkLead: "في المنطقة الغربية؟ شاهد",
       link: "أعمالنا المنفّذة في جدة",
+    },
+  },
+  {
+    slug: "dammam-khobar",
+    target: { ar: "لوحات الدمام", en: "advertising agency khobar" },
+    areas: { en: ["Dammam", "Khobar"], ar: ["الدمام", "الخبر"] },
+    works: [
+      {
+        ...img("dammam-factory-sign", 685, 426),
+        product: "halo-lit-arabic-illuminated-letters",
+        en: { title: "Halo-lit factory sign", text: "Dark letters and a large logo with white light behind them, high on an industrial building and readable from outside the fence at night.", alt: "Halo-lit company name and round logo on a factory wall in Dammam at night, with an installer on a boom lift" },
+        ar: { title: "لوحة مصنع بإضاءة خلفية", text: "حروف داكنة وشعار كبير بإضاءة بيضاء من الخلف، في أعلى مبنى صناعي وتُقرأ ليلاً من خارج السور.", alt: "اسم شركة وشعار دائري بإضاءة خلفية على جدار مصنع في الدمام ليلاً، وفنّي على رافعة" },
+      },
+      {
+        ...img("dammam-office-letters", 780, 474),
+        product: "3d-led-letter-signage",
+        en: { title: "Free-standing lit letters", text: "Red and white illuminated letters with a heart, standing on a low base inside a workplace as a photo spot for staff and visitors.", alt: "Free-standing red and white illuminated letters with a heart on a low base inside an office in Dammam" },
+        ar: { title: "حروف مضيئة قائمة على قاعدة", text: "حروف مضيئة بالأحمر والأبيض مع قلب، على قاعدة منخفضة داخل مقر العمل، ركناً للتصوير للموظفين والزوار.", alt: "حروف مضيئة حمراء وبيضاء مع قلب على قاعدة منخفضة داخل مكتب في الدمام" },
+      },
+      {
+        ...img("dammam-kiosk-hoarding", 580, 361),
+        product: "building-wraps-hoarding-graphics",
+        en: { title: "Kiosk sign and “coming soon” hoarding", text: "Printed graphics around a gelato kiosk before its opening, with the shop sign fitted above.", alt: "Gelato kiosk in Dammam behind a printed coming soon hoarding while two installers fit the sign above" },
+        ar: { title: "لوحة كشك وسور «قريباً»", text: "جرافيك مطبوع حول كشك جيلاتو قبل افتتاحه، مع تركيب لوحة المحل في الأعلى.", alt: "كشك جيلاتو في الدمام خلف سور مطبوع يعلن الافتتاح قريباً، وفنّيان يركّبان اللوحة في الأعلى" },
+      },
+      {
+        ...img("dammam-office-logo-panel", 750, 316),
+        product: "entrance-arches-reception-branding",
+        en: { title: "Backlit office logo panel", text: "Gold mirror-finish letters on a dark panel, with warm light around the edges, on the wall behind a desk.", alt: "Dark logo panel with gold mirror-finish letters and warm backlight on an office wall in Dammam" },
+        ar: { title: "لوحة شعار مكتبية بإضاءة خلفية", text: "حروف ذهبية بلمعة المرآة على لوح داكن بإضاءة دافئة حول الأطراف، على الجدار خلف المكتب.", alt: "لوح شعار داكن بحروف ذهبية لامعة وإضاءة خلفية دافئة على جدار مكتب في الدمام" },
+      },
+    ],
+    products: ["halo-lit-arabic-illuminated-letters", "3d-led-letter-signage", "stainless-steel-signage", "wayfinding-safety-signage", "road-parking-signs", "custom-branded-safety-sets", "building-wraps-hoarding-graphics", "kiosks", "entrance-arches-reception-branding", "lama-stands", "custom-wallpaper", "signage-maintenance"],
+    en: {
+      city: "Dammam & Khobar",
+      title: "Signs & Advertising Agency for Dammam and Khobar",
+      description: "Signs for factories, offices and shops in Dammam and Khobar: halo-lit letters, logo panels, kiosk signs, hoardings and safety signs, made and installed.",
+      h1: "Signs and advertising in Dammam and Khobar",
+      intro: [
+        "From a factory name that has to be read at night to a logo behind a manager’s desk, All Star Productions makes and installs signs for companies in the Eastern Province.",
+        "We are a Riyadh company. The sign is built and tested in our workshop, then our team brings it to Dammam or Khobar and fits it.",
+      ],
+      worksTitle: "Signs we finished in Dammam",
+      adviceTitle: "Which sign suits your site?",
+      advice: [
+        { t: "Factories and warehouses", d: "Size the letters for the road, not for the gate. Tell us how far away drivers will be, and we suggest a letter height and show it on a photo of your building." },
+        { t: "Industrial site access", d: "Many plants ask for permits, safety gear and a booked time for lifting equipment. Send us the site rules early so they are in the plan before the team travels." },
+        { t: "Offices and receptions", d: "A backlit panel needs a power point behind it. Choose the place before painting or cladding the wall, so no cable shows." },
+        { t: "Shops and kiosks before opening", d: "A printed hoarding hides the work and announces the opening. Order it with the shop sign so the colours and logo match." },
+      ],
+      productsTitle: "Signs and branding to order",
+      faq: [
+        { q: "Is All Star Productions based in Dammam or Khobar?", a: "No, we are based in Riyadh. We make the work there and travel to the Eastern Province to install it." },
+        { q: "Can you put a sign on a high factory wall?", a: "Yes. We need photos of the wall, its height and what it is made of, and whether a lift can reach it. The lifting equipment is included in the plan and the quote." },
+        { q: "Do you make safety and parking signs for industrial sites?", a: "Yes. We make wayfinding, safety, road and parking signs, and they can be ordered together with the main company sign." },
+        { q: "Do you work in Khobar and Dhahran too?", a: "Yes, we can deliver and install there. Tell us the exact location so transport is right in the quote." },
+      ],
+      linkLead: "In the Eastern Province? See",
+      link: "the signs we finished in Dammam",
+    },
+    ar: {
+      city: "الدمام والخبر",
+      title: "لوحات الدمام والخبر: حروف مضيئة ولوحات مصانع",
+      description: "لوحات في الدمام والخبر للمصانع والمكاتب والمحلات: حروف بإضاءة خلفية ولوحات شعار وأكشاك وأسوار مطبوعة ولوحات سلامة، تصنيع وتركيب.",
+      h1: "لوحات ودعاية وإعلان في الدمام والخبر",
+      intro: [
+        "من اسم مصنع يجب أن يُقرأ ليلاً إلى شعار خلف مكتب المدير، تصنع أول ستار للإنتاج اللوحات وتركّبها للشركات في المنطقة الشرقية.",
+        "نحن شركة في الرياض. تُصنع اللوحة وتُختبر في ورشتنا، ثم ينقلها فريقنا إلى الدمام أو الخبر ويركّبها.",
+      ],
+      worksTitle: "لوحات نفّذناها في الدمام",
+      adviceTitle: "أي لوحة تناسب موقعك؟",
+      advice: [
+        { t: "المصانع والمستودعات", d: "اختر حجم الحروف بحسب بُعد الطريق لا البوابة. أخبرنا بالمسافة بين السائقين والمبنى، فنقترح ارتفاع الحروف ونعرضه على صورة مبناك." },
+        { t: "دخول المواقع الصناعية", d: "تطلب مصانع كثيرة تصاريح ومعدات سلامة وموعداً محجوزاً لمعدات الرفع. أرسل اشتراطات الموقع مبكراً لتدخل في الخطة قبل سفر الفريق." },
+        { t: "المكاتب والاستقبال", d: "تحتاج اللوحة ذات الإضاءة الخلفية إلى نقطة كهرباء خلفها. حدّد مكانها قبل دهان الجدار أو تكسيته حتى لا يظهر أي سلك." },
+        { t: "المحلات والأكشاك قبل الافتتاح", d: "السور المطبوع يخفي الأعمال ويعلن عن الافتتاح. اطلبه مع لوحة المحل لتتطابق الألوان والشعار." },
+      ],
+      productsTitle: "لوحات وهوية يمكنك طلبها",
+      faq: [
+        { q: "هل مقر أول ستار في الدمام أو الخبر؟", a: "لا، مقرنا في الرياض. ننفّذ العمل هناك ونسافر إلى المنطقة الشرقية لتركيبه." },
+        { q: "هل تركّبون لوحة على جدار مصنع مرتفع؟", a: "نعم. نحتاج إلى صور الجدار وارتفاعه ومادته، ومعرفة إن كانت الرافعة تصل إليه. وتدخل معدات الرفع في الخطة وعرض السعر." },
+        { q: "هل تصنعون لوحات السلامة والمواقف للمواقع الصناعية؟", a: "نعم. نصنع اللوحات الإرشادية ولوحات السلامة والطرق والمواقف، ويمكن طلبها مع لوحة الشركة الرئيسية." },
+        { q: "هل تعملون في الخبر والظهران أيضاً؟", a: "نعم، يمكننا التوصيل والتركيب هناك. أخبرنا بالموقع بالضبط ليكون النقل صحيحاً في عرض السعر." },
+      ],
+      linkLead: "في المنطقة الشرقية؟ شاهد",
+      link: "اللوحات التي نفّذناها في الدمام",
     },
   },
 ]

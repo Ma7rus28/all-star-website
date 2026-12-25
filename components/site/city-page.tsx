@@ -28,7 +28,7 @@ export function CityPage({ city, lang }: { city: City; lang: Locale }) {
       url,
       image: city.works.map((w) => `${siteUrl}${w.src}`),
       provider: { "@id": `${siteUrl}/#business` },
-      areaServed: { "@type": "City", name: c.city },
+      areaServed: (city.areas?.[lang] ?? [c.city]).map((name) => ({ "@type": "City", name })),
     },
     faqJsonLd(c.faq),
     {
