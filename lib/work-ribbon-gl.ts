@@ -72,7 +72,10 @@ export function startRibbon(track: HTMLElement, stage: HTMLElement): () => void 
   const canvas = stage.querySelector("canvas")!
   const words = [...stage.querySelectorAll<HTMLElement>(".ribbon-word")]
   const links = [...stage.querySelectorAll<HTMLElement>("[data-ribbon-card]")]
-  const photos = links.map((l) => l.querySelector("img")!)
+  const landing = links.map((l) => l.querySelector("img")!)
+  // Passing photos lead the ribbon; the ones that land in the grid come last.
+  const photos = [...stage.querySelectorAll<HTMLImageElement>("[data-ribbon-passing] img"), ...landing]
+  const lead = photos.length - landing.length
   const giveUp = () => {
     delete track.dataset.live
     track.dataset.static = ""
@@ -147,8 +150,6 @@ export function startRibbon(track: HTMLElement, stage: HTMLElement): () => void 
   }
 
   const rtl = getComputedStyle(stage).direction === "rtl" ? -1 : 1
-  // The photos go by twice, for a long ribbon; the second set is the one that lands in the grid.
-  const order = [...photos.keys(), ...photos.keys()]
   let W = 1
   let H = 1
   let tanY = 1
@@ -169,7 +170,7 @@ export function startRibbon(track: HTMLElement, stage: HTMLElement): () => void 
     // On phones the cards are larger and the ribbon uses more of the height.
     cardW = portrait ? 3.4 : 2.1
     rail = buildRail(portrait ? 2.2 : 1)
-    slots = photos.map((img) => {
+    slots = landing.map((img) => {
       const r = img.parentElement!.getBoundingClientRect()
       const unit = (2 * GRID_Z * TAN_X) / W
       return {
@@ -235,14 +236,14 @@ export function startRibbon(track: HTMLElement, stage: HTMLElement): () => void 
     gl.uniform2f(u.proj, 1 / TAN_X, 1 / tanY)
 
     const step = cardW + 0.03
-    const run = rail.total + order.length * step
+    const run = rail.total + photos.length * step
     const head = run * span(p, START, END)
     const leaves = rail.total - cardW
     const drawn: { depth: number; draw: () => void }[] = []
-    order.forEach((photo, i) => {
+    photos.forEach((_, i) => {
       const s = head - i * step
-      const { texture, ready, crop } = textures[photo]
-      const lands = i >= slots.length
+      const { texture, ready, crop } = textures[i]
+      const slot = i - lead
       const paint = (radius: number, flip: boolean) => {
         gl.bindTexture(gl.TEXTURE_2D, texture)
         gl.uniform4f(u.crop, crop[0], crop[1], crop[2], crop[3])
@@ -262,13 +263,13 @@ export function startRibbon(track: HTMLElement, stage: HTMLElement): () => void 
           const flip = (b[0] / -b[2] - a[0] / -a[2]) * rtl < 0
           drawn.push({ depth: -middle.p[2], draw: () => (poseRibbon(s), paint(0.05, flip)) })
         }
-      } else if (lands) {
+      } else if (slot >= 0) {
         const from = mix(START, END, (leaves + i * step) / run)
         const q = out(span(p, from, from + FLIGHT))
         landed = q > 0.999
-        if (q > 0.001) drawn.push({ depth: GRID_Z, draw: () => (poseSlot(photo, q), paint(slots[photo].radius, false)) })
+        if (q > 0.001) drawn.push({ depth: GRID_Z, draw: () => (poseSlot(slot, q), paint(slots[slot].radius, false)) })
       }
-      if (lands) links[photo].toggleAttribute("data-landed", landed)
+      if (slot >= 0) links[slot].toggleAttribute("data-landed", landed)
     })
     // Far cards first, so near ones cover them.
     drawn.sort((a, b) => b.depth - a.depth).forEach((d) => d.draw())

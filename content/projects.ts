@@ -94,6 +94,122 @@ export const projects: Project[] = [
     },
   },
   {
+    slug: "artat-bionote-exhibition-stand",
+    media: { kind: "photo", src: "/images/projects/artat-bionote-exhibition-stand.jpg", width: 1600, height: 1200 },
+    links: ["/riyadh/exhibition-stand-builders"],
+    en: {
+      title: "Artat Enterprise and Bionote exhibition stand",
+      summary: "An open exhibition stand for Artat Enterprise with Bionote: a curved white and red canopy edged with light, columns with light strips, illuminated logo signs, glowing counters, a digital screen and a raised floor with an access ramp.",
+      scope: ["Curved canopy with light edges", "Illuminated logo signs", "Counters with built-in lighting", "Digital screen display", "Raised floor with ramp"],
+      alt: "White and red exhibition stand for Artat Enterprise and Bionote with a curved lit canopy, illuminated logos and glowing counters",
+    },
+    ar: {
+      title: "جناح أرطات وبايونوت في المعرض",
+      summary: "جناح معرض مفتوح لأرطات مع بايونوت: مظلة منحنية بالأبيض والأحمر بحواف مضيئة، وأعمدة بخطوط إضاءة، وشعارات مضيئة، وكاونترات مضاءة، وشاشة رقمية، وأرضية مرتفعة بمنحدر للدخول.",
+      scope: ["مظلة منحنية بحواف مضيئة", "شعارات مضيئة", "كاونترات بإضاءة مدمجة", "شاشة عرض رقمية", "أرضية مرتفعة بمنحدر"],
+      alt: "جناح معرض بالأبيض والأحمر لأرطات وبايونوت بمظلة منحنية مضيئة وشعارات وكاونترات مضاءة",
+    },
+  },
+  {
+    slug: "natua-liqa-exhibition-stand",
+    media: { kind: "photo", src: "/images/projects/natua-liqa-exhibition-stand.jpg", width: 1200, height: 1600 },
+    links: ["/riyadh/exhibition-stand-builders"],
+    en: {
+      title: "Natua and Liqa exhibition stand",
+      summary: "A corner exhibition stand for Natua and Liqa: white and green display units with arched shelves, raised logo signs, a round overhead header, a branded reception counter and a clear display box on a raised wood-look floor.",
+      scope: ["Arched product display units", "Raised logo signs and overhead header", "Branded reception counter", "Clear product display box", "Raised wood-look floor"],
+      alt: "Natua and Liqa exhibition stand with white and green arched shelving, logo signs and a branded counter on a wood-look floor",
+    },
+    ar: {
+      title: "جناح ناتوا ولقاء في المعرض",
+      summary: "جناح معرض على زاوية لناتوا ولقاء: وحدات عرض بالأبيض والأخضر برفوف مقوّسة، ولوحات شعار مرتفعة، وإطار علوي دائري، وكاونتر استقبال بهوية العلامة، وصندوق عرض شفاف على أرضية مرتفعة بمظهر الخشب.",
+      scope: ["وحدات عرض برفوف مقوّسة", "لوحات شعار مرتفعة وإطار علوي", "كاونتر استقبال بهوية العلامة", "صندوق عرض شفاف للمنتجات", "أرضية مرتفعة بمظهر الخشب"],
+      alt: "جناح ناتوا ولقاء برفوف مقوّسة بالأبيض والأخضر ولوحات شعار وكاونتر بهوية العلامة على أرضية بمظهر الخشب",
+    },
+  },
+  {
+    slug: "bedowin-storefront-sign",
+    media: { kind: "photo", src: "/images/projects/bedowin-storefront-sign.jpg", width: 1600, height: 900 },
+    links: ["/products/halo-lit-arabic-illuminated-letters", "/riyadh/advertising-signage-printing"],
+    en: {
+      title: "BEDOWIN illuminated shop sign",
+      summary: "A shop-front sign for BEDOWIN: black 3D letters with lit edges and small triangle details, mounted on slim rails above the entrance.",
+      scope: ["Black 3D letters", "Lit edges", "Triangle details from the logo", "Mounting rails above the entrance"],
+      alt: "BEDOWIN shop sign in black 3D letters with lit edges above a glass store entrance",
+    },
+    ar: {
+      title: "لوحة محل BEDOWIN المضيئة",
+      summary: "لوحة واجهة لمحل BEDOWIN: حروف بارزة سوداء بحواف مضيئة مع مثلثات صغيرة من الشعار، مثبّتة على قضبان رفيعة فوق المدخل.",
+      scope: ["حروف بارزة سوداء", "حواف مضيئة", "مثلثات من الشعار", "قضبان تثبيت فوق المدخل"],
+      alt: "لوحة محل BEDOWIN بحروف بارزة سوداء وحواف مضيئة فوق مدخل زجاجي",
+    },
+  },
+  {
+    slug: "studio-b-halo-lit-sign",
+    media: { kind: "photo", src: "/images/projects/studio-b-halo-lit-sign.jpg", width: 1600, height: 738 },
+    links: ["/products/halo-lit-arabic-illuminated-letters", "/riyadh/advertising-signage-printing"],
+    en: {
+      title: "Studio B Home Décor halo-lit sign",
+      summary: "A halo-lit sign for Studio B Home Décor: black letters standing off the wall, with white light glowing behind them, above the shop windows.",
+      scope: ["Black raised letters", "White halo lighting behind the letters", "Two-line sign above the shop windows"],
+      alt: "Studio B Home Décor sign in black letters with white halo lighting on a grey shop wall",
+    },
+    ar: {
+      title: "لوحة Studio B بإضاءة خلفية",
+      summary: "لوحة بإضاءة خلفية لمحل Studio B Home Décor: حروف سوداء بارزة عن الجدار يضيء خلفها نور أبيض، فوق واجهات المحل.",
+      scope: ["حروف سوداء بارزة", "إضاءة بيضاء خلف الحروف", "لوحة من سطرين فوق واجهات المحل"],
+      alt: "لوحة Studio B Home Décor بحروف سوداء وإضاءة بيضاء خلفية على جدار رمادي",
+    },
+  },
+  {
+    slug: "hanging-snowflake-decoration",
+    media: { kind: "photo", src: "/images/projects/hanging-snowflake-decoration.jpg", width: 1600, height: 1200 },
+    en: {
+      title: "Hanging snowflake decoration",
+      summary: "A winter ceiling decoration for an entrance hall: white snowflakes in several sizes and soft snowballs, hung on thin lines at different heights.",
+      scope: ["White snowflakes in several sizes", "Soft snowballs", "Hanging at different heights"],
+      alt: "White snowflakes and snowballs hanging from a slatted ceiling in an entrance hall",
+    },
+    ar: {
+      title: "ديكور ندف ثلج معلّقة",
+      summary: "ديكور شتوي لسقف مدخل: ندف ثلج بيضاء بمقاسات مختلفة وكرات ثلج ناعمة، معلّقة بخيوط رفيعة على ارتفاعات متفاوتة.",
+      scope: ["ندف ثلج بيضاء بمقاسات مختلفة", "كرات ثلج ناعمة", "تعليق على ارتفاعات متفاوتة"],
+      alt: "ندف ثلج وكرات ثلج بيضاء معلّقة من سقف بشرائح في مدخل",
+    },
+  },
+  {
+    slug: "giant-envelope-props",
+    media: { kind: "photo", src: "/images/projects/giant-envelope-props.jpg", width: 1200, height: 1600 },
+    en: {
+      title: "Giant envelope display props",
+      summary: "Oversized white envelope props, each closed with a dark red heart, wrapped and ready for delivery.",
+      scope: ["Oversized envelope shapes", "Dark red heart seals", "Protective wrapping for delivery"],
+      alt: "Large white envelope props with dark red hearts, wrapped in clear film in a workshop",
+    },
+    ar: {
+      title: "مجسمات ظروف عملاقة",
+      summary: "مجسمات كبيرة على شكل ظروف بيضاء، يغلق كلاً منها قلب أحمر داكن، مغلّفة وجاهزة للتسليم.",
+      scope: ["مجسمات ظروف كبيرة", "قلوب حمراء داكنة", "تغليف للحماية عند النقل"],
+      alt: "مجسمات ظروف بيضاء كبيرة بقلوب حمراء داكنة مغلّفة بغلاف شفاف في الورشة",
+    },
+  },
+  {
+    slug: "contour-wall-graphics",
+    media: { kind: "photo", src: "/images/projects/contour-wall-graphics.jpg", width: 1600, height: 906 },
+    en: {
+      title: "Contour line wall graphics",
+      summary: "A full-wall graphic for a waiting area: flowing map-style contour lines on black, with bold yellow lines running across the whole wall.",
+      scope: ["Full-wall graphic", "Contour line pattern on black", "Yellow accent lines", "Fitting around switches and panels"],
+      alt: "Black wall graphic with flowing contour lines and bold yellow lines behind a row of waiting chairs",
+    },
+    ar: {
+      title: "جرافيك جداري بخطوط كنتورية",
+      summary: "جرافيك يغطي جداراً كاملاً في منطقة انتظار: خطوط انسيابية تشبه خرائط التضاريس على خلفية سوداء، مع خطوط صفراء بارزة تمتد على الجدار.",
+      scope: ["جرافيك لكامل الجدار", "نقش خطوط كنتورية على الأسود", "خطوط صفراء بارزة", "تركيب حول المفاتيح واللوحات"],
+      alt: "جرافيك جداري أسود بخطوط انسيابية وخطوط صفراء بارزة خلف كراسي انتظار",
+    },
+  },
+  {
     slug: "my-ideas-wall-lettering",
     media: {
       kind: "video",
