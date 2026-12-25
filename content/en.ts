@@ -516,7 +516,6 @@ export const en = {
     related: "Related projects",
     viewProject: "See the project",
   },
-  seasonalLabel: "Founding Day gifts",
   cityLinks: {
     lead: "We also work in",
     eyebrow: "Jeddah · Dammam · Khobar",

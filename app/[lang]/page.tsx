@@ -18,6 +18,11 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
   const { lang } = await params
   if (!hasLocale(lang)) notFound()
   const t = getDict(lang)
+  const season = seasonal.map((s) => s.slug)
+  const seasonFirst = [
+    ...season.flatMap((slug) => products.filter((p) => p.slug === slug)),
+    ...products.filter((p) => !season.includes(p.slug)),
+  ]
 
   return (
     <>
@@ -57,7 +62,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
             lang={lang}
             quoteMessage={t.whatsapp.productMessage}
             pageBase={`${siteUrl}/${lang}`}
-            items={[...products].sort((a, b) => Number(b.slug === seasonal) - Number(a.slug === seasonal)).map((p) => ({
+            items={seasonFirst.map((p) => ({
               slug: p.slug,
               cat: p.cat,
               name: p[lang].name,

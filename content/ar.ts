@@ -518,7 +518,6 @@ export const ar: Dict = {
     related: "مشاريع ذات صلة",
     viewProject: "شاهد المشروع",
   },
-  seasonalLabel: "توزيعات يوم التأسيس",
   cityLinks: {
     lead: "نعمل أيضاً في",
     eyebrow: "جدة · الدمام · الخبر",

@@ -45,10 +45,13 @@ export type Product = {
 const img = (name: string, zoom = false) => ({ src: `/images/work/${name}`, zoom })
 
 /**
- * The season's page: first in the home catalogue and in the Catalogue menu.
- * After Founding Day (22 February) change it, or set it to "" for none.
+ * The season's pages, in order: first in the home catalogue and in the Catalogue menu, with the menu label.
+ * Update after Founding Day (22 February) and after Ramadan and Eid; leave empty for none.
  */
-export const seasonal = "founding-day-national-day-gifts"
+export const seasonal: { slug: string; en: string; ar: string }[] = [
+  { slug: "founding-day-national-day-gifts", en: "Founding Day gifts", ar: "توزيعات يوم التأسيس" },
+  { slug: "ramadan-eid-giveaway-bags", en: "Ramadan gifts", ar: "توزيعات رمضان" },
+]
 
 export const products: Product[] = [
   {
