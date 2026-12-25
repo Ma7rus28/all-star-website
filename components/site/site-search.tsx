@@ -7,6 +7,7 @@ import type { Dict } from "@/content"
 import type { Locale } from "@/lib/i18n"
 import type { SearchEntry } from "@/lib/search"
 import { loadSearchIndex } from "@/lib/search-client"
+import { fold } from "@/lib/suggest"
 import { cn } from "@/lib/utils"
 import {
   Dialog,
@@ -14,19 +15,6 @@ import {
   DialogDescription,
   DialogTitle,
 } from "@/components/ui/dialog"
-
-// Folds case, Arabic diacritics and letter variants so "اعلان" finds "إعلان".
-const fold = (s: string) =>
-  s
-    .toLowerCase()
-    .normalize("NFKD")
-    .replace(/[ً-ٰٟـ̀-ͯ]/g, "")
-    .replace(/[أإآٱ]/g, "ا")
-    .replace(/ى/g, "ي")
-    .replace(/ة/g, "ه")
-    .replace(/ؤ/g, "و")
-    .replace(/ئ/g, "ي")
-    .replace(/[^\p{L}\p{N}\s]/gu, " ")
 
 type Prepared = SearchEntry & { t: string; body: string }
 
@@ -83,7 +71,7 @@ export function SiteSearch({ t, lang }: { t: Dict["search"]; lang: Locale }) {
   }, [load])
 
   const prepared = useMemo<Prepared[]>(
-    () => (index ?? []).map((e) => ({ ...e, t: fold(e.title), body: fold(`${e.snippet} ${e.terms}`) })),
+    () => (index ?? []).map((e) => ({ ...e, t: fold(e.title), body: fold(`${e.snippet} ${e.terms} ${e.options?.join(" ") ?? ""}`) })),
     [index]
   )
   const suggested = useMemo(() => prepared.filter((e) => e.kind === "service").slice(0, 6), [prepared])

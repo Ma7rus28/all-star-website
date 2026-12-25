@@ -4,6 +4,7 @@ import { products } from "@/content/products"
 import { BriefBuilder } from "@/components/site/brief-builder"
 import { Catalogue } from "@/components/site/catalogue"
 import { Hero } from "@/components/site/hero"
+import { QuoteHelper } from "@/components/site/quote-helper"
 import { Pillars } from "@/components/site/pillars"
 import { Reviews } from "@/components/site/reviews"
 import { CtaBand, Faq, Marquee, Pricing, Process, SectionHead } from "@/components/site/sections"
@@ -44,6 +45,9 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
       <section id="catalogue" className="paper py-24 md:py-32">
         <div className="wrap">
           <SectionHead eyebrow={t.catalogue.eyebrow} title={t.catalogue.title} sub={t.catalogue.sub} />
+          <div className="mt-10">
+            <QuoteHelper key={lang} t={t.helper} lang={lang} />
+          </div>
           <Catalogue
             t={t.catalogue}
             lang={lang}

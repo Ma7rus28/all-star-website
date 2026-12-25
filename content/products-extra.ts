@@ -431,7 +431,7 @@ export const extraProducts: Product[] = [
     slug: "delegate-press-kits",
     photo: { src: "/images/work/stock-delegate-press-kits.webp" },
     cat: "gifts",
-    related: ["event-giveaways-lanyards", "corporate-gifts", "gift-boxes-packaging"],
+    related: ["event-giveaways-lanyards", "notebooks-notepads-folders", "gift-boxes-packaging"],
     en: {
       name: "Delegate & press kits",
       card: "Branded welcome kits for delegates, VIPs and media: bags, notebooks, badges and gifts.",

@@ -60,7 +60,7 @@ export const nfcProducts: Product[] = [
     slug: "nfc-qr-menu-cards",
     photo: { src: "/images/work/nfc-qr-menu-cards.webp" },
     cat: "custom",
-    related: ["digital-menu-social-link-websites", "google-review-stands-nfc-qr", "google-review-nfc-cards"],
+    related: ["digital-menu-social-link-websites", "restaurant-menu-printing", "google-review-stands-nfc-qr"],
     en: {
       name: "Menu cards (NFC + QR)",
       card: "Table cards that open your digital menu with a tap or a scan. From 25 SAR.",

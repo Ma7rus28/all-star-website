@@ -8,6 +8,7 @@ import { getProduct, products } from "@/content/products"
 import { productExtras } from "@/content/product-faqs"
 import { ProductVisual } from "@/components/site/product-visual"
 import { Reveal } from "@/components/site/reveal"
+import { QuoteHelper } from "@/components/site/quote-helper"
 import { RelatedProjects } from "@/components/site/related-projects"
 import { CtaBand } from "@/components/site/sections"
 import { hasLocale, locales } from "@/lib/i18n"
@@ -127,6 +128,7 @@ export default async function ProductPage({ params }: PageProps<"/[lang]/product
               <CallButton t={t.reach} />
             </div>
             <ReplyNote t={t.reach} className="mt-4" />
+            <QuoteHelper key={`${lang}-${slug}`} t={t.helper} lang={lang} product={{ name: c.name, options: c.features }} variant="link" />
           </div>
           <div className="relative aspect-[4/3] overflow-hidden rounded-3xl border border-border bg-muted">
             <ProductVisual

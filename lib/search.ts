@@ -15,6 +15,8 @@ export type SearchEntry = {
   snippet: string
   /** Extra words that should match but are not displayed. */
   terms: string
+  /** Products only: the "What you get" points. Searchable, and offered as choices in the quote helper. */
+  options?: string[]
   href: string
 }
 
@@ -60,7 +62,8 @@ export function buildSearchIndex(lang: Locale): SearchEntry[] {
     kind: "product",
     title: p[lang].name,
     snippet: p[lang].card,
-    terms: `${p[lang].h1} ${p[lang].features.join(" ")} ${p[lang].uses.join(" ")}`,
+    terms: `${p[lang].h1} ${p[lang].uses.join(" ")}`,
+    options: p[lang].features,
     href: `${base}/products/${p.slug}`,
   }))
 

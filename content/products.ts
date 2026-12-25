@@ -91,6 +91,7 @@ export const products: Product[] = [
   {
     slug: "business-cards-stationery-printing",
     cat: "print",
+    related: ["flyers-brochures-printing", "notebooks-notepads-folders", "booklet-catalogue-printing"],
     photo: img("stationery.webp"),
     en: {
       name: "Business cards & stationery",
@@ -117,7 +118,7 @@ export const products: Product[] = [
     slug: "booklet-catalogue-printing",
     cat: "print",
     photo: img("booklets.webp"),
-    related: ["business-cards-stationery-printing", "rubber-stamps", "sticker-label-printing"],
+    related: ["flyers-brochures-printing", "business-cards-stationery-printing", "notebooks-notepads-folders"],
     en: {
       name: "Booklets & catalogues",
       card: "Saddle-stitched, perfect-bound, wire-O and hardcover booklets, catalogues and company profiles.",
@@ -169,7 +170,7 @@ export const products: Product[] = [
     slug: "cups-food-packaging",
     cat: "print",
     photo: img("cups-food-packaging.webp"),
-    related: ["sticker-label-printing", "custom-bags-caps-mugs", "booklet-catalogue-printing"],
+    related: ["restaurant-menu-printing", "sticker-label-printing", "custom-bags-caps-mugs"],
     en: {
       name: "Printed cups & food packaging",
       card: "Paper and double-wall cups, burger and food boxes, takeaway bags and labels with your brand.",
