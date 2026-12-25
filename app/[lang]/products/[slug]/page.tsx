@@ -3,6 +3,7 @@ import Link from "next/link"
 import { notFound } from "next/navigation"
 import { ArrowRight, BadgePercent, Check, Zap } from "lucide-react"
 import { getDict } from "@/content"
+import { citiesFor } from "@/content/cities"
 import { hubFor } from "@/content/product-hubs"
 import { getProduct, products } from "@/content/products"
 import { productExtras } from "@/content/product-faqs"
@@ -231,6 +232,15 @@ export default async function ProductPage({ params }: PageProps<"/[lang]/product
             .
           </p>
         )}
+        {citiesFor(slug).map((x) => (
+          <p key={x.slug} className="text-lg md:col-span-2">
+            {x[lang].linkLead}{" "}
+            <Link href={`/${lang}/${x.slug}`} className="font-semibold text-gold underline underline-offset-4">
+              {x[lang].link}
+            </Link>
+            .
+          </p>
+        ))}
       </div>
 
       {extra && (

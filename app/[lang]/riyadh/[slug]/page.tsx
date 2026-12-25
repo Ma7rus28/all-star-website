@@ -5,6 +5,7 @@ import { notFound } from "next/navigation"
 import { CallButton, ReplyNote } from "@/components/site/reach"
 import { ArrowRight, Check } from "lucide-react"
 import { getDict } from "@/content"
+import { cities } from "@/content/cities"
 import { getLanding, landings } from "@/content/landings"
 import { getProduct, products } from "@/content/products"
 import { LazyVideo } from "@/components/site/lazy-video"
@@ -250,6 +251,16 @@ export default async function RiyadhLanding({ params }: PageProps<"/[lang]/riyad
             {c.areaTitle}
           </h2>
           <p className="mt-4 max-w-3xl text-lg text-muted-foreground">{c.area}</p>
+          {landing.pillar === "advertising" &&
+            cities.map((x) => (
+            <p key={x.slug} className="mt-4 text-lg">
+              {x[lang].linkLead}{" "}
+              <Link href={`/${lang}/${x.slug}`} className="font-semibold text-gold underline underline-offset-4">
+                {x[lang].link}
+              </Link>
+              .
+            </p>
+          ))}
         </section>
       </div>
 

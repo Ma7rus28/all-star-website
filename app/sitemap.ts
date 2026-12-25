@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next"
+import { cities } from "@/content/cities"
 import { landings } from "@/content/landings"
 import { activeOffers, embedUrl, thumbUrl, videoOffers } from "@/content/offers"
 import { projects } from "@/content/projects"
@@ -49,6 +50,8 @@ const offerMedia = (lang: Locale) => ({
   })),
 })
 
+const cityPhotos = new Map(cities.map((c) => [`/${c.slug}`, c.works.map((w) => `${siteUrl}${w.src}`)]))
+
 // Demo videos on the Riyadh service pages.
 const landingMedia = (lang: Locale, path: string) => {
   const l = landings.find((x) => `/riyadh/${x.slug}` === path)
@@ -77,7 +80,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: legalPaths.has(path) ? site.legalUpdated : contentUpdated,
       changeFrequency: path === "" ? ("weekly" as const) : ("monthly" as const),
       priority:
-        path === "" ? 1 : path === "/services" || path === "/projects" || path === "/offers" || path === "/contact" ? 0.8 : path.startsWith("/riyadh/") ? 0.9 : path.startsWith("/industries/") ? 0.8 : path.startsWith("/products/") ? 0.7 : 0.4,
+        path === "" ? 1 : path === "/services" || path === "/projects" || path === "/offers" || path === "/contact" ? 0.8 : path.startsWith("/riyadh/") || cityPhotos.has(path) ? 0.9 : path.startsWith("/industries/") ? 0.8 : path.startsWith("/products/") ? 0.7 : 0.4,
       alternates: {
         languages: {
           ...Object.fromEntries(locales.map((l) => [l, `${siteUrl}/${l}${path}`])),
@@ -87,6 +90,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       ...(path === "/projects" && projectMedia(lang)),
       ...(path === "/offers" && activeOffers().length > 0 && offerMedia(lang)),
       ...(path.startsWith("/riyadh/") && landingMedia(lang, path)),
+      ...(cityPhotos.has(path) && { images: cityPhotos.get(path) }),
     }))
   )
 }

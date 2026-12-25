@@ -42,6 +42,8 @@ const copy: Record<Hub, Record<Locale, { lead: string; link: string }>> = {
   },
 }
 
+export const hubLink = (hub: Hub, lang: Locale) => ({ href: `/${lang}/riyadh/${hub}`, ...copy[hub][lang] })
+
 export function hubFor(slug: string, lang: Locale) {
   if (none.includes(slug)) return null
   const hub: Hub = stand.includes(slug)
@@ -49,5 +51,5 @@ export function hubFor(slug: string, lang: Locale) {
     : event.includes(slug)
       ? "event-management-company"
       : "advertising-signage-printing"
-  return { href: `/${lang}/riyadh/${hub}`, ...copy[hub][lang] }
+  return hubLink(hub, lang)
 }

@@ -1,4 +1,5 @@
 import type { Metadata } from "next"
+import { cities } from "@/content/cities"
 import { industries } from "@/content/industries"
 import { landings } from "@/content/landings"
 import { products } from "@/content/products"
@@ -32,6 +33,7 @@ export const indexablePaths = [
   "/offers",
   "/contact",
   ...landings.map((l) => `/riyadh/${l.slug}`),
+  ...cities.map((c) => `/${c.slug}`),
   ...industries.map((i) => `/industries/${i.slug}`),
   ...products.map((p) => `/products/${p.slug}`),
   "/privacy",
