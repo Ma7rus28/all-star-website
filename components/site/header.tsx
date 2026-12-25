@@ -1,6 +1,7 @@
 import Link from "next/link"
 import { Phone } from "lucide-react"
 import { cities } from "@/content/cities"
+import { seasonal } from "@/content/products"
 import { isSet, site, telHref } from "@/lib/site"
 import type { Dict } from "@/content"
 import type { Locale } from "@/lib/i18n"
@@ -49,6 +50,7 @@ export function Header({
   reach,
   helper,
   cityLead,
+  seasonalLabel,
 }: {
   lang: Locale
   t: Dict["nav"]
@@ -58,12 +60,14 @@ export function Header({
   search: Dict["search"]
   helper: Dict["helper"]
   cityLead: string
+  seasonalLabel: string
 }) {
   const links = navLinks(lang, t)
   const catalogueHref = `/${lang}#catalogue`
   const catLinks: CatalogueLink[] = cats
     .filter((c) => c.id !== "all")
     .map((c) => ({ href: `/${lang}#catalogue-${c.id}`, label: c.label }))
+  if (seasonal) catLinks.unshift({ href: `/${lang}/products/${seasonal}`, label: seasonalLabel, gold: true })
   return (
     <header data-site-header className="fixed inset-x-0 top-0 z-40 border-b border-border bg-ink/75 backdrop-blur-md">
       <HeaderCompact />

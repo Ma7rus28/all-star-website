@@ -44,6 +44,12 @@ export type Product = {
 
 const img = (name: string, zoom = false) => ({ src: `/images/work/${name}`, zoom })
 
+/**
+ * The season's page: first in the home catalogue and in the Catalogue menu.
+ * After Founding Day (22 February) change it, or set it to "" for none.
+ */
+export const seasonal = "founding-day-national-day-gifts"
+
 export const products: Product[] = [
   {
     slug: "large-format-banner-printing",

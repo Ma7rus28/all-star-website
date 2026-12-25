@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation"
 import { getDict } from "@/content"
 import { cities } from "@/content/cities"
-import { products } from "@/content/products"
+import { products, seasonal } from "@/content/products"
 import { BriefBuilder } from "@/components/site/brief-builder"
 import { CityLinks } from "@/components/site/city-links"
 import { Catalogue } from "@/components/site/catalogue"
@@ -57,7 +57,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
             lang={lang}
             quoteMessage={t.whatsapp.productMessage}
             pageBase={`${siteUrl}/${lang}`}
-            items={products.map((p) => ({
+            items={[...products].sort((a, b) => Number(b.slug === seasonal) - Number(a.slug === seasonal)).map((p) => ({
               slug: p.slug,
               cat: p.cat,
               name: p[lang].name,

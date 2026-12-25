@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react"
 import { ChevronDown } from "lucide-react"
 import { cn } from "@/lib/utils"
 
-export type CatalogueLink = { href: string; label: string }
+export type CatalogueLink = { href: string; label: string; /** Season's page, shown in gold. */ gold?: boolean }
 
 /** Clicking the item that is already in the URL changes nothing, so no `hashchange` fires: send one. */
 export function refireIfSameHash(href: string) {
@@ -71,7 +71,10 @@ export function CatalogueMenu({ label, items }: { label: string; items: Catalogu
                   setOpen(false)
                   refireIfSameHash(i.href)
                 }}
-                className="flex min-h-11 items-center rounded-xl px-3.5 text-[0.9375rem] font-medium whitespace-nowrap text-muted-foreground transition-colors hover:bg-foreground/10 hover:text-foreground focus-visible:bg-foreground/10 focus-visible:text-foreground"
+                className={cn(
+                  "flex min-h-11 items-center rounded-xl px-3.5 text-[0.9375rem] font-medium whitespace-nowrap transition-colors hover:bg-foreground/10 hover:text-foreground focus-visible:bg-foreground/10 focus-visible:text-foreground",
+                  i.gold ? "text-gold" : "text-muted-foreground"
+                )}
               >
                 {i.label}
               </a>

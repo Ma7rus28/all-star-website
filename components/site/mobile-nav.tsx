@@ -13,7 +13,7 @@ import {
   SheetTitle,
   SheetTrigger,
 } from "@/components/ui/sheet"
-import { refireIfSameHash } from "./catalogue-menu"
+import { refireIfSameHash, type CatalogueLink } from "./catalogue-menu"
 
 export function MobileNav({
   lang,
@@ -29,7 +29,7 @@ export function MobileNav({
   t: Dict["nav"]
   links: { href: string; label: string }[]
   catalogueHref: string
-  catLinks: { href: string; label: string }[]
+  catLinks: CatalogueLink[]
   callLabel: string
   cityLead: string
   cityLinks: { href: string; label: string }[]
@@ -100,7 +100,7 @@ export function MobileNav({
                             setOpen(false)
                             refireIfSameHash(c.href)
                           }}
-                          className="flex min-h-11 items-center text-lg font-medium text-muted-foreground hover:text-gold"
+                          className={`flex min-h-11 items-center text-lg font-medium hover:text-gold ${c.gold ? "text-gold" : "text-muted-foreground"}`}
                         >
                           {c.label}
                         </a>
