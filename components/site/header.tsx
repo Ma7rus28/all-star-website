@@ -1,5 +1,6 @@
 import Link from "next/link"
 import { Phone } from "lucide-react"
+import { cities } from "@/content/cities"
 import { isSet, site, telHref } from "@/lib/site"
 import type { Dict } from "@/content"
 import type { Locale } from "@/lib/i18n"
@@ -47,6 +48,7 @@ export function Header({
   cats,
   reach,
   helper,
+  cityLead,
 }: {
   lang: Locale
   t: Dict["nav"]
@@ -55,6 +57,7 @@ export function Header({
   reach: Dict["reach"]
   search: Dict["search"]
   helper: Dict["helper"]
+  cityLead: string
 }) {
   const links = navLinks(lang, t)
   const catalogueHref = `/${lang}#catalogue`
@@ -87,7 +90,7 @@ export function Header({
           >
             {t.quote}
           </Link>
-          <MobileNav lang={lang} t={t} callLabel={reach.callLabel} links={links} catalogueHref={catalogueHref} catLinks={catLinks} />
+          <MobileNav lang={lang} t={t} callLabel={reach.callLabel} links={links} catalogueHref={catalogueHref} catLinks={catLinks} cityLead={cityLead} cityLinks={cities.map((c) => ({ href: `/${lang}/${c.slug}`, label: c[lang].city }))} />
         </div>
       </div>
     </header>

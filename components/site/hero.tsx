@@ -20,10 +20,14 @@ export function Hero({
   t,
   lang,
   reach,
+  cityLead,
+  cities,
 }: {
   t: Dict["hero"];
   lang: Locale;
   reach: Dict["reach"];
+  cityLead: string;
+  cities: { href: string; label: string }[];
 }) {
   const hostRef = useRef<HTMLElement>(null);
   const demoRef = useRef<HTMLVideoElement>(null);
@@ -140,7 +144,19 @@ export function Hero({
             <p className="max-w-xl text-lg text-foreground/85 drop-shadow-[0_1px_12px_rgb(6_5_3)] md:text-xl">
               {t.sub}
             </p>
-            <div className="mt-10 flex flex-wrap gap-4">
+            <p className="mt-4 flex flex-wrap items-center gap-x-3 text-foreground/80 drop-shadow-[0_1px_12px_rgb(6_5_3)]">
+              {cityLead}
+              {cities.map((c) => (
+                <Link
+                  key={c.href}
+                  href={c.href}
+                  className="inline-flex min-h-11 items-center font-semibold text-gold underline underline-offset-4 hover:text-foreground"
+                >
+                  {c.label}
+                </Link>
+              ))}
+            </p>
+            <div className="mt-6 flex flex-wrap gap-4">
               <Link href={`/${lang}/contact`} className="btn btn-gold">
                 {t.cta}
                 <ArrowRight

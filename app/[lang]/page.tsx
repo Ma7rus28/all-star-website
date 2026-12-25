@@ -1,7 +1,9 @@
 import { notFound } from "next/navigation"
 import { getDict } from "@/content"
+import { cities } from "@/content/cities"
 import { products } from "@/content/products"
 import { BriefBuilder } from "@/components/site/brief-builder"
+import { CityLinks } from "@/components/site/city-links"
 import { Catalogue } from "@/components/site/catalogue"
 import { Hero } from "@/components/site/hero"
 import { Intelligence } from "@/components/site/intelligence"
@@ -19,7 +21,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
 
   return (
     <>
-      <Hero t={t.hero} lang={lang} reach={t.reach} />
+      <Hero t={t.hero} lang={lang} reach={t.reach} cityLead={t.cityLinks.lead} cities={cities.map((c) => ({ href: `/${lang}/${c.slug}`, label: c[lang].city }))} />
       <Marquee items={t.marquee} />
 
       <section id="services" className="py-24 md:py-32">
@@ -28,6 +30,8 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
           <Pillars t={t.pillars} lang={lang} />
         </div>
       </section>
+
+      <CityLinks t={t.cityLinks} lang={lang} />
 
       <WorkRibbon t={t.work} lang={lang} />
 

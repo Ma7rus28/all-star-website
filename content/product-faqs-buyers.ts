@@ -45,6 +45,7 @@ export const buyerExtras: Record<string, Record<Locale, ProductExtra>> = {
     en: {
       more: [],
       faq: [
+        { q: "Can the cups and the food packaging share one design?", a: "Yes. We print cups, boxes, bags and labels with the same logo and colours, so the whole order looks like one set." },
         { q: "Do you print paper cups with a logo in Riyadh?", a: "Yes. We print paper and double-wall cups with your logo in Riyadh, along with matching lids, boxes, bags and labels for cafés, restaurants and bakeries." },
         { q: "Single-wall or double-wall cups: which do I need?", a: "A double-wall cup has an air gap that keeps hot drinks comfortable to hold without a sleeve. A single-wall cup is lighter and suits cold or less hot drinks." },
         { q: "Can cups, boxes and bags carry the same design?", a: "Yes. We print cups, burger and pastry boxes, takeaway bags and labels in the same brand colours, and can prepare a seasonal design for all of them together." },
@@ -135,6 +136,7 @@ export const buyerExtras: Record<string, Record<Locale, ProductExtra>> = {
     en: {
       more: [],
       faq: [
+        { q: "What do you need for an LED screen rental quote?", a: "The event date and city, indoor or outdoor, the stage or wall size, how far the audience sits and what you will show on the screen." },
         { q: "Do you rent LED screens for events in Riyadh?", a: "Yes. We rent indoor and outdoor LED screens in Riyadh and across Saudi Arabia, set them up, connect the content and keep a technician on site during the event." },
         { q: "What size of LED screen do I need?", a: "It depends on the stage width and how far the last row sits. Send us the hall dimensions and the number of guests and we suggest a size." },
         { q: "What should I prepare for the screen?", a: "Your videos and slides, the event programme and the name of the person who will run the content. Power and access times at the venue should also be confirmed before set-up." },
@@ -459,6 +461,7 @@ export const buyerExtras: Record<string, Record<Locale, ProductExtra>> = {
     en: {
       more: [],
       faq: [
+        { q: "What should an invoice book show?", a: "Usually your company name and logo, VAT and commercial registration numbers, contact details and a serial number. Ask your accountant what your business must include, then send us the text." },
         { q: "What does NCR mean?", a: "NCR is carbonless copy paper. What you write on the top sheet appears on the sheets below, so the customer and your office each keep a copy." },
         { q: "Two, three or four copies: how many do I need?", a: "Two suits a customer and office copy. Add a third for accounts or the store, and a fourth if the driver or site also keeps one." },
         { q: "Can the numbering continue from our old book?", a: "Yes. Tell us the next number you need and we start the new books from it." },
@@ -513,6 +516,7 @@ export const buyerExtras: Record<string, Record<Locale, ProductExtra>> = {
     en: {
       more: [],
       faq: [
+        { q: "Can you print invitation cards in Arabic and English?", a: "Yes. Invitation cards can be Arabic, English or both, with matching envelopes. You check the names, date and location on the layout before we print." },
         { q: "Do you print wedding cards in Riyadh?", a: "Yes. We print wedding cards in Riyadh on fine papers, with foil, embossing or laser cutting, and matching envelopes." },
         { q: "What should I prepare for a wedding card?", a: "The names as they should appear, the date, the venue, the number of cards and any design you like. Read the final design carefully before you approve it, as names and dates cannot be changed after printing." },
         { q: "Can the card be in Arabic and English?", a: "Yes. We can set both languages on one card or on two sides, with Arabic calligraphy for the names." },
@@ -521,6 +525,7 @@ export const buyerExtras: Record<string, Record<Locale, ProductExtra>> = {
     ar: {
       more: [],
       faq: [
+        { q: "هل تطبعون بطاقات دعوة بالعربية والإنجليزية؟", a: "نعم. نطبع بطاقات الدعوة بالعربية أو الإنجليزية أو باللغتين مع مظاريف مطابقة. وتراجع الأسماء والتاريخ والموقع على التصميم قبل الطباعة." },
         { q: "هل تطبعون كروت زواج في الرياض؟", a: "نعم. نطبع كروت الزواج في الرياض على أوراق فاخرة، مع البصمة الذهبية أو البارز أو قص الليزر والظروف المطابقة." },
         { q: "ماذا أجهّز لكرت الزواج؟", a: "الأسماء كما تريد أن تظهر، والتاريخ، والقاعة، وعدد الكروت، وأي تصميم يعجبك. واقرأ التصميم النهائي جيداً قبل اعتماده، فلا يمكن تغيير الأسماء والتواريخ بعد الطباعة." },
         { q: "هل يكون الكرت بالعربية والإنجليزية؟", a: "نعم. نضع اللغتين على وجه واحد أو وجهين، مع خط عربي مميّز للأسماء." },
@@ -675,6 +680,7 @@ export const buyerExtras: Record<string, Record<Locale, ProductExtra>> = {
     en: {
       more: [],
       faq: [
+        { q: "Do you handle the whole landscaping job?", a: "Yes, from the design to the planting, natural or artificial grass, lighting and seating. Send photos and the size of the area to start." },
         { q: "Do you design and build gardens in Riyadh?", a: "Yes. We design and carry out gardens and outdoor areas in Riyadh with grass, planters, irrigation, lighting, pergolas and seating." },
         { q: "Natural or artificial grass: which suits Riyadh?", a: "Natural grass stays cooler but needs regular watering and cutting. Artificial grass needs far less care, though it gets hot in direct summer sun, so shade helps." },
         { q: "What do you need to quote a garden?", a: "The area in square metres, a few photos or a plan, whether there is a water and power point, and how you want to use the space." },
@@ -765,6 +771,7 @@ export const buyerExtras: Record<string, Record<Locale, ProductExtra>> = {
     en: {
       more: [],
       faq: [
+        { q: "What do you need to start a web design project?", a: "Your logo, a short description of your services, photos and contact details, plus two or three websites you like. We suggest the pages from there." },
         { q: "Do you design business websites in Riyadh?", a: "Yes. We design and build company websites in Arabic and English, with catalogues, quote forms and WhatsApp, for businesses in Riyadh and across Saudi Arabia." },
         { q: "What should I prepare for a new website?", a: "Your logo, a list of services or products, real photos, contact details and two or three websites you like." },
         { q: "Will a new website appear on Google at once?", a: "No. We set the site up for Google search, but Google decides when and where pages appear, and it often takes weeks or months." },

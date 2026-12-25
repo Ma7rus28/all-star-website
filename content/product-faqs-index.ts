@@ -129,6 +129,7 @@ export const indexExtras: Record<string, Record<Locale, ProductExtra>> = {
         "ننفّذ العمل كاملاً: القياس في الموقع، وتوريد الزجاج والأبواب وتركيبها، والتشطيب بستيكر مصنفر أو نقوش أو شعارك للخصوصية والهوية. ولأننا نطبع الجرافيكس ونركّبها أيضاً، يأتي الزجاج والستيكر من فريق واحد.",
       ],
       faq: [
+        { q: "هل يناسب البارتشن الزجاجي المكاتب الصغيرة؟", a: "نعم، لأنه يفصل المساحة ويُبقي الضوء. وإذا احتجت إلى خصوصية نضيف فيلم تغشية كاملاً أو على مستوى النظر." },
         { q: "هل تركّبون قواطع زجاجية في الرياض؟", a: "نعم. نقيس ونورّد ونركّب قواطع زجاجية بإطار وبدون إطار وأبواباً زجاجية وواجهات محلات في الرياض وأنحاء السعودية." },
         { q: "هل يمكن إضافة ستيكر مصنفر أو شعار على الزجاج؟", a: "نعم. نشطّب القواطع بستيكر مصنفر ونقوش وشعارات للخصوصية والهوية، ونركّبها في الموقع بعد تركيب الزجاج." },
         { q: "بإطار أم بدون إطار: أيهما أختار؟", a: "الزجاج بدون إطار أنظف وأكثر انفتاحاً، والزجاج بإطار يعطي حدوداً واضحة ويناسب الأبواب والمسافات الأطول. ننصحك بعد رؤية المكان." },
@@ -177,6 +178,7 @@ export const indexExtras: Record<string, Record<Locale, ProductExtra>> = {
         "يركّب فريقنا جرافيكس الجدران والزجاج في الموقع، فتُقص الحواف بنظافة ويُركّب الستيكر بدون فقاعات.",
       ],
       faq: [
+        { q: "ماذا تحتاجون لطباعة الستيكرات؟", a: "التصميم بصيغة PDF أو AI والمقاس والكمية ومكان الاستخدام، داخلي أو خارجي، لنختار لك الخامة المناسبة." },
         { q: "هل تطبعون ستيكرات وملصقات في الرياض؟", a: "نعم. نطبع ستيكرات فينيل وأشكالاً مقصوصة وملصقات على رول في الرياض، ونوصلها في أنحاء السعودية." },
         { q: "هل تركّبون جرافيكس الجدران والزجاج؟", a: "نعم. يركّب فريقنا جداريات الحوائط وهوية المكاتب والستيكر المصنفر وستيكر الرؤية من جهة واحدة في الموقع." },
         { q: "هل يمكن توريد الملصقات على رول؟", a: "نعم. تُورّد ملصقات المنتجات والتغليف على رول للتلصيق يدوياً أو بالماكينة، أو على شكل أوراق." },
@@ -190,6 +192,7 @@ export const indexExtras: Record<string, Record<Locale, ProductExtra>> = {
         "Display cubes stack to make plinths, steps or a branded wall, and every visible face is printed in your brand colours. Graphics on desks and counters can be changed for a new campaign.",
       ],
       faq: [
+        { q: "Should I choose a display stand or a counter?", a: "A display stand holds products for shoppers to pick up. A counter suits staff who talk, sample or register visitors. Many activations use one of each in the same design." },
         { q: "Do you make promotional desks in Riyadh?", a: "Yes. We build portable promotional desks, custom counters and printed display cubes in Riyadh for activations, sampling and exhibitions across Saudi Arabia." },
         { q: "Can the graphics be changed for a new campaign?", a: "Yes. The printed graphics on promotional desks and counters can be replaced, so the same desk can be used for a new campaign." },
         { q: "Can a counter have storage and lighting?", a: "Yes. Custom-built counters can include storage inside and lighting, designed around how your team will use them." },
@@ -201,6 +204,7 @@ export const indexExtras: Record<string, Record<Locale, ProductExtra>> = {
         "مكعبات العرض تُرصّ لتصنع قواعد أو درجات أو جداراً بالهوية، ويُطبع كل وجه ظاهر بألوان علامتك. ويمكن تغيير جرافيكس الطاولات والكاونترات لحملة جديدة.",
       ],
       faq: [
+        { q: "هل تصنعون كاونتر استقبال بمقاس خاص؟", a: "نعم. أرسل مقاس المكان وصورة له وشعارك، ونصمّم كاونتر استقبال مناسباً ونعرضه عليك قبل التنفيذ." },
         { q: "هل تصنعون طاولات بروموشن في الرياض؟", a: "نعم. نصنع طاولات بروموشن متنقلة وكاونترات مخصصة ومكعبات عرض مطبوعة في الرياض للتفعيلات والتذوق والمعارض في أنحاء السعودية." },
         { q: "هل يمكن تغيير التصميم لحملة جديدة؟", a: "نعم. يمكن استبدال الجرافيكس المطبوعة على طاولات البروموشن والكاونترات، فتُستخدم الطاولة نفسها لحملة جديدة." },
         { q: "هل يمكن أن يحتوي الكاونتر على تخزين وإضاءة؟", a: "نعم. الكاونترات المخصصة يمكن أن تشمل تخزيناً داخلياً وإضاءة، وتُصمَّم حسب طريقة استخدام فريقك لها." },

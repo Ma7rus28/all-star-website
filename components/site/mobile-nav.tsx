@@ -22,6 +22,8 @@ export function MobileNav({
   catalogueHref,
   catLinks,
   callLabel,
+  cityLead,
+  cityLinks,
 }: {
   lang: Locale
   t: Dict["nav"]
@@ -29,6 +31,8 @@ export function MobileNav({
   catalogueHref: string
   catLinks: { href: string; label: string }[]
   callLabel: string
+  cityLead: string
+  cityLinks: { href: string; label: string }[]
 }) {
   const [open, setOpen] = useState(false)
   const triggerRef = useRef<HTMLButtonElement>(null)
@@ -104,6 +108,20 @@ export function MobileNav({
                     ))}
                   </ul>
                 )}
+              </li>
+            ))}
+          </ul>
+          <p className="mt-6 text-muted-foreground">{cityLead}</p>
+          <ul className="mt-1 flex flex-wrap gap-x-6">
+            {cityLinks.map((c) => (
+              <li key={c.href}>
+                <Link
+                  href={c.href}
+                  onClick={() => setOpen(false)}
+                  className="inline-flex min-h-11 items-center text-lg font-medium text-gold hover:text-foreground"
+                >
+                  {c.label}
+                </Link>
               </li>
             ))}
           </ul>

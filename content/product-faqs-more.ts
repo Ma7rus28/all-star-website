@@ -11,6 +11,7 @@ export const moreExtras: Record<string, Record<Locale, ProductExtra>> = {
     en: {
       more: [],
       faq: [
+        { q: "Can you make a stainless steel name plate for an office or villa?", a: "Yes. We make name plates in brushed, mirror or gold finish, in Arabic, English or both. Send the text, the size and a photo of the place." },
         { q: "Do you make stainless steel signs in Riyadh?", a: "Yes. We fabricate stainless steel signs, plaques and raised letters in Riyadh and install them on walls, pylons and façades across Saudi Arabia." },
         { q: "Which stainless steel finishes can I choose?", a: "Brushed, mirror, gold and rose gold. Brushed hides fingerprints and suits outdoor signs; mirror and gold suit receptions and premium shop fronts." },
         { q: "Can stainless steel letters be lit?", a: "Yes. Letters can be halo-lit from behind or front-lit with LED, or left unlit. We wire and install the lighting with the sign." },
@@ -19,6 +20,7 @@ export const moreExtras: Record<string, Record<Locale, ProductExtra>> = {
     ar: {
       more: [],
       faq: [
+        { q: "هل تصنعون لوحة اسم للمكتب أو الفيلا؟", a: "نعم. نصنع لوحة الاسم من الستانلس ستيل بتشطيب مطفي أو لامع أو ذهبي، بالعربية أو الإنجليزية أو باللغتين. أرسل النص والمقاس وصورة المكان." },
         { q: "هل تصنعون لوحات ستانلس ستيل في الرياض؟", a: "نعم. نصنّع لوحات ستانلس ستيل ولوحات تعريفية وحروفاً بارزة في الرياض، ونركّبها على الجدران والأعمدة والواجهات في أنحاء السعودية." },
         { q: "ما تشطيبات الستانلس ستيل المتوفرة؟", a: "مطفي (براشد) ومرآة وذهبي وروز جولد. المطفي يخفي البصمات ويناسب اللوحات الخارجية، والمرآة والذهبي يناسبان الاستقبال وواجهات المحلات الفاخرة." },
         { q: "هل يمكن إضاءة حروف الستانلس ستيل؟", a: "نعم. يمكن إضاءتها من الخلف (هالو) أو من الأمام بإضاءة LED أو تركها بدون إضاءة، ونمدّد الإضاءة ونركّبها مع اللوحة." },
@@ -119,6 +121,7 @@ export const moreExtras: Record<string, Record<Locale, ProductExtra>> = {
     en: {
       more: [],
       faq: [
+        { q: "What is the difference between a backlit sign and front-lit letters?", a: "A backlit or halo-lit sign shines light onto the wall behind the letters. Front-lit letters shine through the face, so they read from further away. Send a photo of the wall and we suggest one." },
         { q: "What are halo-lit letters?", a: "Halo-lit letters are lit from behind, so the light glows on the wall around each letter while the letter face stays solid. They give a premium look for receptions, restaurants and shop fronts." },
         { q: "Can you make illuminated Arabic calligraphy signs?", a: "Yes. We cut Arabic letters and calligraphy from your artwork in stainless steel, aluminium or acrylic and light them from behind or in front." },
         { q: "Which LED colours can I choose?", a: "Warm white, cool white or a colour that matches your brand." },
@@ -163,6 +166,7 @@ export const moreExtras: Record<string, Record<Locale, ProductExtra>> = {
     ar: {
       more: [],
       faq: [
+        { q: "هل يمكن تغيير تصميم اللوحات المضيئة لاحقاً؟", a: "نعم في معظم الحالات. نستبدل الوجه المطبوع ويبقى الصندوق والإضاءة. أرسل صورة اللوحة ومقاسها لنؤكد لك." },
         { q: "هل تصنعون لوحات صناديق إضاءة في الرياض؟", a: "نعم. نصنع صناديق إضاءة بوجه واحد أو وجهين ومعلّقة في الرياض، ونركّبها على واجهات المحلات والمولات والمكاتب." },
         { q: "هل يمكن تغيير الوجه المطبوع لاحقاً؟", a: "نعم. وجه صندوق الإضاءة قابل للاستبدال، فيمكن تحديث الأسعار أو القوائم أو الحملات دون تغيير الصندوق." },
         { q: "ما الفرق بين صندوق الإضاءة والحروف البارزة؟", a: "صندوق الإضاءة يضيء لوحة مطبوعة كاملة ويناسب القوائم والشعارات بخلفية والحملات المتغيرة، والحروف البارزة تضيء الحروف والشعار فقط وتناسب اسم العلامة على الواجهة." },
@@ -199,6 +203,7 @@ export const moreExtras: Record<string, Record<Locale, ProductExtra>> = {
     ar: {
       more: [],
       faq: [
+        { q: "ماذا تتضمن لوحة المشروع؟", a: "عادةً اسم المشروع والمالك والمقاول والاستشاري ورقم الرخصة. أرسل لنا البيانات والمقاس المطلوب، ونصمّم لوحة المشروع ونطبعها ونركّبها." },
         { q: "هل تركّبون تغليف المباني وجرافيكس الأسوار في الرياض؟", a: "نعم. نطبع ونركّب تغليف المباني وأسوار مواقع البناء وجرافيكس أسوار المولات في الرياض وأنحاء السعودية." },
         { q: "ما الخامة المستخدمة في تغليف المباني؟", a: "يُستخدم بنر المش في أغلب الواجهات لأنه يمرّر الهواء، والفلكس في الأسطح المحمية. ويُثبّت كلاهما على إطار أو يُشد بالحبال والمثبتات." },
         { q: "هل تتولّون معاينة الموقع والتثبيت؟", a: "نعم. نعاين الموقع ونوفّر الإطارات والمثبتات، ويركّب فريقنا الجرافيكس ويفكّها في النهاية." },
@@ -217,6 +222,7 @@ export const moreExtras: Record<string, Record<Locale, ProductExtra>> = {
     ar: {
       more: [],
       faq: [
+        { q: "هل تقدّمون تجليد سيارات كامل وجزئي؟", a: "نعم. التجليد الكامل يغطي هيكل السيارة، والجزئي يغطي جزءاً منها كالجوانب أو الخلف. أرسل نوع السيارة وصورها لنقترح الأنسب." },
         { q: "هل تقومون بتغليف السيارات في الرياض؟", a: "نعم. نصمم ونطبع ونركّب التغليف الكامل والجزئي والملصقات المقصوصة على السيارات والفانات والشاحنات والحافلات في الرياض." },
         { q: "ما الفرق بين التغليف الكامل والجزئي؟", a: "التغليف الكامل يغطي السيارة كلها بفيلم مطبوع، والجزئي يغطي جزءاً منها ويستخدم لون السيارة خلفية وتكلفته أقل. والملصقات المقصوصة تناسب الشعار ورقم الهاتف فقط." },
         { q: "هل يمكن توحيد هوية أسطول كامل؟", a: "نعم. نطابق التصميم مع كل طراز سيارة ليظهر الأسطول كله بشكل موحّد." },

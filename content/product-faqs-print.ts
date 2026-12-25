@@ -63,6 +63,7 @@ export const printExtras: Record<string, Record<Locale, ProductExtra>> = {
         "Ordered together, they can share one design. For training days and conferences we can pack the notebook, folder and pen as a set for each guest.",
       ],
       faq: [
+        { q: "Can I order custom notebooks with our logo on the cover?", a: "Yes. We print your logo and colours on the cover, and can print the inside pages too. Tell us the size, the number of pages and the quantity." },
         { q: "Can you print notebooks with our logo in Riyadh?", a: "Yes. We print notebooks, notepads and folders with your logo in Riyadh and deliver across Saudi Arabia. The logo can be printed, foiled or embossed on the cover." },
         { q: "Can the inside pages be customised?", a: "Yes. Choose lined, plain or dotted pages, and add your logo, a header or information pages about your company." },
         { q: "Do you make folders with pockets?", a: "Yes. We print presentation folders with one or two pockets and a slot for a business card." },

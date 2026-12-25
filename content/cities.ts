@@ -107,6 +107,7 @@ export const cities: City[] = [
       ],
       productsTitle: "What Jeddah businesses can order",
       faq: [
+        { q: "Which advertising agency services do you offer in Jeddah?", a: "Design, signs, vehicle wraps, displays, billboards and printing. We make the work in Riyadh and install it in Jeddah." },
         { q: "Do you have a branch in Jeddah?", a: "No. Our workshop is in Riyadh, and we deliver and install in Jeddah. You deal with one team on WhatsApp from the first question to the installation." },
         { q: "Can you install a shop sign in Jeddah?", a: "Yes. Send the location, photos and measurements. We make the sign in Riyadh, deliver it and install it on site." },
         { q: "Can I order only printing, without installation?", a: "Yes. We print business cards, flyers, stickers, banners and other items in Riyadh and ship them to you in Jeddah." },
@@ -134,6 +135,7 @@ export const cities: City[] = [
       ],
       productsTitle: "ما يمكن طلبه في جدة",
       faq: [
+        { q: "ما خدمات الدعاية والإعلان التي تقدّمونها في جدة؟", a: "التصميم واللوحات وتجليد المركبات وستاندات العرض واللوحات الإعلانية والطباعة. ننفّذ العمل في الرياض ونركّبه في جدة." },
         { q: "هل لديكم فرع في جدة؟", a: "لا. ورشتنا في الرياض، ونوصل ونركّب في جدة. وتتعامل مع فريق واحد على واتساب من أول سؤال حتى التركيب." },
         { q: "هل تقدّمون تركيب لوحات محلات في جدة؟", a: "نعم. أرسل الموقع والصور والمقاسات، فنصنع اللوحة في الرياض ونوصلها ونركّبها في الموقع." },
         { q: "أبحث عن مطابع في جدة، هل أطلب الطباعة فقط بدون تركيب؟", a: "نعم. نطبع الكروت والبروشورات والستيكرات والبنرات وغيرها في الرياض ونشحنها إليك في جدة." },
@@ -193,6 +195,7 @@ export const cities: City[] = [
       ],
       productsTitle: "Signs and branding to order",
       faq: [
+        { q: "Do you work as an advertising agency in Khobar, or only make signs?", a: "Both. We can design the artwork, print banners, stickers and vehicle graphics, and make the signs, then install them in Khobar or Dammam." },
         { q: "Is All Star Productions based in Dammam or Khobar?", a: "No, we are based in Riyadh. We make the work there and travel to the Eastern Province to install it." },
         { q: "Can you put a sign on a high factory wall?", a: "Yes. We need photos of the wall, its height and what it is made of, and whether a lift can reach it. The lifting equipment is included in the plan and the quote." },
         { q: "Do you make safety and parking signs for industrial sites?", a: "Yes. We make wayfinding, safety, road and parking signs, and they can be ordered together with the main company sign." },

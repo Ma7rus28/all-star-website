@@ -319,7 +319,7 @@ export const en = {
     items: [
       { q: "How do I get a price?", a: "Send the quote form or message us with what you need, the dates and the location. We reply with questions if anything is unclear, then send an itemised quote. Delivery and installation have their own lines, so you see their cost before you approve." },
       { q: "How much notice do you need?", a: "It depends on the size of the job. Tell us your date in the form and we will confirm in writing whether we can meet it before you commit." },
-      { q: "Do you work outside Riyadh and Jeddah?", a: "Tell us the city in the form. Transport and accommodation for other locations are listed as separate lines in the quote." },
+      { q: "Do you work outside Riyadh?", a: "Yes. We have finished jobs in Jeddah and Dammam, and we deliver across Saudi Arabia. Tell us the city in the form. Transport and accommodation are listed as separate lines in the quote." },
       { q: "Can you print the same day?", a: "Yes, stickers and banners can be printed the same day, depending on the size of the job and our workload that day. Send us your print-ready design on WhatsApp and we will tell you whether it can be ready today." },
       { q: "Do you give a discount on large orders?", a: "Yes. There is a quantity discount on banners and stickers over 100 square metres, on signs over 10 metres, and on small items such as giveaways over 500 pieces. Tell us the quantity and we include the discount in your quote." },
       { q: "How do I pay?", a: "Payment stages are written on your quote, and you pay by bank transfer. Message us on WhatsApp with your quote reference and we send the bank details." },
@@ -516,8 +516,15 @@ export const en = {
     related: "Related projects",
     viewProject: "See the project",
   },
+  cityLinks: {
+    lead: "We also work in",
+    eyebrow: "Jeddah · Dammam · Khobar",
+    title: "Outside Riyadh too.",
+    sub: "We make the work in our Riyadh workshop, then deliver and install it in your city. See finished jobs in each one.",
+    cta: "See our work in",
+  },
   riyadh: {
-    footerTitle: "In Riyadh",
+    footerTitle: "Services by city",
     products: "Products for this service",
     faq: "Frequently asked questions",
     quote: "Get a quote",

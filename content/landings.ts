@@ -84,7 +84,7 @@ export const landings: Landing[] = [
       description: "Event management company in Riyadh: corporate events, conferences, product launches, gala dinners and National Day activations, with stage, AV and branding.",
       h1: "Event management company in Riyadh",
       intro: [
-        "All Star Productions plans and runs corporate and public events in Riyadh: conferences and forums, product launches and openings, gala dinners, award nights and National Day and Founding Day activations.",
+        "All Star Productions is an event management company that plans and runs corporate and public events in Riyadh: conferences and forums, product launches and openings, gala dinners, award nights and National Day and Founding Day activations.",
         "We bring the stage, lighting, sound, LED screens, branding and print, registration and ushers together under one team, so you deal with one supplier and one itemised quote.",
       ],
       servicesTitle: "Event management services in Riyadh",
@@ -132,7 +132,7 @@ export const landings: Landing[] = [
       description: "شركة تنظيم فعاليات في الرياض لفعاليات الشركات والمؤتمرات وحفلات التدشين والعشاء واليوم الوطني. مسرح وصوت وشاشات وهوية وفريق موقع مع عروض أسعار مفصّلة.",
       h1: "شركة تنظيم فعاليات في الرياض",
       intro: [
-        "تخطّط أول ستار للإنتاج لفعاليات الشركات والفعاليات العامة في الرياض وتديرها: المؤتمرات والمنتديات، وحفلات التدشين والافتتاح، وحفلات العشاء وتوزيع الجوائز، وفعاليات اليوم الوطني ويوم التأسيس.",
+        "أول ستار للإنتاج شركة تنظيم فعاليات تخطّط لفعاليات الشركات والفعاليات العامة في الرياض وتديرها: المؤتمرات والمنتديات، وحفلات التدشين والافتتاح، وحفلات العشاء وتوزيع الجوائز، وفعاليات اليوم الوطني ويوم التأسيس.",
         "نجمع المسرح والإضاءة والصوت وشاشات LED والهوية والمطبوعات والتسجيل والمنظّمين تحت فريق واحد، فتتعامل مع مورّد واحد وعرض سعر واحد مفصّل.",
       ],
       servicesTitle: "خدمات تنظيم الفعاليات في الرياض",
@@ -184,10 +184,10 @@ export const landings: Landing[] = [
     quoteService: "stand",
     en: {
       title: "Exhibition Booth & Stand Builders in Riyadh",
-      description: "Exhibition planner and stand builders in Riyadh: custom stand design with 3D visuals, fabrication, graphics, lighting, installation and dismantling.",
+      description: "Exhibition booth and stand builders in Riyadh: custom stand design with 3D visuals, fabrication, graphics, lighting, installation and dismantling.",
       h1: "Exhibition booth and stand builders in Riyadh",
       intro: [
-        "We design, build, install and dismantle exhibition stands for companies showing at trade fairs and conferences in Riyadh, from shell-scheme upgrades to custom double-deck stands and country pavilions.",
+        "We design, build, install and dismantle exhibition booths and stands for companies showing at trade fairs and conferences in Riyadh, from shell-scheme upgrades to custom double-deck stands and country pavilions.",
         "You get 3D visuals to approve before anything is built, then fabrication, graphics, lighting and AV, and a team on site for build-up and breakdown.",
       ],
       servicesTitle: "Exhibition services in Riyadh",
@@ -206,6 +206,7 @@ export const landings: Landing[] = [
       areaTitle: "Where we build",
       area: "Planning a show at the Riyadh Front Exhibition & Conference Center, the Riyadh International Convention & Exhibition Center or a hotel ballroom? Tell us the venue, hall and stand number and we will work to the organiser's rules and build-up times.",
       faq: [
+        { q: "What do you need to design an exhibition booth?", a: "The event name, the booth size and number of open sides, your logo and what you will show. We prepare a 3D visual for you to approve before building." },
         { q: "Are you an exhibition planner or a stand builder?", a: "Both. Most of our exhibition work is stand design and build: we plan the layout, graphics, deadlines and build-up with you, then design, build, install and dismantle the stand. Country and group pavilions are planned the same way. We also organise complete exhibitions; send us the brief and we will scope it with you." },
         { q: "Do you design the stand or only build it?", a: "Both. We can design the stand from your brief with 3D visuals, or build a design you already have." },
         { q: "What size of stand can you build?", a: "From small shell-scheme upgrades to large custom and double-deck space-only stands and pavilions. Send the stand size and the show rules and we will confirm what is possible." },
@@ -215,10 +216,10 @@ export const landings: Landing[] = [
     },
     ar: {
       title: "تصميم بوث معرض وأجنحة معارض في الرياض",
-      description: "تنظيم معارض وتصميم وتنفيذ أجنحة المعارض في الرياض: تصميم خاص بمجسمات ثلاثية الأبعاد، تصنيع، جرافيك، إضاءة، تركيب وفكّ للمعارض التجارية والأجنحة الوطنية.",
+      description: "تصميم بوث معرض وتنفيذ أجنحة المعارض في الرياض: تصميم خاص بمجسمات ثلاثية الأبعاد، تصنيع، جرافيك، إضاءة، تركيب وفكّ للمعارض التجارية والأجنحة الوطنية.",
       h1: "تصميم وتنفيذ بوث وأجنحة المعارض في الرياض",
       intro: [
-        "نصمّم أجنحة المعارض ونصنّعها ونركّبها ونفكّها للشركات المشاركة في المعارض التجارية والمؤتمرات في الرياض، من تطوير الأجنحة الجاهزة إلى الأجنحة الخاصة بطابقين والأجنحة الوطنية.",
+        "نصمّم بوث المعرض أو الجناح ونصنّعه ونركّبه ونفكّه للشركات المشاركة في المعارض التجارية والمؤتمرات في الرياض، من تطوير الأجنحة الجاهزة إلى الأجنحة الخاصة بطابقين والأجنحة الوطنية.",
         "تستلم مجسمات ثلاثية الأبعاد لاعتمادها قبل البدء، ثم التصنيع والجرافيك والإضاءة والأنظمة المرئية، وفريقاً في الموقع للتركيب والفكّ.",
       ],
       servicesTitle: "خدمات المعارض في الرياض",
@@ -237,6 +238,7 @@ export const landings: Landing[] = [
       areaTitle: "أين ننفّذ",
       area: "تشارك في معرض بمركز الرياض للمعارض والمؤتمرات (واجهة الرياض) أو مركز الرياض الدولي للمؤتمرات والمعارض أو قاعة فندق؟ أخبرنا بالموقع والقاعة ورقم الجناح، ونعمل وفق اشتراطات المنظّم ومواعيد التركيب.",
       faq: [
+        { q: "ماذا تحتاجون لتصميم بوث معرض؟", a: "اسم المعرض ومقاس البوث وعدد الجهات المفتوحة وشعارك وما ستعرضه. ونجهّز تصميماً ثلاثي الأبعاد لتعتمده قبل التنفيذ." },
         { q: "هل تتولون تنظيم المعارض أم تنفيذ الأجنحة فقط؟", a: "الاثنان. معظم أعمالنا في المعارض تصميم الأجنحة وتنفيذها: نخطّط معك لمخطط الجناح والجرافيك والمواعيد والتركيب، ثم نصمّم الجناح وننفّذه ونركّبه ونفكّه، والأجنحة الوطنية والمشتركة تُنظَّم بالطريقة نفسها. وننظّم كذلك معارض كاملة؛ أرسل لنا التفاصيل لنحدّد النطاق معك." },
         { q: "هل تصمّمون الجناح أم تنفّذونه فقط؟", a: "الاثنان. نصمّم الجناح من طلبك بمجسمات ثلاثية الأبعاد، أو ننفّذ تصميماً جاهزاً لديك." },
         { q: "ما حجم الأجنحة التي تنفّذونها؟", a: "من تطوير الأجنحة الجاهزة الصغيرة إلى الأجنحة الخاصة الكبيرة والأجنحة بطابقين والأجنحة الوطنية. أرسل مساحة الجناح واشتراطات المعرض ونؤكد لك الممكن." },
@@ -264,7 +266,7 @@ export const landings: Landing[] = [
     en: {
       title: "Advertising Agency & Signage Company in Riyadh",
       description: "Advertising agency and signage company in Riyadh: shop signs, 3D LED letters, light boxes, banners, stickers, vehicle wraps and building wraps, installed.",
-      h1: "Advertising, signage and printing in Riyadh",
+      h1: "Advertising agency, signage and printing in Riyadh",
       intro: [
         "All Star Productions is an advertising agency and signage company in Riyadh. We produce and install the advertising that puts a brand on the city's streets: shop-front signs and 3D LED letters, light boxes, large-format banners, building and hoarding wraps, vehicle wraps and flags.",
         "Artwork, printing, fabrication and installation are handled by one team, and our installers fit signs and graphics on site across the city.",
@@ -285,6 +287,7 @@ export const landings: Landing[] = [
       areaTitle: "Where we install",
       area: "We survey, deliver and install across Riyadh, from shop fronts on King Fahd Road and Tahlia Street to malls, offices, compounds and construction sites, and ship printed work to other Saudi cities.",
       faq: [
+        { q: "Are you an advertising agency or a print shop?", a: "Both. As an advertising agency in Riyadh we design the work, and the same team prints, builds and installs it." },
         { q: "Do you install signs, or only make them?", a: "Both. We survey the site, fabricate the sign and install it, including wiring for illuminated signs." },
         { q: "Can you make signs in Arabic and English?", a: "Yes. Signs, letters and graphics can be Arabic, English or bilingual, set in your brand typeface." },
         { q: "Do I need a permit for a shop sign in Riyadh?", a: "Exterior signs in Riyadh generally need municipal approval. We supply the drawings and specifications the application needs; tell us the location and we will advise on the next step." },
@@ -294,9 +297,9 @@ export const landings: Landing[] = [
     ar: {
       title: "شركة دعاية وإعلان ولوحات وطباعة في الرياض",
       description: "شركة دعاية وإعلان ولوحات وطباعة في الرياض: لوحات محلات وحروف بارزة مضيئة ولايت بوكس وطباعة بنرات وتغليف سيارات وأعلام وتغليف مباني مع الإنتاج والتركيب.",
-      h1: "دعاية وإعلان ولوحات وطباعة في الرياض",
+      h1: "شركة دعاية وإعلان ولوحات وطباعة في الرياض",
       intro: [
-        "ننتج ونركّب الإعلانات التي تضع علامتك في شوارع الرياض: لوحات واجهات المحلات والحروف البارزة المضيئة، والصناديق المضيئة، والبنرات بالمقاسات الكبيرة، وتغليف المباني وأسوار المشاريع، وتغليف السيارات، والأعلام.",
+        "أول ستار للإنتاج شركة دعاية وإعلان في الرياض. ننتج ونركّب الإعلانات التي تضع علامتك في شوارع الرياض: لوحات واجهات المحلات والحروف البارزة المضيئة، والصناديق المضيئة، والبنرات بالمقاسات الكبيرة، وتغليف المباني وأسوار المشاريع، وتغليف السيارات، والأعلام.",
         "التصميم والطباعة والتصنيع والتركيب يتولاها فريق واحد، ويركّب فنيّونا اللوحات والملصقات في الموقع في أنحاء المدينة.",
       ],
       servicesTitle: "خدمات الدعاية والإعلان في الرياض",
@@ -315,6 +318,7 @@ export const landings: Landing[] = [
       areaTitle: "أين نركّب",
       area: "نعاين ونوصّل ونركّب في أنحاء الرياض، من واجهات المحلات في طريق الملك فهد وشارع التحلية إلى المولات والمكاتب والمجمعات ومواقع الإنشاء، ونشحن المطبوعات إلى مدن المملكة الأخرى.",
       faq: [
+        { q: "هل أنتم شركة دعاية وإعلان أم مطبعة؟", a: "الاثنان معاً. نحن شركة دعاية وإعلان في الرياض نصمّم العمل، والفريق نفسه يطبعه ويصنعه ويركّبه." },
         { q: "هل تركّبون اللوحات أم تصنعونها فقط؟", a: "الاثنان. نعاين الموقع ونصنّع اللوحة ونركّبها، بما في ذلك التمديد الكهربائي للوحات المضيئة." },
         { q: "هل تنفّذون لوحات بالعربية والإنجليزية؟", a: "نعم. اللوحات والحروف والجرافيك بالعربية أو الإنجليزية أو باللغتين، وبخط علامتك." },
         { q: "هل أحتاج تصريحاً للوحة محل في الرياض؟", a: "اللوحات الخارجية في الرياض تحتاج عادةً إلى موافقة البلدية. نوفّر المخططات والمواصفات التي يحتاجها الطلب؛ أخبرنا بالموقع ونرشدك للخطوة التالية." },
@@ -332,9 +336,9 @@ export const landings: Landing[] = [
     en: {
       title: "Awards Ceremony & Awards Night Events Company, Riyadh",
       description: "Awards ceremony & awards night events company in Riyadh: stage and set design, lighting, sound, LED screens, trophies, certificates and branding.",
-      h1: "Awards ceremonies and awards nights in Riyadh",
+      h1: "Awards ceremony and awards night events in Riyadh",
       intro: [
-        "An awards night has a few moments that matter: the walk to the stage, the winner on the screen and the photo with the trophy. We plan and build everything around those moments for companies, schools and organisations in Riyadh.",
+        "An awards ceremony has a few moments that matter: the walk to the stage, the winner on the screen and the photo with the trophy. We plan and build everything around those moments for companies, schools and organisations in Riyadh.",
         "One team handles the stage and set, lighting, sound and LED screens, the trophies and certificates, the photo wall and the venue branding, under one itemised quote.",
       ],
       servicesTitle: "Awards ceremony services in Riyadh",
