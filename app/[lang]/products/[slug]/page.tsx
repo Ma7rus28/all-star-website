@@ -15,7 +15,7 @@ import { RelatedProjects } from "@/components/site/related-projects"
 import { SearchAnswer } from "@/components/site/search-answer"
 import { CtaBand } from "@/components/site/sections"
 import { hasLocale, locales } from "@/lib/i18n"
-import { faqJsonLd, pageMeta, siteUrl } from "@/lib/seo"
+import { faqJsonLd, ldText, pageMeta, siteUrl } from "@/lib/seo"
 import { orderTerms } from "@/lib/order-terms"
 import { isSet, site, waHref } from "@/lib/site"
 import { CallButton, ReplyNote } from "@/components/site/reach"
@@ -61,6 +61,17 @@ export default async function ProductPage({ params }: PageProps<"/[lang]/product
 
   const extra = productExtras[slug]?.[lang]
 
+  // Prices only where the page itself shows them.
+  const offers = product.prices?.map((p) => ({
+    "@type": "Offer",
+    name: p[lang],
+    price: p.sar,
+    priceCurrency: "SAR",
+    url,
+    ...(p.quantity > 1 && { eligibleQuantity: { "@type": "QuantitativeValue", value: p.quantity } }),
+    seller: { "@id": `${siteUrl}/#business` },
+  }))
+
   const jsonLd = [
     {
       "@context": "https://schema.org",
@@ -69,6 +80,7 @@ export default async function ProductPage({ params }: PageProps<"/[lang]/product
       description: c.description,
       serviceType: c.name,
       url,
+      ...(offers && !product.physical && { offers }),
       ...(product.photo && { image: `${siteUrl}${product.photo.src}` }),
       provider: { "@id": `${siteUrl}/#business` },
       areaServed: [
@@ -85,6 +97,19 @@ export default async function ProductPage({ params }: PageProps<"/[lang]/product
         { "@type": "ListItem", position: 3, name: c.name, item: url },
       ],
     },
+    ...(offers && product.physical
+      ? [
+          {
+            "@context": "https://schema.org",
+            "@type": "Product",
+            name: c.name,
+            description: c.description,
+            url,
+            ...(product.photo && { image: `${siteUrl}${product.photo.src}` }),
+            offers,
+          },
+        ]
+      : []),
     ...(extra ? [faqJsonLd(extra.faq)] : []),
   ]
 
@@ -96,7 +121,7 @@ export default async function ProductPage({ params }: PageProps<"/[lang]/product
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
+        dangerouslySetInnerHTML={{ __html: ldText(jsonLd) }}
       />
       <header className="dots border-b border-border pt-36 pb-14 md:pt-44 md:pb-20">
         <div className="wrap grid gap-10 lg:grid-cols-2 lg:items-center">

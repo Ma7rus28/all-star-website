@@ -98,9 +98,10 @@ export function businessJsonLd(lang: Locale, description: string, services: stri
     },
     areaServed: [
       { "@type": "City", name: lang === "ar" ? "الرياض" : "Riyadh" },
+      // Cities where we have finished jobs (content/cities.ts).
+      ...cities.flatMap((c) => c.areas?.[lang] ?? [c[lang].city]).map((name) => ({ "@type": "City", name })),
       { "@type": "Country", name: lang === "ar" ? "المملكة العربية السعودية" : "Saudi Arabia" },
     ],
-    priceRange: "SAR",
     currenciesAccepted: "SAR",
     openingHoursSpecification: {
       "@type": "OpeningHoursSpecification",
@@ -125,6 +126,57 @@ export function businessJsonLd(lang: Locale, description: string, services: stri
     })),
   }
 }
+
+const brandOf = (lang: Locale) => (lang === "ar" ? site.nameAr : site.name)
+
+/** The website itself, so Google shows the company name above the address. Home page only. */
+export const websiteJsonLd = (lang: Locale) => ({
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "@id": `${siteUrl}/#website`,
+  name: brandOf(lang),
+  alternateName: lang === "ar" ? site.name : site.nameAr,
+  url: `${siteUrl}/`,
+  inLanguage: ["en", "ar"],
+  publisher: { "@id": `${siteUrl}/#business` },
+})
+
+/** What kind of page this is, plus its path from the home page. `extra` adds the page's own contents. */
+export const pageJsonLd = (
+  lang: Locale,
+  type: "ContactPage" | "CollectionPage",
+  path: string,
+  name: string,
+  description: string,
+  extra: object = {},
+) => {
+  const url = `${siteUrl}/${lang}${path}`
+  return [
+    {
+      "@context": "https://schema.org",
+      "@type": type,
+      "@id": `${url}#page`,
+      url,
+      name,
+      description,
+      inLanguage: lang,
+      dateModified: contentUpdated,
+      about: { "@id": `${siteUrl}/#business` },
+      ...extra,
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: brandOf(lang), item: `${siteUrl}/${lang}` },
+        { "@type": "ListItem", position: 2, name, item: url },
+      ],
+    },
+  ]
+}
+
+/** Structured data as text that is safe inside a script tag. */
+export const ldText = (data: unknown) => JSON.stringify(data).replace(/</g, "\\u003c")
 
 /** FAQ structured data, so questions can appear directly in Google results. */
 export const faqJsonLd = (items: { q: string; a: string }[]) => ({

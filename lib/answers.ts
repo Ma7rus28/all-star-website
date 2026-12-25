@@ -1,5 +1,6 @@
 import "server-only"
 import { getDict } from "@/content"
+import { cities } from "@/content/cities"
 import { industries } from "@/content/industries"
 import { landings } from "@/content/landings"
 import { productExtras } from "@/content/product-faqs"
@@ -21,6 +22,7 @@ export function buildAnswerBook(lang: Locale): AnswerBook {
       (productExtras[p.slug]?.[lang].faq ?? []).map(({ q, a }) => ({ q, a, about: p[lang].name, href: `/${lang}/products/${p.slug}` }))
     ),
     ...landings.flatMap((l) => l[lang].faq.map(({ q, a }) => ({ q, a, about: l[lang].h1, href: `/${lang}/riyadh/${l.slug}` }))),
+    ...cities.flatMap((c) => c[lang].faq.map(({ q, a }) => ({ q, a, about: c[lang].h1, href: `/${lang}/${c.slug}` }))),
     ...industries.flatMap((i) => i[lang].faq.map(({ q, a }) => ({ q, a, about: i[lang].h1, href: `/${lang}/industries/${i.slug}` }))),
   ]
   return { topics, answers }

@@ -8,7 +8,7 @@ import { Reviews } from "@/components/site/reviews"
 import { PageHead } from "@/components/site/sections"
 import { formsConnected } from "@/lib/deliver"
 import { hasLocale } from "@/lib/i18n"
-import { pageMeta } from "@/lib/seo"
+import { ldText, pageJsonLd, pageMeta } from "@/lib/seo"
 import { isSet, site, telHref, waHref } from "@/lib/site"
 import { ReplyNote } from "@/components/site/reach"
 
@@ -38,8 +38,11 @@ export default async function Contact({ params }: PageProps<"/[lang]/contact">) 
     { label: t.hours, value: lang === "ar" ? site.hoursAr : site.hours },
   ]
 
+  const jsonLd = pageJsonLd(lang, "ContactPage", "/contact", t.title, dict.meta.contactDescription)
+
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ldText(jsonLd) }} />
       <PageHead title={t.title} sub={t.sub} />
       <div className="wrap pt-12 md:pt-16">
         <Intelligence key={lang} t={dict.helper} lang={lang} heading="h2" />

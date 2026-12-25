@@ -11,7 +11,7 @@ import { LazyVideo } from "@/components/site/lazy-video"
 import { isPanoramic, projects, type Project } from "@/content/projects"
 import { PageHead } from "@/components/site/sections"
 import { hasLocale, type Locale } from "@/lib/i18n"
-import { pageMeta, siteUrl } from "@/lib/seo"
+import { ldText, pageJsonLd, pageMeta, siteUrl } from "@/lib/seo"
 
 // Anchor text for a project's related page: the service or product page's own heading.
 function linkLabel(link: string, lang: Locale) {
@@ -56,11 +56,23 @@ export default async function Projects({ params }: PageProps<"/[lang]/projects">
       : [],
   )
 
+  const pageLd = pageJsonLd(lang, "CollectionPage", "/projects", t.title, t.metaDescription, {
+    hasPart: projects.map(({ slug, media: m, ...p }) => ({
+      "@type": "CreativeWork",
+      name: p[lang].title,
+      description: p[lang].summary,
+      url: `${siteUrl}/${lang}/projects#${slug}`,
+      image: `${siteUrl}${m.kind === "video" ? m.poster : m.src}`,
+      creator: { "@id": `${siteUrl}/#business` },
+      ...(p[lang].location && { contentLocation: { "@type": "Place", name: p[lang].location } }),
+    })),
+  })
+
   return (
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(videoLd).replace(/</g, "\\u003c") }}
+        dangerouslySetInnerHTML={{ __html: ldText([...pageLd, ...videoLd]) }}
       />
       <PageHead title={t.title} sub={t.sub} />
       <div className="wrap grid gap-10 py-16 md:py-24">

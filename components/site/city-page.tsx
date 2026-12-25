@@ -26,7 +26,12 @@ export function CityPage({ city, lang }: { city: City; lang: Locale }) {
       name: c.h1,
       description: c.description,
       url,
-      image: city.works.map((w) => `${siteUrl}${w.src}`),
+      image: city.works.map((w) => ({
+        "@type": "ImageObject",
+        contentUrl: `${siteUrl}${w.src}`,
+        name: w[lang].title,
+        caption: w[lang].alt,
+      })),
       provider: { "@id": `${siteUrl}/#business` },
       areaServed: (city.areas?.[lang] ?? [c.city]).map((name) => ({ "@type": "City", name })),
     },

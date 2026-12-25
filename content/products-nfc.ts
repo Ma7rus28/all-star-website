@@ -6,6 +6,12 @@ import type { Product } from "./products"
 export const nfcProducts: Product[] = [
   {
     slug: "google-review-nfc-cards",
+    prices: [
+      { sar: 20, quantity: 1, en: "1 card", ar: "بطاقة" },
+      { sar: 70, quantity: 5, en: "5 cards", ar: "5 بطاقات" },
+      { sar: 130, quantity: 10, en: "10 cards", ar: "10 بطاقات" },
+    ],
+    physical: true,
     target: { ar: "تقييم جوجل", en: "google review card" },
     photo: { src: "/images/work/nfc-google-review-card.webp" },
     cat: "custom",
@@ -33,6 +39,12 @@ export const nfcProducts: Product[] = [
   },
   {
     slug: "google-review-stands-nfc-qr",
+    prices: [
+      { sar: 40, quantity: 1, en: "1 stand", ar: "ستاند" },
+      { sar: 100, quantity: 3, en: "3 stands", ar: "3 ستاندات" },
+      { sar: 150, quantity: 5, en: "5 stands", ar: "5 ستاندات" },
+    ],
+    physical: true,
     target: { ar: "ستاند باركود", en: "nfc stand" },
     photo: { src: "/images/work/google-review-stand.webp" },
     cat: "custom",
@@ -60,6 +72,12 @@ export const nfcProducts: Product[] = [
   },
   {
     slug: "nfc-qr-menu-cards",
+    prices: [
+      { sar: 25, quantity: 1, en: "1 card", ar: "بطاقة" },
+      { sar: 80, quantity: 5, en: "5 cards", ar: "5 بطاقات" },
+      { sar: 150, quantity: 10, en: "10 cards", ar: "10 بطاقات" },
+    ],
+    physical: true,
     target: { ar: "منيو باركود", en: "qr menu" },
     photo: { src: "/images/work/nfc-qr-menu-cards.webp" },
     cat: "custom",
@@ -87,6 +105,11 @@ export const nfcProducts: Product[] = [
   },
   {
     slug: "digital-menu-social-link-websites",
+    prices: [
+      { sar: 50, quantity: 1, en: "Social links page", ar: "صفحة روابط التواصل" },
+      { sar: 100, quantity: 1, en: "Digital menu", ar: "منيو إلكتروني" },
+      { sar: 200, quantity: 1, en: "Business website", ar: "موقع تعريفي" },
+    ],
     target: { ar: "منيو الكتروني", en: "digital menu" },
     photo: { src: "/images/work/digital-menu-website.webp" },
     cat: "services",

@@ -10,7 +10,7 @@ import { Reviews } from "@/components/site/reviews"
 import { CtaBand, Faq, Marquee, Pricing, Process, SectionHead } from "@/components/site/sections"
 import { WorkRibbon } from "@/components/site/work-ribbon"
 import { hasLocale } from "@/lib/i18n"
-import { faqJsonLd, siteUrl } from "@/lib/seo"
+import { faqJsonLd, siteUrl, ldText, websiteJsonLd } from "@/lib/seo"
 
 export default async function Home({ params }: PageProps<"/[lang]">) {
   const { lang } = await params
@@ -67,7 +67,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
       <Pricing t={t.pricing} />
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd(t.faq.items)).replace(/</g, "\\u003c") }}
+        dangerouslySetInnerHTML={{ __html: ldText([websiteJsonLd(lang), faqJsonLd(t.faq.items)]) }}
       />
       <Faq t={t.faq} />
       <CtaBand t={t.cta} lang={lang} />

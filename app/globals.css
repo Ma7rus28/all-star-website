@@ -530,7 +530,6 @@ html[lang="ar"] {
 @media (min-width: 40rem) { [data-compact] .site-logo { scale: 0.86; } }
 
 /* Accordion. */
-[data-slot="accordion-content"] { animation-duration: 0.32s; animation-timing-function: cubic-bezier(0.3, 0.9, 0.3, 1); }
 
 /* Counts pop when they change. */
 .badge-pop { display: inline-block; animation: badge-pop 0.36s var(--spring); }
@@ -592,4 +591,21 @@ html[lang="ar"] {
   .reveal { opacity: 1; transform: none; transition: none; }
   .marquee { animation: none; }
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+}
+
+/* Home page FAQ: answers slide open where the browser supports it, and simply appear elsewhere. */
+@media (prefers-reduced-motion: no-preference) {
+  .faq-item {
+    interpolate-size: allow-keywords;
+  }
+  .faq-item::details-content {
+    block-size: 0;
+    overflow: clip;
+    transition:
+      block-size 300ms ease,
+      content-visibility 300ms allow-discrete;
+  }
+  .faq-item[open]::details-content {
+    block-size: auto;
+  }
 }

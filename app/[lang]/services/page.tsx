@@ -9,7 +9,7 @@ import { artById } from "@/components/site/illustrations"
 import { Reveal } from "@/components/site/reveal"
 import { CtaBand, PageHead, Process } from "@/components/site/sections"
 import { hasLocale } from "@/lib/i18n"
-import { pageMeta } from "@/lib/seo"
+import { ldText, pageJsonLd, pageMeta, siteUrl } from "@/lib/seo"
 import { pillarPhotos } from "@/lib/photos"
 
 const quoteParam = { events: "event", exhibitions: "stand", advertising: "advertising" } as const
@@ -27,8 +27,21 @@ export default async function Services({ params }: PageProps<"/[lang]/services">
   if (!hasLocale(lang)) notFound()
   const t = getDict(lang)
 
+  const jsonLd = pageJsonLd(lang, "CollectionPage", "/services", t.servicesPage.title, t.meta.servicesDescription, {
+    mainEntity: {
+      "@type": "ItemList",
+      itemListElement: landings.map((l, i) => ({
+        "@type": "ListItem",
+        position: i + 1,
+        name: l[lang].h1,
+        url: `${siteUrl}/${lang}/riyadh/${l.slug}`,
+      })),
+    },
+  })
+
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ldText(jsonLd) }} />
       <PageHead title={t.servicesPage.title} sub={t.servicesPage.sub} />
       <div className="wrap grid gap-6 py-16 md:py-24">
         {t.pillars.items.map((item, i) => {

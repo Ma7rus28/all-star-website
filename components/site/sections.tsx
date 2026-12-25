@@ -1,14 +1,8 @@
 import Link from "next/link"
-import { ArrowRight, FileText, Handshake, ReceiptText, RotateCcw, ShieldCheck } from "lucide-react"
+import { ArrowRight, ChevronDown, FileText, Handshake, ReceiptText, RotateCcw, ShieldCheck } from "lucide-react"
 import type { Dict } from "@/content"
 import type { Locale } from "@/lib/i18n"
 import { isSet, site, waHref } from "@/lib/site"
-import {
-  Accordion,
-  AccordionContent,
-  AccordionItem,
-  AccordionTrigger,
-} from "@/components/ui/accordion"
 import { Star } from "./illustrations"
 import { Reveal } from "./reveal"
 
@@ -113,18 +107,18 @@ export function Faq({ t }: { t: Dict["faq"] }) {
     <section id="faq" className="paper py-24 md:py-32">
       <div className="wrap grid gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
         <SectionHead eyebrow={t.eyebrow} title={t.title} />
-        <Accordion type="single" collapsible className="border-t border-border">
-          {t.items.map((item, i) => (
-            <AccordionItem key={item.q} value={`faq-${i}`} className="border-border">
-              <AccordionTrigger className="min-h-16 py-5 text-start font-heading text-lg font-bold md:text-xl">
+        {/* Native details: the answers are in the page for Google and AI readers, and open without scripts. */}
+        <div className="border-t border-border">
+          {t.items.map((item) => (
+            <details key={item.q} name="faq" className="faq-item group border-b border-border">
+              <summary className="flex min-h-16 cursor-pointer list-none items-start justify-between gap-4 rounded-lg py-5 text-start font-heading text-lg font-bold hover:underline md:text-xl [&::-webkit-details-marker]:hidden">
                 {item.q}
-              </AccordionTrigger>
-              <AccordionContent className="pb-6 text-base text-muted-foreground">
-                {item.a}
-              </AccordionContent>
-            </AccordionItem>
+                <ChevronDown aria-hidden="true" className="mt-1 size-5 shrink-0 text-muted-foreground transition-transform duration-300 group-open:rotate-180 motion-reduce:transition-none" />
+              </summary>
+              <p className="pb-6 text-base text-muted-foreground">{item.a}</p>
+            </details>
           ))}
-        </Accordion>
+        </div>
       </div>
     </section>
   )

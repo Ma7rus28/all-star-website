@@ -32,6 +32,10 @@ export type Product = {
   cat: "custom" | "print" | "signage" | "display" | "outdoor" | "gifts" | "fitout" | "services"
   /** Leave out until a real photo of this product exists; the category icon is shown instead. */
   photo?: { src: string; zoom?: boolean }
+  /** Published prices in SAR, exactly as in the "Prices" line of `features`. NFC and QR products only. */
+  prices?: { sar: number; quantity: number; en: string; ar: string }[]
+  /** True for something made and handed over; leave out for a service such as a website. */
+  physical?: boolean
   /** Slugs shown first under "Related products"; the rest is filled from the same category. */
   related?: string[]
   en: ProductCopy

@@ -44,6 +44,8 @@ export type Offer = {
   media: OfferVideo | OfferImage | OfferGallery
   /** Last day of the offer, YYYY-MM-DD (Riyadh time). Leave out for no end date. */
   endsOn?: string
+  /** Published price per piece, before VAT, exactly as in the badge. For Google and AI assistants. */
+  priceSar?: number
   /** Slug of a related product page in content/products.ts. */
   product?: string
   en: OfferCopy
@@ -114,6 +116,7 @@ export const offers: Offer[] = [
     slug: "new-year-2027-desk-display",
     media: { kind: "video", youtubeId: "e1i8wgL3TwY", vertical: true, uploaded: "2026-12-11", durationSeconds: 9 },
     endsOn: "2026-12-31",
+    priceSar: 395,
     product: "corporate-gifts",
     en: {
       title: "2027 New Year acrylic desk display",

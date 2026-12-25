@@ -1,5 +1,6 @@
 import "server-only"
 import { getDict } from "@/content"
+import { cities } from "@/content/cities"
 import { industries } from "@/content/industries"
 import { landings } from "@/content/landings"
 import { products } from "@/content/products"
@@ -48,6 +49,13 @@ export function buildSearchIndex(lang: Locale): SearchEntry[] {
       snippet: l[lang].description,
       terms: l[lang].services.join(" "),
       href: `${base}/riyadh/${l.slug}`,
+    })),
+    ...cities.map((c) => ({
+      kind: "service" as const,
+      title: c[lang].h1,
+      snippet: c[lang].description,
+      terms: c.works.map((w) => w[lang].title).join(" "),
+      href: `${base}/${c.slug}`,
     })),
     ...industries.map((i) => ({
       kind: "service" as const,

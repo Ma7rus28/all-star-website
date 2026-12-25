@@ -1,6 +1,7 @@
 // Builds /llms.txt and /llms-full.txt from the site content, so the summaries AI assistants read
 // always match the pages. English only (the Arabic pages mirror the English ones under /ar).
 import { en } from "@/content/en"
+import { cities } from "@/content/cities"
 import { industries } from "@/content/industries"
 import { landings } from "@/content/landings"
 import { productExtras } from "@/content/product-faqs"
@@ -59,6 +60,10 @@ const pageLinks = () => `## Main pages
 
 ${landings.map((l) => `- [${l.en.h1}](${url(`/riyadh/${l.slug}`)}): ${l.en.description}`).join("\n")}
 
+## Work in other Saudi cities
+
+${cities.map((c) => `- [${c.en.h1}](${url(`/${c.slug}`)}): ${c.en.description}`).join("\n")}
+
 ## Industries
 
 ${industries.map((i) => `- [${i.en.h1}](${url(`/industries/${i.slug}`)}): ${i.en.description}`).join("\n")}
@@ -85,6 +90,13 @@ export function llmsFullTxt() {
     .map((l) => {
       const c = l.en
       return `## ${c.h1}\n\nURL: ${url(`/riyadh/${l.slug}`)}\n\n${c.intro.join("\n\n")}\n\n${c.servicesTitle}:\n${c.services.map((s) => `- ${s}`).join("\n")}\n\n${c.areaTitle}: ${c.area}\n\n${qa(c.faq)}\n`
+    })
+    .join("\n")
+
+  const cityText = cities
+    .map((x) => {
+      const c = x.en
+      return `## ${c.h1}\n\nURL: ${url(`/${x.slug}`)}\n\n${c.intro.join("\n\n")}\n\n${c.worksTitle}:\n${x.works.map((w) => `- ${w.en.title}: ${w.en.text}`).join("\n")}\n\n${qa(c.faq)}\n`
     })
     .join("\n")
 
@@ -117,6 +129,9 @@ ${qa(en.faq.items)}
 # Services in Riyadh
 
 ${landingText}
+# Work in other Saudi cities
+
+${cityText}
 # Industries
 
 ${industryText}

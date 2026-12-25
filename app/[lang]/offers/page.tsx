@@ -15,7 +15,7 @@ import { OfferGallery } from "@/components/site/offer-gallery";
 import { PageHead } from "@/components/site/sections";
 import { YouTubePlayer } from "@/components/site/youtube-player";
 import { hasLocale, type Locale } from "@/lib/i18n";
-import { pageMeta, siteUrl } from "@/lib/seo";
+import { ldText, pageJsonLd, pageMeta, siteUrl } from "@/lib/seo";
 import { site, waHref } from "@/lib/site";
 
 // Rebuild at least daily so offers past their end date drop off.
@@ -66,16 +66,44 @@ export default async function Offers({ params }: PageProps<"/[lang]/offers">) {
     publisher: { "@id": `${siteUrl}/#business` },
   }));
 
+  // Only offers whose price is shown on the page.
+  const priced = list.flatMap(({ slug, priceSar, endsOn, media, ...o }) =>
+    priceSar && media.kind !== "gallery"
+      ? [
+          {
+            "@context": "https://schema.org",
+            "@type": "Product",
+            name: o[lang].title,
+            description: o[lang].text,
+            image: media.kind === "video" ? thumbUrl(media.youtubeId) : `${siteUrl}${media.src}`,
+            offers: {
+              "@type": "Offer",
+              url: `${siteUrl}/${lang}/offers#${slug}`,
+              price: priceSar,
+              priceCurrency: "SAR",
+              ...(endsOn && { priceValidUntil: endsOn }),
+              priceSpecification: {
+                "@type": "UnitPriceSpecification",
+                price: priceSar,
+                priceCurrency: "SAR",
+                valueAddedTaxIncluded: false,
+              },
+              seller: { "@id": `${siteUrl}/#business` },
+            },
+          },
+        ]
+      : [],
+  );
+  const pageLd = pageJsonLd(lang, "CollectionPage", "/offers", t.title, t.metaDescription);
+
   return (
     <>
-      {videoLd.length > 0 && (
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify(videoLd).replace(/</g, "\\u003c"),
-          }}
-        />
-      )}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: ldText([...pageLd, ...videoLd, ...priced]),
+        }}
+      />
       <PageHead title={t.title} sub={t.sub} />
       <div className="wrap py-16 md:py-24">
         {list.length === 0 ? (

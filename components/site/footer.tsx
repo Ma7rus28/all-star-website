@@ -2,6 +2,7 @@ import Link from "next/link"
 import type { Dict } from "@/content"
 import type { Locale } from "@/lib/i18n"
 import { isSet, site, waHref } from "@/lib/site"
+import { cities } from "@/content/cities"
 import { industries } from "@/content/industries"
 import { landings } from "@/content/landings"
 import { CookieSettingsButton } from "./cookie-consent"
@@ -51,6 +52,13 @@ export function Footer({ lang, dict }: { lang: Locale; dict: Dict }) {
                 <li key={l.slug}>
                   <Link href={`/${lang}/riyadh/${l.slug}`} className={linkClass}>
                     {l[lang].h1}
+                  </Link>
+                </li>
+              ))}
+              {cities.map((c) => (
+                <li key={c.slug}>
+                  <Link href={`/${lang}/${c.slug}`} className={linkClass}>
+                    {c[lang].h1}
                   </Link>
                 </li>
               ))}
