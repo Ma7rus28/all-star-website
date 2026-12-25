@@ -141,13 +141,14 @@ export const industries: Industry[] = [
     en: {
       name: "Real estate and construction",
       title: "Construction Signs & Real Estate Branding in Riyadh",
-      description: "Real estate & construction site branding in Riyadh, Saudi Arabia: site hoardings, project billboards, safety signs and sets, sales centres and brochures.",
+      description: "Construction, for rent and for sale signs in Riyadh, Saudi Arabia: project signs, site hoardings, billboards, safety signs, sales centres and brochures.",
       h1: "Construction signs and real estate branding",
       intro: [
-        "A project is marketed from the day its construction sign goes up. We print and install project signs, site hoardings and building wraps, build billboards and unipoles, supply safety signs and branded safety sets for the site, and fit out sales centres with signage, kiosks and brochures.",
+        "A project is marketed from the day its construction sign goes up. We print and install project signs, site hoardings and building wraps, build billboards and unipoles, supply safety signs and branded safety sets for the site, and fit out sales centres with signage, kiosks and brochures. For single properties, we make \"for rent\" and \"for sale\" signs.",
         "We work for developers, contractors and real-estate agencies in Riyadh and across Saudi Arabia.",
       ],
       faq: [
+        { q: "Do you make \"for rent\" and \"for sale\" signs?", a: "Yes. We print \"for rent\" and \"for sale\" signs in your size, in Arabic, English or both, with your logo and contact number, and install them on the building or the fence." },
         { q: "Can you install hoardings on a live construction site?", a: "Yes. Our team installs hoarding graphics and banners with the access equipment needed, coordinated with your site safety rules." },
         { q: "Do you make brochures and sales-centre displays for launches?", a: "Yes. We print brochures and booklets, and build kiosks, counters and signage for sales centres and launch events." },
       ],
