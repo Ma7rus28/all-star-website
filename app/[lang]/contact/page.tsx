@@ -42,7 +42,7 @@ export default async function Contact({ params }: PageProps<"/[lang]/contact">) 
     <>
       <PageHead title={t.title} sub={t.sub} />
       <div className="wrap pt-12 md:pt-16">
-        <Intelligence key={lang} t={dict.helper} lang={lang} />
+        <Intelligence key={lang} t={dict.helper} lang={lang} heading="h2" />
       </div>
       <div className="wrap grid gap-12 py-16 md:py-24 lg:grid-cols-[minmax(0,7fr)_minmax(0,4fr)]">
         <Suspense fallback={null}>

@@ -511,6 +511,8 @@ html[lang="ar"] {
 
 /* Header that compacts on scroll (header-compact.tsx). */
 .site-bar { transition: height 0.3s cubic-bezier(0.3, 0.9, 0.3, 1); }
+/* The top row holds more than the page column does, so it may run wider. */
+@media (min-width: 80rem) { .site-bar { max-width: 90rem; } }
 [data-compact] .site-bar { height: 3.5rem; }
 .site-logo { transform-origin: 0 50%; transition: scale 0.3s cubic-bezier(0.3, 0.9, 0.3, 1); }
 [dir="rtl"] .site-logo { transform-origin: 100% 50%; }

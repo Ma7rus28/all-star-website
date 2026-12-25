@@ -81,7 +81,7 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
           {dict.nav.skip}
         </a>
         <Providers dir={dir}>
-          <Header lang={lang} t={dict.nav} search={dict.search} cats={dict.catalogue.filters} reach={dict.reach} />
+          <Header lang={lang} t={dict.nav} search={dict.search} cats={dict.catalogue.filters} reach={dict.reach} helper={dict.helper} />
           <main id="main" tabIndex={-1} className="flex-1 outline-none">
             {children}
           </main>

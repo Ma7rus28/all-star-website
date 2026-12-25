@@ -2,9 +2,10 @@
 
 import Link from "next/link"
 import { useRef, useState } from "react"
-import { Menu, X } from "lucide-react"
+import { Menu, Phone, X } from "lucide-react"
 import type { Dict } from "@/content"
 import type { Locale } from "@/lib/i18n"
+import { isSet, site, telHref } from "@/lib/site"
 import {
   Sheet,
   SheetContent,
@@ -20,12 +21,14 @@ export function MobileNav({
   links,
   catalogueHref,
   catLinks,
+  callLabel,
 }: {
   lang: Locale
   t: Dict["nav"]
   links: { href: string; label: string }[]
   catalogueHref: string
   catLinks: { href: string; label: string }[]
+  callLabel: string
 }) {
   const [open, setOpen] = useState(false)
   const triggerRef = useRef<HTMLButtonElement>(null)
@@ -112,6 +115,13 @@ export function MobileNav({
         >
           {t.quote}
         </Link>
+        {/* The top row has no room for the call button on phones. */}
+        {isSet(site.whatsapp) && (
+          <a href={telHref(site.whatsapp)} data-track="menu" className="btn btn-line mt-3 w-full min-[30rem]:hidden">
+            <Phone aria-hidden="true" className="size-5" />
+            {callLabel}
+          </a>
+        )}
       </SheetContent>
     </Sheet>
   )

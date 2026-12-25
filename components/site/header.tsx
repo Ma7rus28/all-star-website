@@ -10,6 +10,7 @@ import { SiteSearch } from "./site-search"
 import type { CatalogueLink } from "./catalogue-menu"
 import { DesktopNav } from "./desktop-nav"
 import { HeaderCompact } from "./header-compact"
+import { Intelligence } from "./intelligence"
 
 export const navLinks = (lang: Locale, t: Dict["nav"]) => [
   { href: `/${lang}/services`, label: t.services },
@@ -45,6 +46,7 @@ export function Header({
   search,
   cats,
   reach,
+  helper,
 }: {
   lang: Locale
   t: Dict["nav"]
@@ -52,6 +54,7 @@ export function Header({
   cats: Dict["catalogue"]["filters"]
   reach: Dict["reach"]
   search: Dict["search"]
+  helper: Dict["helper"]
 }) {
   const links = navLinks(lang, t)
   const catalogueHref = `/${lang}#catalogue`
@@ -65,6 +68,7 @@ export function Header({
         <Logo lang={lang} label={t.home} />
         <DesktopNav label={t.primary} links={links} catalogueHref={catalogueHref} catLinks={catLinks} />
         <div className="flex items-center gap-1 sm:gap-2">
+          <Intelligence key={`intelligence-${lang}`} t={helper} lang={lang} variant="header" />
           <SiteSearch key={`search-${lang}`} t={search} lang={lang} />
           <LangSwitch key={lang} lang={lang} label={t.switchLabel} />
           {isSet(site.whatsapp) && (
@@ -72,18 +76,18 @@ export function Header({
               href={telHref(site.whatsapp)}
               aria-label={reach.callLabel}
               title={reach.callLabel}
-              className="grid size-10 shrink-0 place-items-center rounded-full border border-border hover:bg-white/10 sm:size-11"
+              className="hidden size-10 shrink-0 place-items-center rounded-full border border-border hover:bg-white/10 min-[30rem]:grid sm:size-11"
             >
               <Phone aria-hidden="true" className="size-5" />
             </a>
           )}
           <Link
             href={`/${lang}/contact`}
-            className="btn btn-gold hidden min-h-11 px-5 py-2 text-[0.9375rem] whitespace-nowrap sm:inline-flex"
+            className="btn btn-gold hidden min-h-11 px-5 py-2 text-[0.9375rem] whitespace-nowrap md:inline-flex"
           >
             {t.quote}
           </Link>
-          <MobileNav lang={lang} t={t} links={links} catalogueHref={catalogueHref} catLinks={catLinks} />
+          <MobileNav lang={lang} t={t} callLabel={reach.callLabel} links={links} catalogueHref={catalogueHref} catLinks={catLinks} />
         </div>
       </div>
     </header>

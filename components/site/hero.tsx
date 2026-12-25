@@ -150,7 +150,7 @@ export function Hero({
               </Link>
               <Link
                 href={`/${lang}/services`}
-                className="btn btn-line bg-ink/60 backdrop-blur-sm"
+                className="btn btn-line [&:not(:hover)]:bg-ink/60 backdrop-blur-sm"
               >
                 {t.cta2}
               </Link>

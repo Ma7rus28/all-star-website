@@ -152,6 +152,7 @@ export const en = {
   },
   helper: {
     title: "All Star Intelligence",
+    shortTitle: "Intelligence",
     cardText: "Ask a question or describe your job. It answers straight away, suggests products and prepares your quote request.",
     start: "Ask now",
     linkLabel: "Ask All Star Intelligence about this",
