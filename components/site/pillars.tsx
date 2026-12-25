@@ -61,17 +61,17 @@ export function Pillars({ t, lang }: { t: Dict["pillars"]; lang: Locale }) {
               onClick={() => setActive(i)}
               onKeyDown={onKey}
               className={cn(
-                "group flex items-center gap-5 rounded-2xl border p-5 text-start transition-colors duration-300 md:p-6",
+                "group flex items-center gap-5 rounded-2xl border p-6 text-start transition-colors duration-300",
                 selected
                   ? "border-gold gold-fill"
-                  : "border-border bg-card hover:border-white/40"
+                  : "border-border bg-card hover:border-foreground/40"
               )}
             >
               <span
                 aria-hidden="true"
                 className={cn(
                   "font-heading text-sm font-bold tabular-nums",
-                  selected ? "text-[#0a0803]/70" : "text-muted-foreground"
+                  selected ? "text-primary-foreground/70" : "text-muted-foreground"
                 )}
               >
                 0{i + 1}
@@ -80,7 +80,7 @@ export function Pillars({ t, lang }: { t: Dict["pillars"]; lang: Locale }) {
                 <span className="font-heading text-2xl font-extrabold md:text-3xl">
                   {it.name}
                 </span>
-                <span className={cn("text-[0.9375rem]", selected ? "text-[#0a0803]/80" : "text-muted-foreground")}>
+                <span className={cn("text-[0.9375rem]", selected ? "text-primary-foreground/80" : "text-muted-foreground")}>
                   {it.tagline}
                 </span>
               </span>
@@ -107,11 +107,11 @@ export function Pillars({ t, lang }: { t: Dict["pillars"]; lang: Locale }) {
       >
         <div className="grid gap-8 md:grid-cols-2 md:items-center">
           {photo ? (
-            <div className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-black">
+            <div className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-ink">
               <Image src={photo.src} alt={photo.alt[lang]} fill sizes="(min-width: 768px) 30vw, 90vw" className={photo.contain ? "object-contain" : "object-cover"} />
             </div>
           ) : (
-            <Art label={item.art} className="w-full text-foreground/85" />
+            <Art label={item.art} className="w-full opacity-85" />
           )}
           <div>
             <p className="text-lg">{item.desc}</p>
@@ -125,9 +125,10 @@ export function Pillars({ t, lang }: { t: Dict["pillars"]; lang: Locale }) {
             </ul>
             <Link
               href={`/${lang}/contact#service=${quoteParam[item.id]}`}
+              aria-label={`${t.ctaFor} ${item.name}`}
               className="btn btn-line mt-7"
             >
-              {t.cta} {item.name}
+              {t.cta}
               <ArrowRight aria-hidden="true" className="size-5 rtl:rotate-180" />
             </Link>
           </div>

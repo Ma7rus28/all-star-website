@@ -21,7 +21,7 @@ export function YouTubePlayer({
   vertical: boolean
 }) {
   const [playing, setPlaying] = useState(false)
-  const frame = `relative w-full overflow-hidden rounded-2xl border border-border bg-black ${
+  const frame = `relative w-full overflow-hidden rounded-2xl border border-border bg-ink ${
     vertical ? "mx-auto aspect-[9/16] max-w-sm" : "aspect-video"
   }`
 
@@ -55,7 +55,7 @@ export function YouTubePlayer({
         className="absolute inset-0 size-full object-cover opacity-85 transition-opacity group-hover:opacity-100"
       />
       <span className="absolute inset-0 grid place-items-center">
-        <span className="grid size-18 place-items-center rounded-full bg-gold text-ink shadow-lg transition-transform group-hover:scale-110">
+        <span className="grid size-18 place-items-center rounded-full bg-gold text-ink shadow-lg shadow-gold-deep/60 transition-transform group-hover:scale-110">
           <Play aria-hidden="true" className="size-8 translate-x-0.5 fill-current" />
         </span>
       </span>

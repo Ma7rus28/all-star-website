@@ -18,7 +18,7 @@ export const en = {
     catalogue: "Catalogue",
     offers: "Offers",
     contact: "Contact",
-    quote: "Request a quote",
+    quote: "Get a quote",
     menu: "Open menu",
     close: "Close menu",
     skip: "Skip to main content",
@@ -32,7 +32,7 @@ export const en = {
     words: ["events", "exhibition stands", "campaigns"],
     after: "people stop for.",
     sub: "One Riyadh-based team for the idea, the build and the day itself — from the first sketch of your stand to the last banner on the street.",
-    cta: "Request a quote",
+    cta: "Get a quote",
     cta2: "Explore services",
     canvasLabel: "Decorative animated night sky with stage spotlights",
     demo: {
@@ -114,7 +114,8 @@ export const en = {
         art: "Line drawing of a roadside billboard and a branded delivery van",
       },
     ],
-    cta: "Get a quote for",
+    cta: "Get a quote",
+    ctaFor: "Get a quote for",
   },
   process: {
     eyebrow: "How we work",
@@ -237,7 +238,7 @@ export const en = {
       failed: "The answers could not be loaded.",
       retry: "Try again",
       note: "Automatic replies from our website. Our team confirms every price and date.",
-      starters: ["I need 500 A5 flyers in Riyadh", "Cups and menus for my café", "How do I get a price?", "Can I see a sample before a big order?"],
+      starters: ["I need 500 A5 flyers in Riyadh", "Cups and menus for my café", "How do I get a price?", "Can I see a sample first?"],
       lines: {
         hello: "Hello! What do you need? You can ask a question or describe the job, for example: 100 T-shirts with our logo.",
         thanks: "You're welcome. Is there anything else you need?",
@@ -283,6 +284,7 @@ export const en = {
     features: "What you get",
     uses: "Popular uses",
     related: "Related products",
+    quote: "Get a quote",
     quoteFor: "Get a quote for",
     terms: {
       area: "Quantity discount on orders over 100 m²",
@@ -333,7 +335,7 @@ export const en = {
     eyebrow: "Google reviews",
     title: `Rated ${reviewStats.rating} on Google by customers in Riyadh.`,
     sub: `${reviewStats.count} reviews on our Google Business Profile, all five stars (${reviewStats.month.en}). A few of them, in the customers' own words (translated where written in Arabic):`,
-    cta: "Read all reviews on Google",
+    cta: "All reviews on Google",
     stars: "5 out of 5 stars",
   },
   cta: {
@@ -341,7 +343,7 @@ export const en = {
     againMessage: "Hello All Star Productions, I would like to repeat an order. Previous quote number or item:",
     title: "Got a date and a venue? Let's talk.",
     sub: "Send the brief today and get an itemised quote — no obligation, no hidden fees.",
-    button: "Request a quote",
+    button: "Get a quote",
   },
   servicesPage: {
     title: "Services",
@@ -349,7 +351,7 @@ export const en = {
     includes: "What it covers",
   },
   contact: {
-    title: "Request a quote",
+    title: "Get a quote",
     sub: "Tell us what you are planning. We only ask for what we need to reply.",
     detailsTitle: "Business details",
     legalName: "Legal name",
@@ -510,7 +512,7 @@ export const en = {
     scope: "What we delivered",
     video: "Project video",
     cta: "Planning something similar?",
-    ctaButton: "Request a quote",
+    ctaButton: "Get a quote",
     related: "Related projects",
     viewProject: "See the project",
   },
@@ -518,7 +520,7 @@ export const en = {
     footerTitle: "In Riyadh",
     products: "Products for this service",
     faq: "Frequently asked questions",
-    quote: "Request a quote",
+    quote: "Get a quote",
     learnMore: "More about",
     inRiyadh: "in Riyadh",
     related: "Related services",
@@ -527,7 +529,7 @@ export const en = {
     footerTitle: "By industry",
     products: "What we make for you",
     faq: "Frequently asked questions",
-    quote: "Request a quote",
+    quote: "Get a quote",
   },
 }
 

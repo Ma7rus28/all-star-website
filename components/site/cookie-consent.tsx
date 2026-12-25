@@ -148,7 +148,7 @@ export function CookieConsent({ lang, t }: { lang: Locale; t: Dict["cookie"] }) 
           {...banner.props}
           ref={bannerRef}
           aria-label={t.title}
-          className="sheet-spring fixed inset-x-3 bottom-3 z-50 mx-auto max-w-3xl rounded-2xl border border-border bg-card p-5 shadow-2xl shadow-black/60 md:p-6"
+          className="sheet-spring fixed inset-x-3 bottom-3 z-50 mx-auto max-w-3xl rounded-2xl border border-border bg-card p-5 shadow-2xl shadow-ink/60 md:p-6"
         >
           <h2 className="font-heading text-lg font-bold">{t.title}</h2>
           <p className="mt-2 text-[0.9375rem] text-muted-foreground">

@@ -22,7 +22,7 @@ export function BriefBuilder({ t, lang }: { t: Dict["builder"]; lang: Locale }) 
 
   return (
     <div className="mt-12 grid gap-6 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]">
-      <div className="grid gap-8 rounded-3xl border border-border bg-card p-6 md:p-8">
+      <div className="grid gap-8 rounded-3xl border border-border bg-card p-6 md:p-10">
         <fieldset>
           <legend className="font-heading text-lg font-bold">{t.typeLegend}</legend>
           <div className="relative mt-4 grid gap-3 sm:grid-cols-3">
@@ -67,7 +67,7 @@ export function BriefBuilder({ t, lang }: { t: Dict["builder"]; lang: Locale }) 
                   aria-pressed={on}
                   onClick={() => toggle(need)}
                   className={cn(
-                    "inline-flex min-h-11 items-center gap-2 rounded-full border px-4 text-[0.9375rem] font-medium transition-colors",
+                    "inline-flex min-h-11 items-center gap-2 rounded-full border px-4 max-[22.5rem]:px-3 text-[0.9375rem] font-medium transition-colors",
                     on
                       ? "border-gold gold-fill"
                       : "border-border hover:border-foreground/50"
@@ -86,7 +86,7 @@ export function BriefBuilder({ t, lang }: { t: Dict["builder"]; lang: Locale }) 
         </fieldset>
       </div>
 
-      <div className="flex flex-col rounded-3xl border border-gold/50 bg-gold/8 p-6 md:p-8">
+      <div className="flex flex-col rounded-3xl border border-gold/50 bg-gold/8 p-6 md:p-10">
         <h3 className="font-heading text-xl font-bold">{t.summary}</h3>
         <p className="mt-1 text-muted-foreground" aria-live="polite">
           {picked.length} {t.selected}

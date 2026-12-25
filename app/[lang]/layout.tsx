@@ -33,7 +33,7 @@ const arBody = IBM_Plex_Sans_Arabic({
 
 export const generateStaticParams = () => locales.map((lang) => ({ lang }))
 
-export const viewport: Viewport = { themeColor: "#050505", colorScheme: "dark" }
+export const viewport: Viewport = { themeColor: "#060503", colorScheme: "dark" }
 
 export async function generateMetadata({ params }: LayoutProps<"/[lang]">): Promise<Metadata> {
   const { lang } = await params
@@ -62,7 +62,7 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
       dir={dir}
       className={`${enDisplay.variable} ${enBody.variable} ${arDisplay.variable} ${arBody.variable} antialiased`}
     >
-      <body className="flex min-h-dvh flex-col">
+      <body className="flex min-h-svh flex-col">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{

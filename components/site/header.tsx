@@ -33,9 +33,9 @@ export function Logo({ lang, label }: { lang: Locale; label: string }) {
           أول <span className="gold-text">ستار</span>
         </span>
       ) : (
-        <Wordmark className="h-2.5 w-auto self-center min-[26.01rem]:h-3 sm:h-4" />
+        <Wordmark className="h-2.5 w-auto self-center max-[22.5rem]:h-2 min-[26.01rem]:h-3 sm:h-4" />
       )}
-      <SparkMark className="mt-0.5 size-4 shrink-0 sm:size-5 transition-transform duration-700 group-hover:rotate-90" />
+      <SparkMark className="mt-0.5 max-[23.4rem]:hidden size-4 shrink-0 sm:size-5 transition-transform duration-700 group-hover:rotate-90" />
     </Link>
   )
 }
@@ -64,10 +64,10 @@ export function Header({
   return (
     <header data-site-header className="fixed inset-x-0 top-0 z-40 border-b border-border bg-ink/75 backdrop-blur-md">
       <HeaderCompact />
-      <div className="site-bar wrap flex h-18 items-center justify-between gap-2 sm:gap-3">
+      <div className="site-bar wrap flex h-18 items-center justify-between gap-2">
         <Logo lang={lang} label={t.home} />
         <DesktopNav label={t.primary} links={links} catalogueHref={catalogueHref} catLinks={catLinks} />
-        <div className="flex items-center gap-1 sm:gap-2">
+        <div className="flex items-center gap-1 max-[22.5rem]:gap-0 sm:gap-2">
           <Intelligence key={`intelligence-${lang}`} t={helper} lang={lang} variant="header" />
           <SiteSearch key={`search-${lang}`} t={search} lang={lang} />
           <LangSwitch key={lang} lang={lang} label={t.switchLabel} />
@@ -76,7 +76,7 @@ export function Header({
               href={telHref(site.whatsapp)}
               aria-label={reach.callLabel}
               title={reach.callLabel}
-              className="hidden size-10 shrink-0 place-items-center rounded-full border border-border hover:bg-white/10 min-[30rem]:grid sm:size-11"
+              className="hidden size-10 shrink-0 place-items-center rounded-full border border-border hover:bg-foreground/10 min-[30rem]:grid sm:size-11"
             >
               <Phone aria-hidden="true" className="size-5" />
             </a>

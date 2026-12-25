@@ -33,7 +33,7 @@ export function RelatedProjects({
 <div data-spot="" className="group h-full overflow-hidden rounded-2xl border border-border bg-card">
                 <Link href={`/${lang}/projects#${slug}`} className="block">
                   <div
-                    className="relative overflow-hidden bg-black"
+                    className="relative overflow-hidden bg-ink"
                     style={{ aspectRatio: isPanoramic(media) ? `${media.width} / ${media.height}` : "16 / 9" }}
                   >
                     <Image
@@ -44,7 +44,7 @@ export function RelatedProjects({
                       className="object-cover"
                     />
                   </div>
-                  <div className="p-5 md:p-6">
+                  <div className="p-6">
                     {c.location && (
                       <p className="mb-2 flex items-center gap-1.5 text-sm text-muted-foreground">
                         <MapPin aria-hidden="true" className="size-4 shrink-0" />

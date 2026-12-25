@@ -176,7 +176,7 @@ export function QuoteSteps({ t, lang, catalogue, product, job }: { t: Dict["help
 
   return (
     <>
-        <div aria-hidden="true" className="h-1 shrink-0 bg-white/5">
+        <div aria-hidden="true" className="h-1 shrink-0 bg-foreground/5">
           <div className="gold-fill h-full transition-[width] duration-300 motion-reduce:transition-none" style={{ width: `${(Math.min(at + 1, 6) / 6) * 100}%` }} />
         </div>
 
@@ -289,7 +289,7 @@ export function QuoteSteps({ t, lang, catalogue, product, job }: { t: Dict["help
                       <dd className={cn("min-w-0 flex-1 [overflow-wrap:anywhere]", r.value ? "font-medium" : "text-muted-foreground")}>
                         <bdi>{r.value || t.notSaid}</bdi>
                       </dd>
-                      <button type="button" onClick={() => go(r.step)} aria-label={`${t.change}: ${r.label}`} className="grid size-11 shrink-0 place-items-center rounded-full hover:bg-white/10">
+                      <button type="button" onClick={() => go(r.step)} aria-label={`${t.change}: ${r.label}`} className="grid size-11 shrink-0 place-items-center rounded-full hover:bg-foreground/10">
                         <Pencil aria-hidden="true" className="size-4 text-gold" />
                       </button>
                     </div>

@@ -74,7 +74,7 @@ export default async function Projects({ params }: PageProps<"/[lang]/projects">
               key={p.slug}
               id={p.slug}
               aria-labelledby={`${p.slug}-title`}
-              className={`grid gap-8 rounded-3xl border border-border bg-card p-5 md:items-center md:gap-14 md:p-10 ${
+              className={`grid gap-8 rounded-3xl border border-border bg-card p-6 md:items-center md:gap-14 md:p-10 ${
                 wide
                   ? ""
                   : portrait
@@ -123,7 +123,7 @@ export default async function Projects({ params }: PageProps<"/[lang]/projects">
           )
         })}
 
-        <div className="rounded-3xl border border-gold/40 bg-gold/8 p-8 text-center md:p-12">
+        <div className="rounded-3xl border border-gold/40 bg-gold/8 p-6 text-center md:p-10">
           <h2 className="text-3xl font-extrabold md:text-4xl">{t.cta}</h2>
           <Link href={`/${lang}/contact#service=event`} className="btn btn-gold mt-6">
             {t.ctaButton}
@@ -151,7 +151,7 @@ function ProjectMedia({
   /** The first project is at the top of the page: its picture loads straight away. */
   first: boolean
 }) {
-  const frame = `w-full overflow-hidden rounded-2xl border border-border bg-black ${portrait ? "mx-auto max-w-sm" : ""}`
+  const frame = `w-full overflow-hidden rounded-2xl border border-border bg-ink ${portrait ? "mx-auto max-w-sm" : ""}`
   if (m.kind === "photo") {
     return (
       <div className={frame}>

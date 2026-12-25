@@ -10,6 +10,7 @@ import { getProduct, products } from "@/content/products"
 import { LazyVideo } from "@/components/site/lazy-video"
 import { Reveal } from "@/components/site/reveal"
 import { RelatedProjects } from "@/components/site/related-projects"
+import { SearchAnswer } from "@/components/site/search-answer"
 import { CtaBand } from "@/components/site/sections"
 import { hasLocale, locales } from "@/lib/i18n"
 import { pillarPhotos } from "@/lib/photos"
@@ -140,7 +141,7 @@ export default async function RiyadhLanding({ params }: PageProps<"/[lang]/riyad
             <ReplyNote t={t.reach} className="mt-4" />
           </div>
           {photo && (
-            <div className="relative aspect-[4/3] overflow-hidden rounded-3xl border border-border bg-black">
+            <div className="relative aspect-[4/3] overflow-hidden rounded-3xl border border-border bg-ink">
               <Image
                 src={photo.src}
                 alt={photo.alt[lang]}
@@ -155,9 +156,11 @@ export default async function RiyadhLanding({ params }: PageProps<"/[lang]/riyad
         </div>
       </header>
 
+      <SearchAnswer path={`/riyadh/${slug}`} lang={lang} />
+
       {c.spotlight && (
         <section aria-labelledby="spotlight" className="wrap pt-16 md:pt-24">
-          <div className="rounded-3xl border-2 border-gold bg-card p-6 md:p-12">
+          <div className="rounded-3xl border-2 border-gold bg-card p-6 md:p-10">
             <p className="text-sm font-bold uppercase tracking-wider text-gold">{c.spotlight.eyebrow}</p>
             <h2 id="spotlight" className="mt-3 max-w-3xl text-3xl font-extrabold md:text-5xl">
               {c.spotlight.title}
@@ -165,7 +168,7 @@ export default async function RiyadhLanding({ params }: PageProps<"/[lang]/riyad
             <p className="mt-5 max-w-3xl text-lg text-muted-foreground">{c.spotlight.intro}</p>
             {video && (
               <figure className="mt-10">
-                <div className="overflow-hidden rounded-2xl border border-border bg-black">
+                <div className="overflow-hidden rounded-2xl border border-border bg-ink">
                   <LazyVideo src={video.src} poster={video.poster} width={video.width} height={video.height} label={c.spotlight.videoTitle} muted />
                 </div>
                 {c.spotlight.videoTitle && (
@@ -303,7 +306,7 @@ export default async function RiyadhLanding({ params }: PageProps<"/[lang]/riyad
       )}
 
       <section aria-labelledby="faq" className="border-t border-border py-16 md:py-24">
-        <div className="wrap max-w-4xl">
+        <div className="wrap [&>*]:max-w-4xl">
           <h2 id="faq" className="text-3xl font-extrabold md:text-4xl">
             {t.riyadh.faq}
           </h2>

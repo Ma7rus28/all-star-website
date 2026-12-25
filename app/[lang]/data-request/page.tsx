@@ -23,7 +23,7 @@ export default async function DataRequest({ params }: PageProps<"/[lang]/data-re
   return (
     <>
       <PageHead title={dict.dataRequest.title} sub={dict.dataRequest.sub} />
-      <div className="wrap max-w-3xl py-16 md:py-24">
+      <div className="wrap py-16 [&>*]:max-w-2xl md:py-24">
         <DataRequestForm t={dict.dataRequest} optional={dict.form.optional} honeypot={dict.form.honeypot} connected={formsConnected} />
       </div>
     </>

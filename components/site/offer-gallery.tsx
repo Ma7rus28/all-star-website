@@ -38,7 +38,7 @@ export function OfferGallery({
   }
 
   const arrow =
-    "absolute top-1/2 grid size-11 -translate-y-1/2 place-items-center rounded-full border border-white/25 bg-ink/75 text-foreground transition-colors hover:border-gold hover:text-gold"
+    "absolute top-1/2 grid size-11 -translate-y-1/2 place-items-center rounded-full border border-foreground/25 bg-ink/75 text-foreground transition-colors hover:border-gold hover:text-gold"
 
   return (
     <section aria-label={title} className="mx-auto w-full max-w-md overflow-hidden rounded-2xl border border-border bg-card">
@@ -56,7 +56,7 @@ export function OfferGallery({
               key={p.src}
               aria-hidden={i !== index}
               onClick={() => go(i + 1)}
-              className="relative aspect-square w-full shrink-0 cursor-pointer snap-center snap-always overflow-hidden bg-black"
+              className="relative aspect-square w-full shrink-0 cursor-pointer snap-center snap-always overflow-hidden bg-ink"
             >
               {/* Soft copy behind, so wide and tall pictures both fill the square without being cut. */}
               <Image src={p.src} alt="" fill sizes="64px" className="scale-125 object-cover opacity-45 blur-2xl" />

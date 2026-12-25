@@ -107,7 +107,7 @@ export function Hero({
             top: "var(--my)",
             opacity: "var(--glow)",
             background:
-              "radial-gradient(closest-side, #fff8e1, #d4af37 45%, transparent 100%)",
+              "radial-gradient(closest-side, #fff8e1, var(--gold) 45%, rgb(212 175 55 / 85%) 56%, rgb(212 175 55 / 50%) 72%, rgb(212 175 55 / 15%) 88%, rgb(212 175 55 / 0%) 100%)",
           }}
         />
       </div>
@@ -117,7 +117,7 @@ export function Hero({
         <p className="eyebrow">{t.eyebrow}</p>
         <h1
           aria-label={`${t.before} ${t.words.join(" / ")} ${t.after}`}
-          className="mt-6 max-w-5xl text-[clamp(2.75rem,9vw,7.5rem)] font-extrabold drop-shadow-[0_2px_24px_rgb(0_0_0/0.9)]"
+          className="mt-6 max-w-5xl text-[clamp(2.75rem,9vw,7.5rem)] font-extrabold drop-shadow-[0_2px_24px_rgb(6_5_3/0.9)]"
         >
           <span aria-hidden="true" className="block">
             {t.before}
@@ -137,7 +137,7 @@ export function Hero({
         </h1>
         <div className="mt-8 grid gap-12 lg:grid-cols-[minmax(0,1fr)_24rem] lg:items-end">
           <div>
-            <p className="max-w-xl text-lg text-foreground/85 drop-shadow-[0_1px_12px_rgb(0_0_0)] md:text-xl">
+            <p className="max-w-xl text-lg text-foreground/85 drop-shadow-[0_1px_12px_rgb(6_5_3)] md:text-xl">
               {t.sub}
             </p>
             <div className="mt-10 flex flex-wrap gap-4">
@@ -157,17 +157,17 @@ export function Hero({
             </div>
             <ReplyNote
               t={reach}
-              className="mt-5 text-foreground/80 drop-shadow-[0_1px_12px_rgb(0_0_0)]"
+              className="mt-5 text-foreground/80 drop-shadow-[0_1px_12px_rgb(6_5_3)]"
             />
           </div>
 
           <Link
             href={`/${lang}/riyadh/event-management-company#spotlight`}
-            className="group block max-w-md overflow-hidden rounded-2xl border border-gold/60 bg-ink/80 shadow-2xl backdrop-blur-sm transition hover:border-gold"
+            className="group block max-w-md overflow-hidden rounded-2xl border border-gold/60 bg-ink/80 shadow-2xl shadow-ink/60 backdrop-blur-sm transition hover:border-gold"
           >
             <video
               ref={demoRef}
-              className="block aspect-[960/470] w-full bg-black"
+              className="block aspect-[960/470] w-full bg-ink"
               src="/videos/event-accreditation-hero-loop.mp4"
               poster={demoPoster}
               muted

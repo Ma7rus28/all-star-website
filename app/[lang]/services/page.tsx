@@ -40,10 +40,10 @@ export default async function Services({ params }: PageProps<"/[lang]/services">
               <section
                 id={item.id}
                 aria-labelledby={`${item.id}-title`}
-                className="grid gap-8 rounded-3xl border border-border bg-card p-6 md:grid-cols-2 md:items-center md:gap-14 md:p-12"
+                className="grid gap-8 rounded-3xl border border-border bg-card p-6 md:grid-cols-2 md:items-center md:gap-14 md:p-10"
               >
                 {photo ? (
-                  <div className={`relative aspect-[4/3] overflow-hidden rounded-2xl bg-black ${i % 2 ? "md:order-2" : ""}`}>
+                  <div className={`relative aspect-[4/3] overflow-hidden rounded-2xl bg-ink ${i % 2 ? "md:order-2" : ""}`}>
                     <Image src={photo.src} alt={photo.alt[lang]} fill loading={i === 0 ? "eager" : "lazy"} sizes="(min-width: 768px) 45vw, 90vw" className={photo.contain ? "object-contain" : "object-cover"} />
                   </div>
                 ) : (
@@ -64,8 +64,8 @@ export default async function Services({ params }: PageProps<"/[lang]/services">
                       </li>
                     ))}
                   </ul>
-                  <Link href={`/${lang}/contact#service=${quoteParam[id]}`} className="btn btn-gold mt-8">
-                    {t.pillars.cta} {item.name}
+                  <Link href={`/${lang}/contact#service=${quoteParam[id]}`} aria-label={`${t.pillars.ctaFor} ${item.name}`} className="btn btn-gold mt-8">
+                    {t.pillars.cta}
                     <ArrowRight aria-hidden="true" className="size-5 rtl:rotate-180" />
                   </Link>
                   {(() => {

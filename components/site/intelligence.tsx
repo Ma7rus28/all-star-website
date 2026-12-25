@@ -64,7 +64,7 @@ export function Intelligence({
           {t.linkLabel}
         </button>
       ) : (
-        <div className="flex flex-col gap-6 rounded-3xl border border-gold/50 bg-gold/8 p-6 md:flex-row md:items-center md:justify-between md:p-8">
+        <div className="flex flex-col gap-6 rounded-3xl border border-gold/50 bg-gold/8 p-6 md:flex-row md:items-center md:justify-between md:p-10">
           <div>
             <Heading className="font-heading text-2xl font-extrabold">{t.title}</Heading>
             <p className="mt-2 max-w-xl text-muted-foreground">{t.cardText}</p>

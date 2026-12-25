@@ -9,6 +9,7 @@ import { getProduct } from "@/content/products"
 import { ProductVisual } from "@/components/site/product-visual"
 import { Reveal } from "@/components/site/reveal"
 import { RelatedProjects } from "@/components/site/related-projects"
+import { SearchAnswer } from "@/components/site/search-answer"
 import { CtaBand } from "@/components/site/sections"
 import { hasLocale, locales } from "@/lib/i18n"
 import { faqJsonLd, pageMeta, siteUrl } from "@/lib/seo"
@@ -76,7 +77,7 @@ export default async function IndustryPage({ params }: PageProps<"/[lang]/indust
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
       />
       <header className="dots border-b border-border pt-36 pb-14 md:pt-44 md:pb-20">
-        <div className="wrap max-w-4xl">
+        <div className="wrap [&>*]:max-w-4xl">
           <nav aria-label="Breadcrumb" className="text-sm text-muted-foreground">
             <ol className="flex flex-wrap items-center gap-2">
               <li>
@@ -113,6 +114,8 @@ export default async function IndustryPage({ params }: PageProps<"/[lang]/indust
         </div>
       </header>
 
+      <SearchAnswer path={`/industries/${slug}`} lang={lang} />
+
       <section aria-labelledby="products" className="py-16 md:py-24">
         <div className="wrap">
           <h2 id="products" className="text-3xl font-extrabold md:text-4xl">
@@ -133,7 +136,7 @@ export default async function IndustryPage({ params }: PageProps<"/[lang]/indust
                       className={`object-cover transition-transform duration-500 group-hover:scale-105 ${p.photo?.zoom ? "scale-[1.45]" : ""}`}
                     />
                   </div>
-                  <div className="p-5">
+                  <div className="p-6">
                     <h3 className="font-heading text-lg font-bold">{p[lang].name}</h3>
                     <p className="mt-2 text-muted-foreground">{p[lang].card}</p>
                   </div>
@@ -149,7 +152,7 @@ export default async function IndustryPage({ params }: PageProps<"/[lang]/indust
       <RelatedProjects path={`/industries/${slug}`} lang={lang} t={t.projectsPage} />
 
       <section aria-labelledby="faq" className="border-t border-border py-16 md:py-24">
-        <div className="wrap max-w-4xl">
+        <div className="wrap [&>*]:max-w-4xl">
           <h2 id="faq" className="text-3xl font-extrabold md:text-4xl">
             {t.industries.faq}
           </h2>

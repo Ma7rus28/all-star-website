@@ -146,18 +146,18 @@ export function IntelligencePanel({
       <DialogContent
         showCloseButton={false}
         onCloseAutoFocus={onClosed}
-        className="flex h-[min(88dvh,46rem)] flex-col gap-0 overflow-hidden border border-border bg-card p-0 text-base sm:max-w-2xl"
+        className="flex h-[min(88svh,46rem)] flex-col gap-0 overflow-hidden border border-border bg-card p-0 text-base sm:max-w-2xl"
       >
         <div className="flex items-center gap-3 border-b border-border px-5 py-3">
           {view === "quote" ? (
-            <button type="button" onClick={() => setView("chat")} aria-label={t.chat.back} className="grid size-11 shrink-0 place-items-center rounded-full border border-border hover:bg-white/10">
+            <button type="button" onClick={() => setView("chat")} aria-label={t.chat.back} className="grid size-11 shrink-0 place-items-center rounded-full border border-border hover:bg-foreground/10">
               <ArrowLeft aria-hidden="true" className="size-5 rtl:rotate-180" />
             </button>
           ) : (
             <Sparkles aria-hidden="true" className="size-6 shrink-0 text-gold" />
           )}
           <DialogTitle className="flex-1 font-heading text-lg font-bold">{t.title}</DialogTitle>
-          <button type="button" onClick={() => onOpenChange(false)} aria-label={t.close} className="grid size-11 shrink-0 place-items-center rounded-full border border-border hover:bg-white/10">
+          <button type="button" onClick={() => onOpenChange(false)} aria-label={t.close} className="grid size-11 shrink-0 place-items-center rounded-full border border-border hover:bg-foreground/10">
             <X aria-hidden="true" className="size-5" />
           </button>
         </div>
@@ -168,7 +168,7 @@ export function IntelligencePanel({
         {view === "chat" && (
           <>
             <div ref={logRef} role="log" aria-live="polite" className="min-h-0 flex-1 overflow-y-auto px-5 py-6">
-              <p className="max-w-[90%] rounded-2xl rounded-ss-sm bg-white/6 px-4 py-3">
+              <p className="max-w-[90%] rounded-2xl rounded-ss-sm bg-foreground/6 px-4 py-3">
                 {productName ? t.chat.welcomeProduct.replace("{product}", productName) : t.chat.welcome}
               </p>
               {turns.map(({ id, mine, reply: r }) =>
@@ -178,7 +178,7 @@ export function IntelligencePanel({
                   </p>
                 ) : r ? (
                   <div key={id} className="mt-5 max-w-[95%]">
-                    <p className="w-fit rounded-2xl rounded-ss-sm bg-white/6 px-4 py-3 whitespace-pre-line">
+                    <p className="w-fit rounded-2xl rounded-ss-sm bg-foreground/6 px-4 py-3 whitespace-pre-line">
                       <Typed text={r.text} />
                     </p>
                     {r.kind === "quotation" && r.quote && (
@@ -273,7 +273,7 @@ export function IntelligencePanel({
                   autoComplete="off"
                   aria-label={t.chat.placeholder}
                   placeholder={t.chat.placeholder}
-                  className="min-h-12 min-w-0 flex-1 rounded-full border border-border bg-transparent px-5 text-base outline-none placeholder:text-muted-foreground focus-visible:border-gold"
+                  className="min-h-12 min-w-0 flex-1 rounded-full border border-border bg-transparent px-5 text-base outline-none placeholder:text-muted-foreground focus-visible:border-gold focus-visible:ring-2 focus-visible:ring-gold"
                 />
                 <button type="submit" disabled={!brain || !text.trim()} aria-label={t.chat.send} className="gold-fill grid size-12 shrink-0 place-items-center rounded-full disabled:opacity-40">
                   <SendHorizontal aria-hidden="true" className="size-5 rtl:rotate-180" />

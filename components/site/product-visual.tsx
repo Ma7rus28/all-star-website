@@ -55,7 +55,7 @@ export function ProductVisual({
     <div className="dots absolute inset-0 flex flex-col items-center justify-center gap-4">
       <span
         className={cn(
-          "grid place-items-center rounded-full border border-gold/40 bg-card shadow-lg shadow-black/30 transition-transform duration-500 group-hover:scale-105",
+          "grid place-items-center rounded-full border border-gold/40 bg-card shadow-lg shadow-ink/30 transition-transform duration-500 group-hover:scale-105",
           large ? "size-32 md:size-40" : "size-20"
         )}
       >

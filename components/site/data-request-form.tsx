@@ -81,7 +81,7 @@ export function DataRequestForm({
               key={o.v}
               className="flex min-h-12 cursor-pointer items-center gap-3 rounded-lg border border-input px-4 has-checked:border-gold has-checked:bg-gold/10"
             >
-              <input type="radio" name="type" value={o.v} defaultChecked={i === 0} required className="size-4 accent-[#d4af37]" />
+              <input type="radio" name="type" value={o.v} defaultChecked={i === 0} required className="size-4 accent-gold" />
               {o.l}
             </label>
           ))}

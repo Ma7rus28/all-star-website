@@ -51,7 +51,7 @@ export function MobileNav({
       <SheetTrigger
         ref={triggerRef}
         aria-label={t.menu}
-        className="grid size-10 place-items-center sm:size-11 rounded-full border border-border hover:bg-white/10 xl:hidden"
+        className="grid size-10 place-items-center sm:size-11 rounded-full border border-border hover:bg-foreground/10 xl:hidden"
       >
         <Menu aria-hidden="true" className="size-5" />
       </SheetTrigger>
@@ -70,7 +70,7 @@ export function MobileNav({
             type="button"
             onClick={() => setOpen(false)}
             aria-label={t.close}
-            className="grid size-11 place-items-center rounded-full border border-border hover:bg-white/10"
+            className="grid size-11 place-items-center rounded-full border border-border hover:bg-foreground/10"
           >
             <X aria-hidden="true" className="size-5" />
           </button>

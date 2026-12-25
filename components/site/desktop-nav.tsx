@@ -52,7 +52,7 @@ export function DesktopNav({
 
   return (
     <nav aria-label={label} className="hidden xl:block">
-      <ul ref={listRef} className="relative flex items-center gap-1">
+      <ul ref={listRef} className="relative flex items-center gap-0.5">
         {links.map((l) => {
           const current = isCurrent(l.href)
           return (
@@ -64,7 +64,7 @@ export function DesktopNav({
                   href={l.href}
                   aria-current={current ? "page" : undefined}
                   className={cn(
-                    "inline-flex min-h-11 items-center rounded-full px-3.5 text-[0.9375rem] font-medium whitespace-nowrap transition-colors hover:bg-white/10 hover:text-foreground",
+                    "inline-flex min-h-11 items-center rounded-full px-2.5 text-[0.9375rem] font-medium whitespace-nowrap transition-colors hover:bg-foreground/10 hover:text-foreground",
                     l.href.endsWith("/offers") ? "text-gold" : current ? "text-foreground" : "text-muted-foreground"
                   )}
                 >

@@ -54,7 +54,7 @@ export function SiteSearch({ t, lang }: { t: Dict["search"]; lang: Locale }) {
   const buttonRef = useRef<HTMLButtonElement>(null)
   const [from, setFrom] = useState<React.CSSProperties>({})
 
-  // The panel is centred at 12vh and at most 42rem wide; work out how far the button is from there.
+  // The panel is centred at 12svh and at most 42rem wide; work out how far the button is from there.
   const show = useCallback(() => {
     const b = buttonRef.current?.getBoundingClientRect()
     if (b) {
@@ -124,7 +124,7 @@ export function SiteSearch({ t, lang }: { t: Dict["search"]; lang: Locale }) {
         onFocus={load}
         aria-label={t.open}
         title={t.shortcut}
-        className="grid size-10 shrink-0 sm:size-11 place-items-center rounded-full border border-border transition-colors hover:bg-white/10"
+        className="grid size-10 shrink-0 sm:size-11 place-items-center rounded-full border border-border transition-colors hover:bg-foreground/10"
       >
         <Search aria-hidden="true" className="size-5" />
       </button>
@@ -139,11 +139,11 @@ export function SiteSearch({ t, lang }: { t: Dict["search"]; lang: Locale }) {
         <DialogContent
           showCloseButton={false}
           style={from}
-          className="search-panel top-[12vh] max-h-[76vh] translate-y-0 gap-0 overflow-hidden border border-border bg-card p-0 sm:max-w-2xl"
+          className="search-panel top-[12svh] max-h-[76svh] translate-y-0 gap-0 overflow-hidden border border-border bg-card p-0 sm:max-w-2xl"
         >
           <DialogTitle className="sr-only">{t.title}</DialogTitle>
           <DialogDescription className="sr-only">{t.placeholder}</DialogDescription>
-          <div className="flex items-center gap-3 border-b border-border px-4">
+          <div className="flex items-center gap-3 border-b border-border px-4 focus-within:border-gold focus-within:shadow-[inset_0_-2px_0_var(--gold)]">
             <Search aria-hidden="true" className="size-5 shrink-0 text-gold" />
             <input
               autoFocus
@@ -164,7 +164,7 @@ export function SiteSearch({ t, lang }: { t: Dict["search"]; lang: Locale }) {
             />
           </div>
 
-          <div className="overflow-y-auto p-2" style={{ maxHeight: "calc(76vh - 3.5rem)" }}>
+          <div className="overflow-y-auto p-2" style={{ maxHeight: "calc(76svh - 3.5rem)" }}>
             {!query.trim() && (
               <p className="px-3 pt-2 pb-1 text-xs font-semibold tracking-wide text-muted-foreground uppercase">
                 {t.suggested}
@@ -186,7 +186,7 @@ export function SiteSearch({ t, lang }: { t: Dict["search"]; lang: Locale }) {
               </div>
             ) : results.length === 0 ? (
               <div className="px-3 py-8 text-center">
-                <p className="font-semibold">
+                <p className="font-semibold [overflow-wrap:anywhere]">
                   {t.empty} “{query}”
                 </p>
                 <p className="mt-2 text-sm text-muted-foreground">{t.emptyHint}</p>
@@ -203,7 +203,7 @@ export function SiteSearch({ t, lang }: { t: Dict["search"]; lang: Locale }) {
                     onClick={() => go(r.href)}
                     className={cn(
                       "flex cursor-pointer items-start gap-3 rounded-xl px-3 py-3 transition-colors",
-                      i === active ? "bg-gold/12" : "hover:bg-white/5"
+                      i === active ? "bg-gold/12" : "hover:bg-foreground/5"
                     )}
                   >
                     <span className="mt-0.5 shrink-0 rounded-full border border-border px-2 py-0.5 text-[0.6875rem] font-semibold tracking-wide text-gold uppercase">

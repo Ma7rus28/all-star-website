@@ -48,7 +48,7 @@ export default async function Contact({ params }: PageProps<"/[lang]/contact">) 
         <Suspense fallback={null}>
           <QuoteForm t={dict.form} lang={lang} connected={formsConnected} />
         </Suspense>
-        <aside aria-labelledby="business-details" className="h-fit rounded-3xl border border-border bg-card p-6 md:p-8">
+        <aside aria-labelledby="business-details" className="h-fit rounded-3xl border border-border bg-card p-6 md:p-10">
           <h2 id="business-details" className="font-heading text-2xl font-bold">
             {t.detailsTitle}
           </h2>

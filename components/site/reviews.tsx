@@ -29,7 +29,11 @@ export function Reviews({ t, lang }: { t: Dict["reviews"]; lang: Locale }) {
                 <div data-spot="" className="flex h-full flex-col rounded-2xl border border-border bg-card p-6">
                 <Stars label={t.stars} />
                 <blockquote className="mt-4 flex-1 text-[0.9375rem]">
-                  <p>{lang === "ar" ? `«${r.ar.text}»` : `“${r.en.text}”`}</p>
+                  <p className="relative">
+                    <span className="hang-quote">{lang === "ar" ? "«" : "“"}</span>
+                    {r[lang].text}
+                    {lang === "ar" ? "»" : "”"}
+                  </p>
                 </blockquote>
                 <p className="mt-5 text-sm">
                   <span className="text-muted-foreground">{r[lang].service}</span>

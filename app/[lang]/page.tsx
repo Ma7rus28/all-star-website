@@ -35,7 +35,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
 
       <Reviews t={t.reviews} lang={lang} />
 
-      <section id="brief" className="border-y border-border bg-[#0b0a08] py-24 md:py-32">
+      <section id="brief" className="border-y border-border paper py-24 md:py-32">
         <div className="wrap">
           <SectionHead eyebrow={t.builder.eyebrow} title={t.builder.title} sub={t.builder.sub} />
           <BriefBuilder t={t.builder} lang={lang} />

@@ -4,7 +4,7 @@ import { Star } from "@/components/site/illustrations"
 // not-found does not receive route params, so this page is shown in both languages.
 export default function NotFound() {
   return (
-    <div className="wrap grid min-h-[80vh] place-items-center pt-32 pb-24 text-center">
+    <div className="wrap grid min-h-[80svh] place-items-center pt-32 pb-24 text-center">
       <div>
         <Star className="mx-auto size-12 text-gold" />
         <h1 className="mt-6 text-5xl font-extrabold md:text-7xl">This page left the stage.</h1>

@@ -79,7 +79,7 @@ export default async function Offers({ params }: PageProps<"/[lang]/offers">) {
       <PageHead title={t.title} sub={t.sub} />
       <div className="wrap py-16 md:py-24">
         {list.length === 0 ? (
-          <div className="rounded-3xl border border-gold/40 bg-gold/8 p-8 text-center md:p-12">
+          <div className="rounded-3xl border border-gold/40 bg-gold/8 p-6 text-center md:p-10">
             <h2 className="text-3xl font-extrabold md:text-4xl">
               {t.emptyTitle}
             </h2>

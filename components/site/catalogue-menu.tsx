@@ -52,8 +52,8 @@ export function CatalogueMenu({ label, items }: { label: string; items: Catalogu
         // Hover already opened it for a mouse, so a click must not close it again; touch and keyboard toggle.
         onClick={(e) => setOpen((o) => (e.nativeEvent instanceof PointerEvent && e.nativeEvent.pointerType === "mouse" ? true : !o))}
         className={cn(
-          "inline-flex min-h-11 items-center gap-1 rounded-full px-3.5 text-[0.9375rem] font-medium whitespace-nowrap transition-colors hover:bg-white/10 hover:text-foreground",
-          open ? "bg-white/10 text-foreground" : "text-muted-foreground"
+          "inline-flex min-h-11 items-center gap-1 rounded-full px-2.5 text-[0.9375rem] font-medium whitespace-nowrap transition-colors hover:bg-foreground/10 hover:text-foreground",
+          open ? "bg-foreground/10 text-foreground" : "text-muted-foreground"
         )}
       >
         {label}
@@ -61,7 +61,7 @@ export function CatalogueMenu({ label, items }: { label: string; items: Catalogu
       </button>
       {/* pt-2 keeps the hover area continuous between the button and the panel. */}
       <div className="origin-menu absolute start-0 top-full z-50 pt-2" data-open={open}>
-        <ul className="min-w-56 rounded-2xl border border-border bg-ink p-2 shadow-xl shadow-black/40">
+        <ul className="min-w-56 rounded-2xl border border-border bg-ink p-2 shadow-xl shadow-ink/40">
           {items.map((i) => (
             <li key={i.href}>
               {/* A plain <a>: on the home page only the hash changes, which fires `hashchange` for the catalogue. */}
@@ -71,7 +71,7 @@ export function CatalogueMenu({ label, items }: { label: string; items: Catalogu
                   setOpen(false)
                   refireIfSameHash(i.href)
                 }}
-                className="flex min-h-11 items-center rounded-xl px-3.5 text-[0.9375rem] font-medium whitespace-nowrap text-muted-foreground transition-colors hover:bg-white/10 hover:text-foreground focus-visible:bg-white/10 focus-visible:text-foreground"
+                className="flex min-h-11 items-center rounded-xl px-3.5 text-[0.9375rem] font-medium whitespace-nowrap text-muted-foreground transition-colors hover:bg-foreground/10 hover:text-foreground focus-visible:bg-foreground/10 focus-visible:text-foreground"
               >
                 {i.label}
               </a>

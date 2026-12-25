@@ -36,7 +36,7 @@ export function Marquee({ items }: { items: string[] }) {
       {items.map((item) => (
         <li key={item} className="flex items-center gap-8 pe-8 font-heading text-2xl font-bold whitespace-nowrap md:text-4xl">
           {item}
-          <Star className="size-5 text-[#0a0803]/70 md:size-7" />
+          <Star className="size-5 text-primary-foreground/70 md:size-7" />
         </li>
       ))}
     </ul>
@@ -134,7 +134,7 @@ export function Faq({ t }: { t: Dict["faq"] }) {
 export function CtaBand({ t, lang, item }: { t: Dict["cta"]; lang: Locale; item?: string }) {
   return (
     <section className="relative isolate overflow-hidden py-24 md:py-36">
-      <div aria-hidden="true" className="dots absolute inset-0 -z-10" style={{ maskImage: "radial-gradient(ellipse at center, black, transparent 70%)" }} />
+      <div aria-hidden="true" className="dots fade-ellipse absolute inset-0 -z-10" />
       <div className="wrap text-center">
         <Reveal>
           <Star className="mx-auto size-12 text-gold" />

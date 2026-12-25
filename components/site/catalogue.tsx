@@ -105,7 +105,7 @@ export function Catalogue({
               key={item.slug}
               data-tilt=""
               data-spot=""
-              className="group flex flex-col overflow-hidden rounded-2xl border border-border bg-card transition-[translate,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-black/15"
+              className="group flex flex-col overflow-hidden rounded-2xl border border-border bg-card transition-[translate,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-ink/15"
               style={{ animation: "word-in 0.4s ease-out" }}
             >
               <div className="relative aspect-[4/3] overflow-hidden bg-muted">
@@ -131,7 +131,7 @@ export function Catalogue({
                   />
                 </span>
               </div>
-              <div className="flex flex-1 flex-col p-5">
+              <div className="flex flex-1 flex-col p-6">
               <h3 className="font-heading text-lg font-bold">
                 <Link href={`/${lang}/products/${item.slug}`} className="underline-offset-4 hover:underline">
                   {item.name}
@@ -172,7 +172,7 @@ export function Catalogue({
       {/* Sticks to the bottom of the screen while the catalogue is in view, clear of the WhatsApp button
           (always at the right) and the cookie banner. Placed after the list so saving never moves the cards. */}
       {savedBar.mounted && (
-        <div {...savedBar.props} className="sheet-spring sticky bottom-[calc(var(--consent-space,0px)_+_1.25rem)] z-30 mt-6 mr-18 grid w-fit grid-cols-[auto_auto] items-center gap-x-4 gap-y-2 sm:grid-cols-[auto_auto_auto] rounded-3xl border border-gold/50 bg-ink/95 py-2.5 ps-5 pe-2.5 shadow-xl shadow-black/50">
+        <div {...savedBar.props} className="sheet-spring sticky bottom-[calc(var(--consent-space,0px)_+_1.25rem)] z-30 mt-6 mr-18 grid w-fit grid-cols-[auto_auto] items-center gap-x-4 gap-y-2 sm:grid-cols-[auto_auto_auto] rounded-3xl border border-gold/50 bg-ink/95 py-2.5 ps-5 pe-2.5 shadow-xl shadow-ink/50">
           <p className="font-semibold" aria-live="polite" aria-atomic="true">
             {t.saved}: <span key={savedItems.length} className="badge-pop">{savedItems.length}</span>
           </p>

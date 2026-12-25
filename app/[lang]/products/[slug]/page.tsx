@@ -10,6 +10,7 @@ import { ProductVisual } from "@/components/site/product-visual"
 import { Reveal } from "@/components/site/reveal"
 import { Intelligence } from "@/components/site/intelligence"
 import { RelatedProjects } from "@/components/site/related-projects"
+import { SearchAnswer } from "@/components/site/search-answer"
 import { CtaBand } from "@/components/site/sections"
 import { hasLocale, locales } from "@/lib/i18n"
 import { faqJsonLd, pageMeta, siteUrl } from "@/lib/seo"
@@ -122,9 +123,10 @@ export default async function ProductPage({ params }: PageProps<"/[lang]/product
               <a
                 href={quoteHref}
                 {...(isSet(site.whatsapp) && { target: "_blank", rel: "noopener noreferrer" })}
+                aria-label={`${t.catalogue.quoteFor} ${c.name}`}
                 className="btn btn-gold"
               >
-                {t.catalogue.quoteFor} {c.name}
+                {t.catalogue.quote}
                 <ArrowRight aria-hidden="true" className="size-5 shrink-0 rtl:rotate-180" />
               </a>
               <CallButton t={t.reach} />
@@ -162,6 +164,8 @@ export default async function ProductPage({ params }: PageProps<"/[lang]/product
           </div>
         </div>
       </header>
+
+      <SearchAnswer path={`/products/${slug}`} lang={lang} />
 
       <div className="wrap grid gap-6 py-16 md:grid-cols-2 md:py-24">
         <section aria-labelledby="features" className="rounded-3xl border border-border bg-card p-6 md:p-10">
@@ -231,7 +235,7 @@ export default async function ProductPage({ params }: PageProps<"/[lang]/product
 
       {extra && (
         <section aria-labelledby="faq" className="border-t border-border py-16 md:py-24">
-          <div className="wrap max-w-4xl">
+          <div className="wrap [&>*]:max-w-4xl">
             <h2 id="faq" className="text-3xl font-extrabold md:text-4xl">
               {t.industries.faq}
             </h2>
@@ -274,7 +278,7 @@ export default async function ProductPage({ params }: PageProps<"/[lang]/product
                         }
                       />
                     </div>
-                    <div className="p-5">
+                    <div className="p-6">
                       <h3 className="font-heading text-lg font-bold">{p[lang].name}</h3>
                       <p className="mt-2 text-[0.9375rem] text-muted-foreground">{p[lang].card}</p>
                     </div>
