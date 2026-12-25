@@ -11,6 +11,7 @@ import { ConsentedAnalytics, CookieConsent } from "@/components/site/cookie-cons
 import { ClickTracker } from "@/components/site/click-tracker"
 import { Footer } from "@/components/site/footer"
 import { Header } from "@/components/site/header"
+import { CursorStars } from "@/components/site/cursor-stars"
 import { MotionFx } from "@/components/site/motion-fx"
 import { Providers } from "@/components/site/providers"
 import { WhatsAppButton } from "@/components/site/whatsapp-button"
@@ -90,6 +91,7 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
           <ConsentedAnalytics />
           <ClickTracker />
           <MotionFx />
+          <CursorStars />
         </Providers>
       </body>
     </html>
