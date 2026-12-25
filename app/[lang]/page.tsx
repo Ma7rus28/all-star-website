@@ -7,6 +7,7 @@ import { Hero } from "@/components/site/hero"
 import { Pillars } from "@/components/site/pillars"
 import { Reviews } from "@/components/site/reviews"
 import { CtaBand, Faq, Marquee, Pricing, Process, SectionHead } from "@/components/site/sections"
+import { WorkRibbon } from "@/components/site/work-ribbon"
 import { hasLocale } from "@/lib/i18n"
 import { faqJsonLd, siteUrl } from "@/lib/seo"
 
@@ -26,6 +27,8 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
           <Pillars t={t.pillars} lang={lang} />
         </div>
       </section>
+
+      <WorkRibbon t={t.work} lang={lang} />
 
       <Process t={t.process} />
 

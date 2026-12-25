@@ -54,6 +54,13 @@ export const en = {
     "Branded giveaways",
     "National Day activations",
   ],
+  work: {
+    eyebrow: "Our work",
+    title: "Events, stands and signs by our team",
+    sub: "Keep scrolling and watch the projects go by. Tap any of them to see what we did.",
+    words: ["From sketch", "to stage"],
+    all: "See all projects",
+  },
   pillars: {
     eyebrow: "What we do",
     title: "Three crafts under one roof.",
