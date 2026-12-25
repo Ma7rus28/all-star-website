@@ -1,6 +1,7 @@
 import type { Locale } from "@/lib/i18n"
 import { extraProducts } from "./products-extra"
 import { nfcProducts } from "./products-nfc"
+import { printProducts } from "./products-print"
 
 // One entry per catalogue product. Each has its own page at /{lang}/products/{slug},
 // written around the phrases Saudi buyers search for. Keep claims factual:
@@ -125,7 +126,7 @@ export const products: Product[] = [
       h1: "Booklet and catalogue printing",
       intro: "A printed catalogue or company profile is often the first thing a client keeps. We print booklets in short or long runs, with stapled, glued, wire-O or hardcover binding and the finish that suits your brand, for companies in Riyadh and across Saudi Arabia.",
       features: ["Saddle-stitched (stapled) and perfect-bound (glued) booklets", "Wire-O and hardcover binding", "Covers with lamination, spot UV or foil", "Digital printing for short runs, offset for volume"],
-      uses: ["Product catalogues and price lists", "Company profiles and annual reports", "Event programmes and conference books", "Menus, manuals and training booklets"],
+      uses: ["Product catalogues and price lists", "Company profiles and annual reports", "Event programmes and conference books", "Menus, manuals and training booklets", "Magazines and school yearbooks"],
     },
     ar: {
       name: "كتيّبات وكتالوجات",
@@ -135,7 +136,7 @@ export const products: Product[] = [
       h1: "طباعة الكتيّبات والكتالوجات",
       intro: "الكتالوج المطبوع أو بروفايل الشركة غالباً أول ما يحتفظ به العميل. نطبع الكتيّبات بكميات صغيرة أو كبيرة، بتجليد بالتدبيس أو التغرية أو السلك أو الغلاف المقوّى، وبالتشطيب الذي يناسب علامتك، للشركات في الرياض وأنحاء السعودية.",
       features: ["كتيّبات بالتدبيس وبالتغرية", "تجليد بالسلك وغلاف مقوّى", "أغلفة بسلوفان أو يو في موضعي أو بصمة ذهبية", "طباعة ديجيتال للكميات الصغيرة وأوفست للكبيرة"],
-      uses: ["كتالوجات المنتجات وقوائم الأسعار", "بروفايلات الشركات والتقارير السنوية", "برامج الفعاليات وكتيّبات المؤتمرات", "قوائم الطعام والأدلة وكتيّبات التدريب"],
+      uses: ["كتالوجات المنتجات وقوائم الأسعار", "بروفايلات الشركات والتقارير السنوية", "برامج الفعاليات وكتيّبات المؤتمرات", "قوائم الطعام والأدلة وكتيّبات التدريب", "المجلات والكتب السنوية للمدارس"],
     },
   },
   {
@@ -202,7 +203,7 @@ export const products: Product[] = [
       description: "Sticker, label & wall graphics printing in Riyadh: vinyl stickers, roll labels, glass frosting and office graphics, installed across Saudi Arabia.",
       h1: "Sticker, label and wall graphics printing",
       intro: "From product labels on a roll to a full office wall, we print and cut vinyl to the shape you need. Our installers apply glass and wall graphics on site in Riyadh and across Saudi Arabia, so the result is clean and bubble-free.",
-      features: ["Vinyl stickers and die-cut shapes", "Roll labels for products and packaging", "Frosted and one-way-vision glass film", "Wall murals and office branding with installation"],
+      features: ["Vinyl stickers and die-cut shapes", "Roll labels for products and packaging", "Frosted and one-way-vision glass film", "Wall murals and office branding with installation", "Bottle and jar labels"],
       uses: ["Product and packaging labels", "Office walls and meeting rooms", "Shop windows and glass partitions", "Floor graphics for events and retail"],
     },
     ar: {
@@ -212,7 +213,7 @@ export const products: Product[] = [
       description: "طباعة ملصقات وليبل وجرافيك الجدران في الرياض: استيكرات فينيل وليبل رول وتغشية الزجاج وجرافيك جدران المكاتب مع القص حسب الشكل والتركيب في أنحاء السعودية.",
       h1: "طباعة الملصقات والليبل وجرافيك الجدران",
       intro: "من ليبل المنتجات على الرول إلى جدار مكتب كامل، نطبع الفينيل ونقصّه بالشكل الذي تحتاجه. ويتولى فنيّونا تركيب جرافيك الزجاج والجدران في الموقع داخل الرياض وأنحاء السعودية لتكون النتيجة نظيفة وبلا فقاعات.",
-      features: ["استيكرات فينيل وقص حسب الشكل", "ليبل رول للمنتجات والتغليف", "تغشية الزجاج وفيلم الرؤية من جهة واحدة", "جداريات وهوية المكاتب مع التركيب"],
+      features: ["استيكرات فينيل وقص حسب الشكل", "ليبل رول للمنتجات والتغليف", "تغشية الزجاج وفيلم الرؤية من جهة واحدة", "جداريات وهوية المكاتب مع التركيب", "ليبل للقوارير والعبوات"],
       uses: ["ليبل المنتجات والعبوات", "جدران المكاتب وغرف الاجتماعات", "واجهات المحلات والقواطع الزجاجية", "ملصقات الأرضيات للفعاليات والمتاجر"],
     },
   },
@@ -612,7 +613,7 @@ export const products: Product[] = [
       description: "Promotional desks, counters and display cubes in Riyadh for mall activations, sampling, exhibitions and retail. Printed, built and delivered in Saudi Arabia.",
       h1: "Promotional desks, counters and display cubes",
       intro: "A branded desk or counter gives your team a place to stand and your product a place to be seen. We build portable promotional desks, custom counters and stackable display cubes with printed graphics on every visible face, for activations in Riyadh and across Saudi Arabia.",
-      features: ["Portable promotional desks and sampling counters", "Custom-built counters with storage and lighting", "Stackable printed display cubes", "Full-wrap printed graphics in your brand colours"],
+      features: ["Portable promotional desks and sampling counters", "Custom-built counters with storage and lighting", "Stackable printed display cubes", "Full-wrap printed graphics in your brand colours", "Printed table covers with your logo"],
       uses: ["Mall and supermarket activations", "Product sampling and launches", "Exhibition reception and info desks", "Retail and showroom displays"],
     },
     ar: {
@@ -622,7 +623,7 @@ export const products: Product[] = [
       description: "طاولات وكاونترات دعائية ومكعبات عرض في الرياض لحملات المولات وتذوق المنتجات والمعارض، مع الطباعة والتصنيع والتوصيل في أنحاء السعودية.",
       h1: "الطاولات والكاونترات الدعائية ومكعبات العرض",
       intro: "الطاولة أو الكاونتر الذي يحمل هويتك يمنح فريقك مكاناً للوقوف ومنتجك مكاناً للظهور. نصنّع طاولات بروموشن متنقلة وكاونترات خاصة ومكعبات عرض قابلة للرصّ مع طباعة على كل وجه ظاهر، لحملات المولات والمعارض في الرياض وأنحاء السعودية.",
-      features: ["طاولات بروموشن وكاونترات تذوق متنقلة", "كاونترات خاصة مع تخزين وإضاءة", "مكعبات عرض مطبوعة قابلة للرصّ", "طباعة تغطي جميع الأوجه بألوان علامتك"],
+      features: ["طاولات بروموشن وكاونترات تذوق متنقلة", "كاونترات خاصة مع تخزين وإضاءة", "مكعبات عرض مطبوعة قابلة للرصّ", "طباعة تغطي جميع الأوجه بألوان علامتك", "مفارش طاولات مطبوعة بشعارك"],
       uses: ["حملات المولات والسوبرماركت", "تذوق المنتجات وتدشينها", "مكاتب الاستقبال والاستعلامات في المعارض", "عروض المتاجر وصالات العرض"],
     },
   },
@@ -764,7 +765,7 @@ export const products: Product[] = [
       description: "Event giveaways, lanyards & badges in Riyadh, Saudi Arabia: printed lanyards, ID cards and holders, tote bags, T-shirts, caps and promotional items for events.",
       h1: "Event giveaways, lanyards and badges",
       intro: "Lanyards and badges identify your team, and a good giveaway brings visitors to your stand. We print them with your branding and deliver them packed and counted before the event, in Riyadh or elsewhere in Saudi Arabia.",
-      features: ["Printed lanyards with a choice of clips", "ID cards, badge holders and wristbands", "Tote bags, T-shirts, caps and uniforms", "Pens, notebooks and small promotional items"],
+      features: ["Printed lanyards with a choice of clips", "ID cards, badge holders and wristbands", "Tote bags, T-shirts, caps and uniforms", "Pens, notebooks and small promotional items", "Fridge magnets and printed bookmarks"],
       uses: ["Exhibition staff and visitor badges", "Conference delegate packs", "Brand activation giveaways", "Team uniforms and volunteer kits"],
     },
     ar: {
@@ -774,7 +775,7 @@ export const products: Product[] = [
       description: "توزيعات الفعاليات وشرائط البطاقات في الرياض: بطاقات تعريفية وحواملها وحقائب قماشية وتيشيرتات وكابات وهدايا دعائية للمعارض والمؤتمرات في السعودية.",
       h1: "توزيعات الفعاليات وشرائط البطاقات والبطاقات التعريفية",
       intro: "شرائط البطاقات والبطاقات التعريفية تعرّف بفريقك، والهدية الجيدة تجذب الزوار إلى جناحك. نطبعها بهويتك ونسلّمها مجهّزة ومعدودة قبل الفعالية، في الرياض أو في أي مدينة أخرى في السعودية.",
-      features: ["شرائط بطاقات مطبوعة مع خيارات المشابك", "بطاقات تعريفية وحواملها وأساور", "حقائب قماشية وتيشيرتات وكابات وزيّ موحّد", "أقلام ودفاتر وهدايا دعائية صغيرة"],
+      features: ["شرائط بطاقات مطبوعة مع خيارات المشابك", "بطاقات تعريفية وحواملها وأساور", "حقائب قماشية وتيشيرتات وكابات وزيّ موحّد", "أقلام ودفاتر وهدايا دعائية صغيرة", "مغناطيس ثلاجة وفواصل كتب مطبوعة"],
       uses: ["بطاقات موظفي وزوار المعارض", "حقائب المشاركين في المؤتمرات", "هدايا الحملات الميدانية", "زيّ الفرق وأطقم المتطوعين"],
     },
   },
@@ -981,6 +982,7 @@ export const products: Product[] = [
       uses: ["مواقع الإنشاء والمشاريع", "المصانع والمستودعات", "فرق تجهيز الفعاليات والمعارض", "جولات العملاء والزوار في المواقع"],
     },
   },
+  ...printProducts,
   ...extraProducts,
   ...nfcProducts,
 ]

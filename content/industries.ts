@@ -21,7 +21,7 @@ export type Industry = {
 export const industries: Industry[] = [
   {
     slug: "restaurants-cafes",
-    products: ["3d-led-letter-signage", "halo-lit-arabic-illuminated-letters", "led-neon-signs", "acp-cladding-facades", "cups-food-packaging", "booklet-catalogue-printing", "sticker-label-printing", "a-frame-signs", "custom-wallpaper", "polo-shirts-uniforms", "landscaping", "digital-marketing"],
+    products: ["3d-led-letter-signage", "halo-lit-arabic-illuminated-letters", "led-neon-signs", "acp-cladding-facades", "cups-food-packaging", "restaurant-menu-printing", "sticker-label-printing", "a-frame-signs", "custom-wallpaper", "polo-shirts-uniforms", "landscaping", "digital-marketing"],
     en: {
       title: "Restaurant & Café Branding and Signage in Riyadh",
       description: "Restaurant & café branding and signage in Riyadh, Saudi Arabia: shop signs, façades, menus, cups and food packaging, interiors and staff uniforms.",
@@ -51,7 +51,7 @@ export const industries: Industry[] = [
   },
   {
     slug: "hospitals-clinics",
-    products: ["wayfinding-safety-signage", "3d-led-letter-signage", "stainless-steel-signage", "sticker-label-printing", "glass-partitions", "custom-wallpaper", "vehicle-wrapping-fleet-branding", "polo-shirts-uniforms", "name-badges-name-tags", "booklet-catalogue-printing", "invoice-books-receipts", "road-parking-signs"],
+    products: ["wayfinding-safety-signage", "3d-led-letter-signage", "stainless-steel-signage", "sticker-label-printing", "glass-partitions", "custom-wallpaper", "vehicle-wrapping-fleet-branding", "polo-shirts-uniforms", "name-badges-name-tags", "flyers-brochures-printing", "booklet-catalogue-printing", "invoice-books-receipts", "road-parking-signs"],
     en: {
       title: "Hospital & Clinic Signage and Branding in Riyadh",
       description: "Hospital & clinic signage and branding in Riyadh, Saudi Arabia: bilingual wayfinding, façade signs, glass frosting, van branding, uniforms and forms.",
@@ -87,7 +87,7 @@ export const industries: Industry[] = [
   },
   {
     slug: "schools-universities",
-    products: ["wayfinding-safety-signage", "large-format-banner-printing", "backdrop-printing-media-walls", "stage-venue-branding", "certificates-vouchers-tickets", "polo-shirts-uniforms", "sports-jerseys", "booklet-catalogue-printing", "name-badges-name-tags", "custom-wallpaper", "calendars", "roll-up-pop-up-banner-stands"],
+    products: ["wayfinding-safety-signage", "large-format-banner-printing", "backdrop-printing-media-walls", "stage-venue-branding", "certificates-vouchers-tickets", "polo-shirts-uniforms", "sports-jerseys", "notebooks-notepads-folders", "booklet-catalogue-printing", "name-badges-name-tags", "custom-wallpaper", "calendars", "roll-up-pop-up-banner-stands"],
     en: {
       title: "School & University Signage and Printing in Riyadh",
       description: "School & university signage and printing in Riyadh, Saudi Arabia: campus signs and wayfinding, graduation stages, certificates, uniforms and sports kits.",
@@ -117,7 +117,7 @@ export const industries: Industry[] = [
   },
   {
     slug: "real-estate-construction",
-    products: ["building-wraps-hoarding-graphics", "unipoles-billboards", "road-parking-signs", "custom-branded-safety-sets", "large-format-banner-printing", "flags-pole-banners", "3d-design-visuals", "acp-cladding-facades", "stainless-steel-signage", "booklet-catalogue-printing", "kiosks", "vehicle-wrapping-fleet-branding"],
+    products: ["building-wraps-hoarding-graphics", "unipoles-billboards", "road-parking-signs", "custom-branded-safety-sets", "large-format-banner-printing", "flags-pole-banners", "3d-design-visuals", "acp-cladding-facades", "stainless-steel-signage", "flyers-brochures-printing", "booklet-catalogue-printing", "kiosks", "vehicle-wrapping-fleet-branding"],
     en: {
       title: "Real Estate & Construction Site Branding in Riyadh",
       description: "Real estate & construction site branding in Riyadh, Saudi Arabia: site hoardings, project billboards, safety signs and sets, sales centres and brochures.",

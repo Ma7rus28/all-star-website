@@ -175,6 +175,28 @@ export default async function ProductPage({ params }: PageProps<"/[lang]/product
             {p}
           </p>
         ))}
+        {/* The NFC cards have fixed prices and no quote, so this does not apply to them. */}
+        {["custom", "print", "gifts"].includes(product.cat) && !slug.includes("nfc") && (
+          <section aria-labelledby="care" className="rounded-3xl border border-border bg-card p-6 md:col-span-2 md:p-10">
+            <h2 id="care" className="text-2xl font-extrabold md:text-3xl">
+              {t.catalogue.care.title}
+            </h2>
+            <ul className="mt-6 grid gap-3">
+              {[t.catalogue.care.sample, t.catalogue.care.delivery, t.catalogue.care.wrong].map((line) => (
+                <li key={line} className="flex gap-3">
+                  <Check aria-hidden="true" className="mt-1 size-5 shrink-0 text-gold" />
+                  {line}
+                </li>
+              ))}
+            </ul>
+            <Link
+              href={`/${lang}/refund-policy`}
+              className="mt-6 inline-block font-semibold text-gold underline underline-offset-4"
+            >
+              {t.catalogue.care.policy}
+            </Link>
+          </section>
+        )}
         <p className="text-lg text-muted-foreground md:col-span-2">{t.catalogue.area}</p>
         {hub && (
           <p className="text-lg md:col-span-2">
@@ -246,7 +268,7 @@ export default async function ProductPage({ params }: PageProps<"/[lang]/product
         </section>
       )}
 
-      <CtaBand t={t.cta} lang={lang} />
+      <CtaBand t={t.cta} lang={lang} item={c.name} />
     </>
   )
 }

@@ -1,7 +1,8 @@
 import Link from "next/link"
-import { ArrowRight, FileText, Handshake, ReceiptText, ShieldCheck } from "lucide-react"
+import { ArrowRight, FileText, Handshake, ReceiptText, RotateCcw, ShieldCheck } from "lucide-react"
 import type { Dict } from "@/content"
 import type { Locale } from "@/lib/i18n"
+import { isSet, site, waHref } from "@/lib/site"
 import {
   Accordion,
   AccordionContent,
@@ -129,7 +130,8 @@ export function Faq({ t }: { t: Dict["faq"] }) {
   )
 }
 
-export function CtaBand({ t, lang }: { t: Dict["cta"]; lang: Locale }) {
+/** `item` is the product on the page, added to the "Order again" WhatsApp message. */
+export function CtaBand({ t, lang, item }: { t: Dict["cta"]; lang: Locale; item?: string }) {
   return (
     <section className="relative isolate overflow-hidden py-24 md:py-36">
       <div aria-hidden="true" className="dots absolute inset-0 -z-10" style={{ maskImage: "radial-gradient(ellipse at center, black, transparent 70%)" }} />
@@ -143,6 +145,17 @@ export function CtaBand({ t, lang }: { t: Dict["cta"]; lang: Locale }) {
               {t.button}
               <ArrowRight aria-hidden="true" className="size-5 rtl:rotate-180" />
             </Link>
+            {isSet(site.whatsapp) && (
+              <a
+                href={`${waHref(site.whatsapp)}?text=${encodeURIComponent(`${t.againMessage} ${item ?? ""}`)}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn btn-line"
+              >
+                <RotateCcw aria-hidden="true" className="size-5" />
+                {t.again}
+              </a>
+            )}
           </div>
         </Reveal>
       </div>
