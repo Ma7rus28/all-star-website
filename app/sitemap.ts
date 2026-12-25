@@ -1,11 +1,21 @@
 import type { MetadataRoute } from "next"
 import { cities } from "@/content/cities"
+import { industries } from "@/content/industries"
 import { landings } from "@/content/landings"
 import { activeOffers, embedUrl, thumbUrl, videoOffers } from "@/content/offers"
+import { products } from "@/content/products"
 import { projects } from "@/content/projects"
 import { legalSlugs, locales, type Locale } from "@/lib/i18n"
 import { contentUpdated, indexablePaths, siteUrl } from "@/lib/seo"
 import { site } from "@/lib/site"
+import { checkTargets } from "@/lib/targets"
+
+checkTargets([
+  ...landings.map((l) => ({ path: `/riyadh/${l.slug}`, target: l.target })),
+  ...cities.map((c) => ({ path: `/${c.slug}`, target: c.target })),
+  ...industries.map((i) => ({ path: `/industries/${i.slug}`, target: i.target })),
+  ...products.map((p) => ({ path: `/products/${p.slug}`, target: p.target })),
+])
 
 const legalPaths = new Set<string>(legalSlugs.map((s) => `/${s}`))
 

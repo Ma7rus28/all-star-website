@@ -93,6 +93,7 @@ export const indexExtras: Record<string, Record<Locale, ProductExtra>> = {
       ],
       faq: [
         { q: "Do you print custom key tags in Riyadh?", a: "Yes. We print plastic key tags in full colour on one or both sides in Riyadh, cut to your size or shape, and supply them across Saudi Arabia." },
+        { q: "Do you make keychains with a logo?", a: "Yes. We make custom keychains with your logo as well as plastic key tags. Tell us the shape, the material you prefer and the quantity on WhatsApp and we reply with a quote." },
         { q: "Can each key tag have its own barcode or number?", a: "Yes. We can print a barcode, a QR code or a running number on each tag, which suits gym, club and loyalty membership tags." },
         { q: "Do the tags come with key rings?", a: "Each tag is punched ready for a ring or strap, and we can supply the rings on request." },
       ],
@@ -104,6 +105,7 @@ export const indexExtras: Record<string, Record<Locale, ProductExtra>> = {
       ],
       faq: [
         { q: "هل تطبعون تاقات مفاتيح مخصصة في الرياض؟", a: "نعم. نطبع تاقات مفاتيح بلاستيكية بالألوان الكاملة على وجه أو وجهين في الرياض، مقصوصة بمقاسك أو شكلك، ونوصلها في أنحاء السعودية." },
+        { q: "هل تصنعون ميدالية مفاتيح بالشعار؟", a: "نعم. نصنع ميداليات مفاتيح مخصصة بشعارك إلى جانب تاقات المفاتيح البلاستيكية. أخبرنا بالشكل والخامة التي تفضّلها والكمية على واتساب ونرد عليك بعرض سعر." },
         { q: "هل يمكن أن يحمل كل تاق باركود أو رقماً خاصاً؟", a: "نعم. نطبع باركود أو رمز QR أو رقماً متسلسلاً على كل تاق، وهذا مناسب لتاقات عضوية النوادي الرياضية والأندية وبرامج الولاء." },
         { q: "هل تأتي التاقات مع حلقات مفاتيح؟", a: "كل تاق مثقوب وجاهز للحلقة أو الحبل، ونوفّر الحلقات عند الطلب." },
       ],

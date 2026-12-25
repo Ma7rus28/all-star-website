@@ -1,8 +1,12 @@
+import type { Target } from "@/lib/targets"
+
 // Industry pages at /{lang}/industries/{slug}: what we make for one kind of business, linking
 // to the matching product pages. Owner asked for them 2026-11-12 (seo/admark-gap.md).
 // Only claim projects that exist in projects.ts.
 
 export type IndustryCopy = {
+  /** Short name on the links from product pages. */
+  name: string
   title: string
   description: string
   h1: string
@@ -12,6 +16,8 @@ export type IndustryCopy = {
 
 export type Industry = {
   slug: string
+  /** The search this page is written for. No two pages may share one: the build checks. */
+  target: Target
   /** Product slugs shown on the page, most relevant first. */
   products: string[]
   en: IndustryCopy
@@ -21,8 +27,10 @@ export type Industry = {
 export const industries: Industry[] = [
   {
     slug: "restaurants-cafes",
+    target: { ar: "لوحات مطاعم", en: "cafe signage" },
     products: ["3d-led-letter-signage", "halo-lit-arabic-illuminated-letters", "led-neon-signs", "acp-cladding-facades", "cups-food-packaging", "restaurant-menu-printing", "sticker-label-printing", "a-frame-signs", "custom-wallpaper", "polo-shirts-uniforms", "landscaping", "digital-marketing"],
     en: {
+      name: "Restaurants and cafés",
       title: "Restaurant & Café Branding and Signage in Riyadh",
       description: "Restaurant & café branding and signage in Riyadh, Saudi Arabia: shop signs, façades, menus, cups and food packaging, interiors and staff uniforms.",
       h1: "Branding and signage for restaurants and cafés",
@@ -36,6 +44,7 @@ export const industries: Industry[] = [
       ],
     },
     ar: {
+      name: "المطاعم والكافيهات",
       title: "هوية ولوحات المطاعم والكافيهات في الرياض",
       description: "هوية ولوحات المطاعم والكافيهات في الرياض: لوحات محلات وواجهات وقوائم طعام وأكواب وتغليف أطعمة وديكور وزي موحّد للموظفين من مورد واحد في أنحاء السعودية.",
       h1: "الهوية واللوحات للمطاعم والكافيهات",
@@ -51,8 +60,10 @@ export const industries: Industry[] = [
   },
   {
     slug: "hospitals-clinics",
+    target: { ar: "لوحات مستشفيات", en: "clinic signage" },
     products: ["wayfinding-safety-signage", "3d-led-letter-signage", "stainless-steel-signage", "sticker-label-printing", "custom-wallpaper", "vehicle-wrapping-fleet-branding", "polo-shirts-uniforms", "name-badges-name-tags", "notebooks-notepads-folders", "booklet-catalogue-printing", "invoice-books-receipts", "road-parking-signs"],
     en: {
+      name: "Hospitals and clinics",
       title: "Hospital & Clinic Signage and Branding in Riyadh",
       description: "Hospital & clinic signage and branding in Riyadh, Saudi Arabia: bilingual wayfinding, façade signs, glass frosting, van branding, uniforms and forms.",
       h1: "Signage and branding for hospitals and clinics",
@@ -69,6 +80,7 @@ export const industries: Industry[] = [
       ],
     },
     ar: {
+      name: "المستشفيات والعيادات",
       title: "لوحات وهوية المستشفيات والعيادات في الرياض",
       description: "لوحات وهوية المستشفيات والعيادات في الرياض: لوحات إرشادية باللغتين ولوحات واجهات وتغشية زجاج وهوية سيارات وزي موحّد وبطاقات ونماذج مطبوعة في السعودية.",
       h1: "اللوحات والهوية للمستشفيات والعيادات",
@@ -87,8 +99,10 @@ export const industries: Industry[] = [
   },
   {
     slug: "schools-universities",
+    target: { ar: "لوحات مدرسية", en: null },
     products: ["wayfinding-safety-signage", "large-format-banner-printing", "backdrop-printing-media-walls", "stage-venue-branding", "certificates-vouchers-tickets", "polo-shirts-uniforms", "sports-jerseys", "notebooks-notepads-folders", "booklet-catalogue-printing", "name-badges-name-tags", "custom-wallpaper", "roll-up-pop-up-banner-stands"],
     en: {
+      name: "Schools and universities",
       title: "School & University Signage and Printing in Riyadh",
       description: "School & university signage and printing in Riyadh, Saudi Arabia: campus signs and wayfinding, graduation stages, certificates, uniforms and sports kits.",
       h1: "Signage, events and printing for schools and universities",
@@ -102,6 +116,7 @@ export const industries: Industry[] = [
       ],
     },
     ar: {
+      name: "المدارس والجامعات",
       title: "لوحات ومطبوعات المدارس والجامعات في الرياض",
       description: "لوحات ومطبوعات المدارس والجامعات في الرياض: لوحات وإرشاد الحرم، ومسارح التخرج، والشهادات، والزي الموحّد، والأطقم الرياضية، والمطبوعات في أنحاء السعودية.",
       h1: "اللوحات والفعاليات والمطبوعات للمدارس والجامعات",
@@ -117,8 +132,10 @@ export const industries: Industry[] = [
   },
   {
     slug: "real-estate-construction",
+    target: { ar: "لوحة للايجار", en: "construction sign" },
     products: ["building-wraps-hoarding-graphics", "unipoles-billboards", "road-parking-signs", "custom-branded-safety-sets", "large-format-banner-printing", "flags-pole-banners", "3d-design-visuals", "acp-cladding-facades", "stainless-steel-signage", "booklet-catalogue-printing", "kiosks", "vehicle-wrapping-fleet-branding"],
     en: {
+      name: "Real estate and construction",
       title: "Real Estate & Construction Site Branding in Riyadh",
       description: "Real estate & construction site branding in Riyadh, Saudi Arabia: site hoardings, project billboards, safety signs and sets, sales centres and brochures.",
       h1: "Branding for real estate and construction projects",
@@ -132,6 +149,7 @@ export const industries: Industry[] = [
       ],
     },
     ar: {
+      name: "العقار والمقاولات",
       title: "هوية المشاريع العقارية ومواقع الإنشاء في الرياض",
       description: "هوية المشاريع العقارية ومواقع الإنشاء في الرياض: أسوار المواقع ولوحات المشاريع واليونيبول ولوحات وأطقم السلامة وتجهيز مراكز البيع والبروشورات في السعودية.",
       h1: "الهوية للمشاريع العقارية والإنشائية",
@@ -147,8 +165,10 @@ export const industries: Industry[] = [
   },
   {
     slug: "gyms-sports-clubs",
+    target: { ar: "ديكور جيم", en: "gym branding" },
     products: ["3d-led-letter-signage", "led-neon-signs", "custom-wallpaper", "sticker-label-printing", "sports-jerseys", "polo-shirts-uniforms", "custom-t-shirt-printing", "flags-pole-banners", "large-format-banner-printing", "stage-venue-branding", "promotional-umbrellas", "digital-marketing"],
     en: {
+      name: "Gyms and sports clubs",
       title: "Gym & Sports Club Branding in Riyadh, Saudi Arabia",
       description: "Gym and sports club branding in Riyadh, Saudi Arabia: signs, neon, wall graphics and murals, team kits, staff uniforms, banners and event branding.",
       h1: "Branding for gyms and sports clubs",
@@ -162,6 +182,7 @@ export const industries: Industry[] = [
       ],
     },
     ar: {
+      name: "الأندية الرياضية",
       title: "هوية الأندية الرياضية والجيم في الرياض",
       description: "هوية الأندية الرياضية والجيم في الرياض: لوحات ونيون وجرافيك جدران وجداريات وأطقم رياضية وزي موحّد للموظفين وبنرات وتجهيز البطولات في السعودية.",
       h1: "الهوية للنوادي الرياضية والجيم",
@@ -177,11 +198,13 @@ export const industries: Industry[] = [
   },
   {
     slug: "retail-shops-malls",
+    target: { ar: "لوحات محلات", en: "shop signage" },
     products: ["3d-led-letter-signage", "light-box-signage", "acp-cladding-facades", "sticker-label-printing", "danglers-pos-displays", "kiosks", "promotion-counters-display-cubes", "poster-stands-posters", "a-frame-signs", "installation-removal", "signage-maintenance", "gift-boxes-packaging"],
     en: {
-      title: "Retail Shop & Mall Branding in Riyadh, Saudi Arabia",
+      name: "Shops and malls",
+      title: "Shop Signage & Mall Branding in Riyadh",
       description: "Retail shop & mall branding in Riyadh, Saudi Arabia: shop signs and façades, window graphics, in-store displays, mall kiosks, installation and maintenance.",
-      h1: "Branding for shops and malls",
+      h1: "Shop signage and mall branding",
       intro: [
         "Shoppers decide in seconds whether to walk in. We make the shop sign and façade, window graphics, in-store displays, danglers and shelf talkers, mall kiosks and promotion counters, and we install and maintain them across your branches.",
         "We work for single shops, retail chains, brands and mall operators in Riyadh and across Saudi Arabia.",
@@ -192,9 +215,10 @@ export const industries: Industry[] = [
       ],
     },
     ar: {
-      title: "هوية المحلات والمولات في الرياض | السعودية",
+      name: "المحلات والمولات",
+      title: "لوحات محلات وهوية المولات في الرياض",
       description: "هوية المحلات والمولات في الرياض: لوحات وواجهات المحلات، وملصقات النوافذ، ومواد العرض داخل المتجر، وأكشاك المولات والعروض، والتركيب والصيانة في أنحاء السعودية.",
-      h1: "الهوية للمحلات والمولات",
+      h1: "لوحات المحلات وهوية المولات",
       intro: [
         "يقرر المتسوّق خلال ثوانٍ إن كان سيدخل. نصنع لوحة المحل والواجهة وملصقات النوافذ ومواد العرض داخل المتجر والدانقلر والشلف توكر وأكشاك المولات وكاونترات العروض، ونركّبها ونصونها في جميع فروعك.",
         "نعمل مع المحلات المستقلة وسلاسل التجزئة والعلامات التجارية وإدارات المولات في الرياض وأنحاء السعودية.",

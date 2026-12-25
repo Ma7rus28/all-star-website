@@ -1,4 +1,5 @@
 import type { Locale } from "@/lib/i18n"
+import { buyerExtras } from "@/content/product-faqs-buyers"
 import { moreExtras } from "@/content/product-faqs-more"
 import { indexExtras } from "@/content/product-faqs-index"
 import { gscExtras } from "@/content/product-faqs-gsc"
@@ -99,4 +100,4 @@ const baseExtras: Record<string, Record<Locale, ProductExtra>> = {
   },
 }
 
-export const productExtras: Record<string, Record<Locale, ProductExtra>> = { ...baseExtras, ...moreExtras, ...indexExtras, ...gscExtras, ...printExtras }
+export const productExtras: Record<string, Record<Locale, ProductExtra>> = { ...baseExtras, ...moreExtras, ...indexExtras, ...gscExtras, ...printExtras, ...buyerExtras }

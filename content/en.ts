@@ -530,6 +530,7 @@ export const en = {
     products: "What we make for you",
     faq: "Frequently asked questions",
     quote: "Get a quote",
+    usedBy: "We make this for:",
   },
 }
 

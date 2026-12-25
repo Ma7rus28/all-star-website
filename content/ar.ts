@@ -532,5 +532,6 @@ export const ar: Dict = {
     products: "ما ننفّذه لك",
     faq: "الأسئلة الشائعة",
     quote: "اطلب عرض سعر",
+    usedBy: "ننفّذه لقطاعات:",
   },
 }

@@ -25,7 +25,7 @@ const event = [
   "stage-venue-branding",
 ]
 /** No Riyadh page covers these yet, so they get no link. */
-const none = ["digital-marketing", "digital-menu-social-link-websites", "graphic-design", "landscaping", "web-development"]
+const none = ["digital-menu-social-link-websites", "landscaping", "web-development"]
 
 const copy: Record<Hub, Record<Locale, { lead: string; link: string }>> = {
   "advertising-signage-printing": {

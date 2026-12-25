@@ -42,6 +42,7 @@ export const gscExtras: Record<string, Record<Locale, ProductExtra>> = {
       ],
       faq: [
         { q: "Where can I buy team football kits with custom printing in Riyadh?", a: "From us. We make full team kits, jerseys, shorts, socks and training tops, with names, numbers, crests and sponsor logos, and deliver across Saudi Arabia." },
+        { q: "Do you tailor sportswear or only print on it?", a: "Both. We tailor sportswear to your sizes and design, and print or sublimate names, numbers and logos on it." },
         { q: "Can every player have their own name and number?", a: "Yes. Send a list of names, numbers and sizes and each jersey is printed to match." },
         { q: "Do you make children's sizes?", a: "Yes. We make children's and adult sizes in the same design." },
         { q: "Will the print fade or peel?", a: "Sublimated designs are part of the fabric, so they do not peel or crack in the wash." },
@@ -54,6 +55,7 @@ export const gscExtras: Record<string, Record<Locale, ProductExtra>> = {
       ],
       faq: [
         { q: "من أين أشتري أطقم كرة قدم مطبوعة حسب الطلب في الرياض؟", a: "منا. نصنع أطقم الفرق كاملة: القمصان والشورتات والجوارب وملابس التمرين، مع الأسماء والأرقام والشعارات وشعارات الرعاة، ونوصلها إلى أنحاء السعودية." },
+        { q: "هل تقدّمون تفصيل ملابس رياضية أم الطباعة فقط؟", a: "الاثنين. نفصّل الملابس الرياضية بمقاساتكم وتصميمكم، ونطبع عليها الأسماء والأرقام والشعارات." },
         { q: "هل يمكن أن يحمل كل لاعب اسمه ورقمه؟", a: "نعم. أرسل قائمة الأسماء والأرقام والمقاسات ونطبع كل قميص حسبها." },
         { q: "هل لديكم مقاسات للأطفال؟", a: "نعم. نصنع مقاسات الأطفال والكبار بالتصميم نفسه." },
         { q: "هل تبهت الطباعة أو تتقشر؟", a: "تصاميم السبلميشن جزء من القماش، فلا تتقشر ولا تتشقق مع الغسيل." },

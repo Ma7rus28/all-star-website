@@ -6,6 +6,7 @@ import type { Product } from "./products"
 export const nfcProducts: Product[] = [
   {
     slug: "google-review-nfc-cards",
+    target: { ar: "تقييم جوجل", en: "google review card" },
     photo: { src: "/images/work/nfc-google-review-card.webp" },
     cat: "custom",
     related: ["google-review-stands-nfc-qr", "nfc-qr-menu-cards", "digital-menu-social-link-websites"],
@@ -32,6 +33,7 @@ export const nfcProducts: Product[] = [
   },
   {
     slug: "google-review-stands-nfc-qr",
+    target: { ar: "ستاند باركود", en: "nfc stand" },
     photo: { src: "/images/work/google-review-stand.webp" },
     cat: "custom",
     related: ["google-review-nfc-cards", "nfc-qr-menu-cards", "acrylic-fabrication"],
@@ -58,6 +60,7 @@ export const nfcProducts: Product[] = [
   },
   {
     slug: "nfc-qr-menu-cards",
+    target: { ar: "منيو باركود", en: "qr menu" },
     photo: { src: "/images/work/nfc-qr-menu-cards.webp" },
     cat: "custom",
     related: ["digital-menu-social-link-websites", "restaurant-menu-printing", "google-review-stands-nfc-qr"],
@@ -84,6 +87,7 @@ export const nfcProducts: Product[] = [
   },
   {
     slug: "digital-menu-social-link-websites",
+    target: { ar: "منيو الكتروني", en: "digital menu" },
     photo: { src: "/images/work/digital-menu-website.webp" },
     cat: "services",
     related: ["nfc-qr-menu-cards", "web-development", "google-review-nfc-cards"],

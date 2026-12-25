@@ -6,6 +6,7 @@ import type { Product } from "./products"
 export const printProducts: Product[] = [
   {
     slug: "flyers-brochures-printing",
+    target: { ar: "طباعة بروشور", en: "flyers" },
     cat: "print",
     related: ["booklet-catalogue-printing", "business-cards-stationery-printing", "restaurant-menu-printing"],
     en: {
@@ -31,6 +32,7 @@ export const printProducts: Product[] = [
   },
   {
     slug: "restaurant-menu-printing",
+    target: { ar: "طباعة منيو", en: "menu design" },
     cat: "print",
     related: ["nfc-qr-menu-cards", "cups-food-packaging", "poster-stands-posters"],
     en: {
@@ -56,6 +58,7 @@ export const printProducts: Product[] = [
   },
   {
     slug: "notebooks-notepads-folders",
+    target: { ar: "دفاتر ملاحظات", en: "custom notebook" },
     cat: "print",
     related: ["business-cards-stationery-printing", "delegate-press-kits", "corporate-gifts"],
     en: {

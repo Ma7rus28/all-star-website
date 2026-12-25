@@ -4,6 +4,7 @@ import { notFound } from "next/navigation"
 import { ArrowRight, BadgePercent, Check, Zap } from "lucide-react"
 import { getDict } from "@/content"
 import { citiesFor } from "@/content/cities"
+import { industries } from "@/content/industries"
 import { hubFor } from "@/content/product-hubs"
 import { getProduct, products } from "@/content/products"
 import { productExtras } from "@/content/product-faqs"
@@ -88,6 +89,7 @@ export default async function ProductPage({ params }: PageProps<"/[lang]/product
   ]
 
   const hub = hubFor(slug, lang)
+  const usedBy = industries.filter((i) => i.products.includes(slug))
 
   const terms = orderTerms(slug)
   return (
@@ -241,6 +243,25 @@ export default async function ProductPage({ params }: PageProps<"/[lang]/product
             .
           </p>
         ))}
+        {usedBy.length > 0 && (
+          <div className="flex flex-wrap items-center gap-3 md:col-span-2">
+            <p id="used-by" className="text-lg">
+              {t.industries.usedBy}
+            </p>
+            <ul aria-labelledby="used-by" className="flex flex-wrap gap-3">
+              {usedBy.map((i) => (
+                <li key={i.slug}>
+                  <Link
+                    href={`/${lang}/industries/${i.slug}`}
+                    className="inline-flex min-h-11 items-center rounded-full border border-border bg-card px-5 font-semibold underline-offset-4 hover:underline"
+                  >
+                    {i[lang].name}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
       </div>
 
       {extra && (

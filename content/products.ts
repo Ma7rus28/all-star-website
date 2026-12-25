@@ -1,4 +1,5 @@
 import type { Locale } from "@/lib/i18n"
+import type { Target } from "@/lib/targets"
 import { extraProducts } from "./products-extra"
 import { nfcProducts } from "./products-nfc"
 import { printProducts } from "./products-print"
@@ -26,6 +27,8 @@ export type ProductCopy = {
 
 export type Product = {
   slug: string
+  /** The search this page is written for. No two pages may share one: the build checks. */
+  target: Target
   cat: "custom" | "print" | "signage" | "display" | "outdoor" | "gifts" | "fitout" | "services"
   /** Leave out until a real photo of this product exists; the category icon is shown instead. */
   photo?: { src: string; zoom?: boolean }
@@ -40,6 +43,7 @@ const img = (name: string, zoom = false) => ({ src: `/images/work/${name}`, zoom
 export const products: Product[] = [
   {
     slug: "large-format-banner-printing",
+    target: { ar: "طباعة بنرات", en: "banner printing" },
     cat: "print",
     photo: img("banner.jpg"),
     en: {
@@ -65,6 +69,7 @@ export const products: Product[] = [
   },
   {
     slug: "backdrop-printing-media-walls",
+    target: { ar: "باك دروب", en: "backdrop" },
     cat: "print",
     photo: img("backdrop.jpg"),
     en: {
@@ -80,9 +85,9 @@ export const products: Product[] = [
     ar: {
       name: "خلفيات وجدران إعلامية",
       card: "خلفيات مطبوعة للفعاليات وجدران إعلامية مع هياكلها للمسارح ومناطق التصوير.",
-      title: "طباعة خلفيات الفعاليات والجدران الإعلامية في الرياض",
+      title: "باك دروب وخلفيات فعاليات في الرياض",
       description: "طباعة خلفيات الفعاليات والجدران الإعلامية في الرياض وأنحاء السعودية: خلفيات المسارح وجدران التصوير مع الهياكل والتوصيل والتركيب.",
-      h1: "طباعة الخلفيات والجدران الإعلامية للفعاليات",
+      h1: "باك دروب وخلفيات وجدران إعلامية للفعاليات",
       intro: "الخلفية تظهر في كل صورة من فعاليتك، ولذلك يجب أن تكون مشدودة وواضحة وبالمقاس المناسب للمسرح. نطبع الخلفيات على القماش والبنر، ونجهّز الهيكل، ونركّبها في موقعك في الرياض أو أي مدينة في السعودية قبل فتح الأبواب.",
       features: ["خلفيات قماش وبنر بتشطيب مطفي لا يعكس الإضاءة", "جدران شعارات متكررة للإعلام والرعاة", "هياكل ألمنيوم وتراس وخشب", "توصيل وتركيب وفكّ في الموقع"],
       uses: ["مسارح المؤتمرات والمنتديات", "المؤتمرات الصحفية والجدران الإعلامية", "الأعراس والمناسبات الخاصة", "أركان التصوير والحملات الميدانية"],
@@ -90,6 +95,7 @@ export const products: Product[] = [
   },
   {
     slug: "business-cards-stationery-printing",
+    target: { ar: "طباعة كروت", en: "business card printing riyadh" },
     cat: "print",
     related: ["flyers-brochures-printing", "notebooks-notepads-folders", "booklet-catalogue-printing"],
     photo: img("stationery.webp"),
@@ -116,6 +122,7 @@ export const products: Product[] = [
   },
   {
     slug: "booklet-catalogue-printing",
+    target: { ar: "طباعة كتب", en: "booklet printing near me" },
     cat: "print",
     photo: img("booklets.webp"),
     related: ["flyers-brochures-printing", "business-cards-stationery-printing", "notebooks-notepads-folders"],
@@ -132,9 +139,9 @@ export const products: Product[] = [
     ar: {
       name: "كتيّبات وكتالوجات",
       card: "كتيّبات وكتالوجات وبروفايلات شركات بالتدبيس أو التغرية أو السلك أو الغلاف المقوّى.",
-      title: "طباعة كتيّبات وكتالوجات في الرياض | السعودية",
+      title: "طباعة كتب وكتيّبات وكتالوجات في الرياض",
       description: "طباعة كتيّبات وكتالوجات في الرياض: كتيّبات بالتدبيس أو التغرية أو السلك أو الغلاف المقوّى، وكتالوجات منتجات وبروفايلات شركات وتقارير في السعودية.",
-      h1: "طباعة الكتيّبات والكتالوجات",
+      h1: "طباعة كتب وكتيّبات وكتالوجات",
       intro: "الكتالوج المطبوع أو بروفايل الشركة غالباً أول ما يحتفظ به العميل. نطبع الكتيّبات بكميات صغيرة أو كبيرة، بتجليد بالتدبيس أو التغرية أو السلك أو الغلاف المقوّى، وبالتشطيب الذي يناسب علامتك، للشركات في الرياض وأنحاء السعودية.",
       features: ["كتيّبات بالتدبيس وبالتغرية", "تجليد بالسلك وغلاف مقوّى", "أغلفة بسلوفان أو يو في موضعي أو بصمة ذهبية", "طباعة ديجيتال للكميات الصغيرة وأوفست للكبيرة"],
       uses: ["كتالوجات المنتجات وقوائم الأسعار", "بروفايلات الشركات والتقارير السنوية", "برامج الفعاليات وكتيّبات المؤتمرات", "قوائم الطعام والأدلة وكتيّبات التدريب", "المجلات والكتب السنوية للمدارس"],
@@ -142,6 +149,7 @@ export const products: Product[] = [
   },
   {
     slug: "rubber-stamps",
+    target: { ar: "ختم شركة", en: "company stamp" },
     cat: "print",
     photo: img("rubber-stamp.webp"),
     related: ["business-cards-stationery-printing", "booklet-catalogue-printing", "name-badges-name-tags"],
@@ -150,7 +158,7 @@ export const products: Product[] = [
       card: "Self-inking, wooden-handle and embossing stamps with your logo, name or company seal.",
       title: "Rubber Stamps & Company Seals in Riyadh, Saudi Arabia",
       description: "Rubber stamps & company seals in Riyadh, Saudi Arabia: self-inking, wooden-handle, date and embossing stamps with your logo in Arabic and English.",
-      h1: "Rubber stamps and company seals",
+      h1: "Company stamps, rubber stamps and seals",
       intro: "Every invoice, delivery note and contract still needs a stamp. We make company stamps with your logo, name and details in Arabic and English, as self-inking stamps, classic wooden-handle stamps or embossing seals, for businesses in Riyadh and across Saudi Arabia.",
       features: ["Self-inking stamps in round, square and rectangular sizes", "Wooden-handle rubber stamps", "Date stamps and embossing seals", "Arabic and English text with your logo"],
       uses: ["Company and official seals", "Invoices, receipts and delivery notes", "Received, paid and approved stamps", "Logo stamps for packaging and cards"],
@@ -158,9 +166,9 @@ export const products: Product[] = [
     ar: {
       name: "أختام مطاطية وأختام شركات",
       card: "أختام ذاتية الحبر وبيد خشبية وأختام بارزة بشعارك أو اسمك أو ختم شركتك.",
-      title: "عمل أختام مطاطية وأختام شركات في الرياض",
+      title: "عمل ختم شركة وأختام مطاطية في الرياض",
       description: "عمل أختام مطاطية وأختام شركات في الرياض: أختام ذاتية الحبر وبيد خشبية وأختام تاريخ وبارزة بشعار شركتك بالعربية والإنجليزية في أنحاء السعودية.",
-      h1: "الأختام المطاطية وأختام الشركات",
+      h1: "ختم شركة وأختام مطاطية حسب الطلب",
       intro: "كل فاتورة وسند تسليم وعقد ما زال يحتاج إلى ختم. نصنع أختام الشركات بشعارك واسمك وبياناتك بالعربية والإنجليزية، ذاتية الحبر أو بيد خشبية أو أختاماً بارزة، للشركات في الرياض وأنحاء السعودية.",
       features: ["أختام ذاتية الحبر بمقاسات دائرية ومربعة ومستطيلة", "أختام مطاطية بيد خشبية", "أختام تاريخ وأختام بارزة", "نص عربي وإنجليزي مع شعارك"],
       uses: ["أختام الشركات والأختام الرسمية", "الفواتير والإيصالات وسندات التسليم", "أختام استلم ومدفوع ومعتمد", "أختام الشعار للتغليف والبطاقات"],
@@ -168,6 +176,7 @@ export const products: Product[] = [
   },
   {
     slug: "cups-food-packaging",
+    target: { ar: "طباعة اكواب ورقية", en: "food packaging" },
     cat: "print",
     photo: img("cups-food-packaging.webp"),
     related: ["restaurant-menu-printing", "sticker-label-printing", "custom-bags-caps-mugs"],
@@ -194,6 +203,7 @@ export const products: Product[] = [
   },
   {
     slug: "sticker-label-printing",
+    target: { ar: "طباعة ستيكرات", en: "sticker printing" },
     cat: "print",
     photo: img("install.jpg"),
     related: ["die-cut-stickers", "vinyl-lettering-cut-stickers", "holographic-stickers"],
@@ -210,9 +220,9 @@ export const products: Product[] = [
     ar: {
       name: "ملصقات وليبل وجرافيك الجدران",
       card: "ملصقات فينيل وليبل منتجات وتغشية زجاج وجرافيك جدران مع الطباعة والتركيب.",
-      title: "طباعة ملصقات وليبل وجرافيك الجدران في الرياض",
+      title: "طباعة ستيكرات وملصقات وليبل في الرياض",
       description: "طباعة ملصقات وليبل وجرافيك الجدران في الرياض: استيكرات فينيل وليبل رول وتغشية الزجاج وجرافيك جدران المكاتب مع القص حسب الشكل والتركيب في أنحاء السعودية.",
-      h1: "طباعة الملصقات والليبل وجرافيك الجدران",
+      h1: "طباعة ستيكرات وملصقات وليبل",
       intro: "من ليبل المنتجات على الرول إلى جدار مكتب كامل، نطبع الفينيل ونقصّه بالشكل الذي تحتاجه. ويتولى فنيّونا تركيب جرافيك الزجاج والجدران في الموقع داخل الرياض وأنحاء السعودية لتكون النتيجة نظيفة وبلا فقاعات.",
       features: ["استيكرات فينيل وقص حسب الشكل", "ليبل رول للمنتجات والتغليف", "تغشية الزجاج وفيلم الرؤية من جهة واحدة", "جداريات وهوية المكاتب مع التركيب", "ليبل للقوارير والعبوات"],
       uses: ["ليبل المنتجات والعبوات", "جدران المكاتب وغرف الاجتماعات", "واجهات المحلات والقواطع الزجاجية", "ملصقات الأرضيات للفعاليات والمتاجر"],
@@ -220,6 +230,7 @@ export const products: Product[] = [
   },
   {
     slug: "die-cut-stickers",
+    target: { ar: "داي كت", en: "die cut" },
     cat: "print",
     photo: img("die-cut-stickers.webp"),
     related: ["holographic-stickers", "vinyl-lettering-cut-stickers", "sticker-label-printing"],
@@ -246,6 +257,7 @@ export const products: Product[] = [
   },
   {
     slug: "holographic-stickers",
+    target: { ar: "هولوجرام", en: "holographic stickers" },
     cat: "print",
     photo: img("holographic-stickers.webp"),
     related: ["die-cut-stickers", "sticker-label-printing", "vinyl-lettering-cut-stickers"],
@@ -272,6 +284,7 @@ export const products: Product[] = [
   },
   {
     slug: "vinyl-lettering-cut-stickers",
+    target: { ar: "ستيكر فينيل", en: "vinyl sticker" },
     cat: "print",
     photo: img("vinyl-lettering.webp"),
     related: ["sticker-label-printing", "die-cut-stickers", "3d-led-letter-signage"],
@@ -298,6 +311,7 @@ export const products: Product[] = [
   },
   {
     slug: "3d-led-letter-signage",
+    target: { ar: "حروف بارزة", en: "3d letters" },
     cat: "signage",
     photo: img("corporate.jpg"),
     en: {
@@ -313,7 +327,7 @@ export const products: Product[] = [
     ar: {
       name: "حروف بارزة مضيئة",
       card: "حروف بارزة مضيئة من الأكريليك والمعدن لواجهات المحلات والمكاتب والمباني.",
-      title: "حروف بارزة مضيئة ولوحات محلات في الرياض",
+      title: "حروف بارزة مضيئة للواجهات في الرياض",
       description: "حروف بارزة مضيئة ولوحات محلات في الرياض: حروف أكريليك وستانلس ستيل وألمنيوم بإضاءة LED لواجهات المحلات والمكاتب والمباني مع التصنيع والتركيب في أنحاء السعودية.",
       h1: "حروف بارزة مضيئة لواجهات المحلات والمباني",
       intro: "الحروف البارزة المضيئة تجعل اسمك مقروءاً من الشارع نهاراً وليلاً. نصنّع الحروف من الأكريليك والمعدن، ونمدّد إضاءة LED، ونركّب اللوحة على الواجهة أو جدار الاستقبال في الرياض أو أي مدينة في السعودية.",
@@ -323,6 +337,7 @@ export const products: Product[] = [
   },
   {
     slug: "light-box-signage",
+    target: { ar: "لوحات مضيئة", en: "light box" },
     cat: "signage",
     photo: img("safety.jpg"),
     en: {
@@ -338,9 +353,9 @@ export const products: Product[] = [
     ar: {
       name: "لوحات صندوق مضيء",
       card: "صناديق مضيئة بوجه واحد أو وجهين للمحلات والمولات والمباني العامة.",
-      title: "لافتات وصناديق إضاءة LED (لايت بوكس) في الرياض",
+      title: "لوحات مضيئة ولايت بوكس LED في الرياض",
       description: "لافتات وصناديق إضاءة LED (لايت بوكس) في الرياض: صناديق LED مضيئة بوجه أو وجهين، معلّقة أو جدارية، للمحلات والمولات والمكاتب والمباني العامة في أنحاء السعودية.",
-      h1: "لوحات الصندوق المضيء (لايت بوكس)",
+      h1: "لوحات مضيئة: صندوق مضيء (لايت بوكس)",
       intro: "الصندوق المضيء يعطي إضاءة قوية ومتساوية خلف وجه مطبوع أو مقصوص، ولهذا فهو الخيار العملي للوحات المحلات واللوحات المعلّقة في الداخل. نصنّعه بالمقاس المطلوب وبسماكة نحيفة أو عادية، ونركّبه في الموقع داخل الرياض وأنحاء السعودية.",
       features: ["صناديق بوجه واحد أو وجهين ومعلّقة", "خيارات نحيفة وبوجه قماشي", "أوجه مطبوعة قابلة للتبديل مع تغيّر الحملات", "تصنيع وتمديد كهربائي وتركيب"],
       uses: ["لوحات المحلات والأكشاك", "اللوحات المعلّقة في المولات والمستشفيات", "لوحات قوائم الطعام وإطارات البوسترات", "لوحات المخارج والاتجاهات"],
@@ -348,15 +363,16 @@ export const products: Product[] = [
   },
   {
     slug: "stainless-steel-signage",
+    target: { ar: "لوحة اسم", en: "name plate" },
     cat: "signage",
     photo: img("stainless-steel-letter.webp"),
     related: ["3d-led-letter-signage", "halo-lit-arabic-illuminated-letters", "acp-cladding-facades"],
     en: {
       name: "Stainless steel signs",
       card: "Brushed, mirror and gold stainless steel signs, plaques and letters for offices and buildings.",
-      title: "Stainless Steel Signs & Plaques in Riyadh, Saudi Arabia",
+      title: "Stainless Steel Signs & Name Plates in Riyadh",
       description: "Stainless steel signs & plaques in Riyadh, Saudi Arabia: brushed, mirror and gold-finish signs, 3D letters and cut-out logos for offices, hotels and buildings.",
-      h1: "Stainless steel signs and plaques",
+      h1: "Stainless steel signs and name plates",
       intro: "Stainless steel stays sharp for years, indoors and out, and does not rust. We cut and fold signs, plaques and letters in brushed, mirror or gold finish, add lighting where you want it, and install them in Riyadh and across Saudi Arabia.",
       features: ["Brushed, mirror, gold and rose-gold finishes", "Flat plaques, raised letters and cut-out logos", "Optional halo or front LED lighting", "Fabrication and installation on walls, pylons and façades"],
       uses: ["Company entrances and reception walls", "Hotel, clinic and office signage", "Building names and pylons", "Door plates and directory boards"],
@@ -364,9 +380,9 @@ export const products: Product[] = [
     ar: {
       name: "لوحات ستانلس ستيل",
       card: "لوحات ولافتات وحروف ستانلس ستيل مطفي ولامع وذهبي للمكاتب والمباني.",
-      title: "لوحات ولافتات ستانلس ستيل في الرياض | السعودية",
+      title: "لوحة اسم ولوحات ستانلس ستيل في الرياض",
       description: "لوحات ولافتات ستانلس ستيل في الرياض: لوحات ولافتات وحروف بارزة وشعارات مفرّغة بتشطيب مطفي أو لامع أو ذهبي للمكاتب والفنادق والمباني في أنحاء السعودية.",
-      h1: "لوحات ولافتات ستانلس ستيل",
+      h1: "لوحات ستانلس ستيل ولوحات أسماء",
       intro: "الستانلس ستيل يحافظ على مظهره سنوات في الداخل والخارج ولا يصدأ. نقصّ ونثني اللوحات واللافتات والحروف بتشطيب مطفي أو لامع أو ذهبي، ونضيف الإضاءة عند الحاجة، ونركّبها في الرياض وأنحاء السعودية.",
       features: ["تشطيب مطفي ولامع وذهبي وروز جولد", "لافتات مسطحة وحروف بارزة وشعارات مفرّغة", "إضاءة LED خلفية أو أمامية عند الطلب", "التصنيع والتركيب على الجدران والأعمدة والواجهات"],
       uses: ["مداخل الشركات وجدران الاستقبال", "لوحات الفنادق والعيادات والمكاتب", "أسماء المباني والتوتم", "لوحات الأبواب ولوحات الأدلة"],
@@ -374,6 +390,7 @@ export const products: Product[] = [
   },
   {
     slug: "acp-cladding-facades",
+    target: { ar: "كلادينج", en: "cladding" },
     cat: "signage",
     photo: img("acp-cladding.webp"),
     related: ["3d-led-letter-signage", "stainless-steel-signage", "light-box-signage"],
@@ -400,6 +417,7 @@ export const products: Product[] = [
   },
   {
     slug: "halo-lit-arabic-illuminated-letters",
+    target: { ar: "لوحات خط عربي", en: "backlit sign" },
     cat: "signage",
     photo: img("halo-lit-letters.webp"),
     related: ["3d-led-letter-signage", "stainless-steel-signage", "led-neon-signs"],
@@ -426,6 +444,7 @@ export const products: Product[] = [
   },
   {
     slug: "fabric-light-boxes",
+    target: { ar: null, en: "fabric light box" },
     cat: "display",
     photo: img("fabric-light-box.webp"),
     related: ["light-box-signage", "roll-up-pop-up-banner-stands", "backdrop-printing-media-walls"],
@@ -452,15 +471,16 @@ export const products: Product[] = [
   },
   {
     slug: "stage-venue-branding",
+    target: { ar: "استيج", en: "stage design" },
     cat: "display",
     photo: img("stage-branding.webp"),
     related: ["backdrop-printing-media-walls", "led-screen-rental", "fabric-light-boxes"],
     en: {
       name: "Stage & venue branding",
       card: "Branded stages, backdrops, podiums and venue décor for conferences, National Day and weddings.",
-      title: "Stage & Venue Branding in Riyadh, Saudi Arabia",
+      title: "Event Stage Design & Venue Branding in Riyadh",
       description: "Stage & venue branding in Riyadh, Saudi Arabia: printed stage backdrops, wrapped risers, podiums, truss, lighting, entrances and venue décor for events.",
-      h1: "Stage and venue branding for events",
+      h1: "Event stage design and venue branding",
       intro: "The stage is where every camera points. We design and build the whole set: printed backdrops and side towers, wrapped stage fronts, podiums, truss and lighting, and branded entrances, for conferences, National Day celebrations and weddings in Riyadh and across Saudi Arabia.",
       features: ["Stage design with 3D visuals before production", "Printed backdrops, side towers and stage skirts", "Podiums, truss, lighting and screen surrounds", "Build, show-day support and dismantling"],
       uses: ["Conferences and award nights", "National Day and Founding Day events", "Weddings and private occasions", "Product launches and brand events"],
@@ -468,9 +488,9 @@ export const products: Product[] = [
     ar: {
       name: "هوية المسارح والقاعات",
       card: "مسارح وخلفيات ومنصات وديكور قاعات بهوية فعاليتك للمؤتمرات واليوم الوطني والأعراس.",
-      title: "تجهيز وهوية المسارح والقاعات للفعاليات في الرياض",
+      title: "تجهيز استيج ومسارح الفعاليات في الرياض",
       description: "تجهيز وهوية المسارح والقاعات للفعاليات في الرياض: خلفيات مسرح مطبوعة وتغليف المنصات والبوديوم والإضاءة والمداخل وديكور القاعات في السعودية.",
-      h1: "تجهيز وهوية المسارح والقاعات",
+      h1: "تجهيز الاستيج وهوية المسارح والقاعات",
       intro: "المسرح هو ما تتجه إليه كل الكاميرات. نصمّم وننفّذ المشهد كاملاً: خلفيات وأبراج جانبية مطبوعة، وواجهات مسرح مغلّفة، ومنصات خطابة، وتراس وإضاءة، ومداخل بهوية الفعالية، للمؤتمرات واحتفالات اليوم الوطني والأعراس في الرياض وأنحاء السعودية.",
       features: ["تصميم المسرح بتصور ثلاثي الأبعاد قبل التنفيذ", "خلفيات وأبراج جانبية وتنانير مسرح مطبوعة", "منصات خطابة وتراس وإضاءة وإطارات شاشات", "التركيب والدعم يوم الفعالية والفك"],
       uses: ["المؤتمرات وحفلات التكريم", "فعاليات اليوم الوطني ويوم التأسيس", "الأعراس والمناسبات الخاصة", "إطلاق المنتجات وفعاليات العلامات التجارية"],
@@ -478,6 +498,7 @@ export const products: Product[] = [
   },
   {
     slug: "led-screen-rental",
+    target: { ar: "تأجير شاشات", en: "led screen rental" },
     cat: "display",
     photo: img("led-screen.webp"),
     related: ["stage-venue-branding", "backdrop-printing-media-walls", "roll-up-pop-up-banner-stands"],
@@ -504,6 +525,7 @@ export const products: Product[] = [
   },
   {
     slug: "wayfinding-safety-signage",
+    target: { ar: "لوحات ارشادية", en: "safety signs" },
     cat: "signage",
     photo: img("wayfinding.jpg"),
     related: ["custom-branded-safety-sets"],
@@ -530,6 +552,7 @@ export const products: Product[] = [
   },
   {
     slug: "led-neon-signs",
+    target: { ar: "لوحات نيون", en: "neon sign" },
     cat: "signage",
     photo: img("neon.jpg"),
     en: {
@@ -555,6 +578,7 @@ export const products: Product[] = [
   },
   {
     slug: "roll-up-pop-up-banner-stands",
+    target: { ar: "رول اب", en: "roll up" },
     cat: "display",
     photo: img("lama.jpg"),
     en: {
@@ -581,6 +605,7 @@ export const products: Product[] = [
   // Added 2026-12-25 at the owner's request. The text describes only what the photo shows: no size or material claims.
   {
     slug: "lama-stands",
+    target: { ar: "لاما ستاند", en: "lama stand" },
     cat: "display",
     photo: img("lama-stand-mall.webp"),
     related: ["roll-up-pop-up-banner-stands", "forex-stands", "poster-stands-posters"],
@@ -607,6 +632,7 @@ export const products: Product[] = [
   },
   {
     slug: "forex-stands",
+    target: { ar: "فوركس", en: "forex board" },
     cat: "display",
     photo: img("forex-stands.webp"),
     en: {
@@ -632,6 +658,7 @@ export const products: Product[] = [
   },
   {
     slug: "promotion-counters-display-cubes",
+    target: { ar: "كاونتر استقبال", en: "display stand" },
     cat: "display",
     photo: img("cubes.jpg"),
     en: {
@@ -657,6 +684,7 @@ export const products: Product[] = [
   },
   {
     slug: "acrylic-fabrication",
+    target: { ar: "لوحات اكريليك", en: "acrylic sign" },
     cat: "display",
     photo: img("acrylic.png", true),
     en: {
@@ -682,6 +710,7 @@ export const products: Product[] = [
   },
   {
     slug: "vehicle-wrapping-fleet-branding",
+    target: { ar: "تجليد سيارات", en: "vehicle branding" },
     cat: "outdoor",
     photo: img("vehicle.jpg"),
     en: {
@@ -697,9 +726,9 @@ export const products: Product[] = [
     ar: {
       name: "تغليف السيارات وهوية الأساطيل",
       card: "تغليف جزئي وكامل وملصقات أساطيل للسيارات والفانات والحافلات والشاحنات.",
-      title: "طباعة تغليف السيارات وهوية الأساطيل في الرياض",
+      title: "تجليد سيارات وهوية الأساطيل في الرياض",
       description: "طباعة تغليف السيارات وهوية الأساطيل في الرياض: تغليف كامل وجزئي، ملصقات الفانات والشاحنات، هوية الحافلات وتصاميم اليوم الوطني مع الطباعة والتركيب في السعودية.",
-      h1: "تغليف السيارات وهوية أساطيل المركبات",
+      h1: "تجليد السيارات وهوية أساطيل المركبات",
       intro: "كل مشوار توصيل مساحة إعلانية تملكها أصلاً. نصمّم ونطبع ونركّب ملصقات المركبات، من شعار على الباب إلى تغليف كامل، ونحافظ على توحيد التصميم في الأسطول كله، للشركات في الرياض وأنحاء السعودية.",
       features: ["تغليف كامل وجزئي وحروف مقصوصة", "سيارات وفانات وشاحنات وحافلات", "تصميم يناسب موديل كل مركبة", "طباعة وسلوفان وتركيب احترافي"],
       uses: ["أساطيل التوصيل والخدمات", "سيارات الشركة والمبيعات", "هوية الحافلات وحافلات النقل", "مركبات اليوم الوطني والحملات"],
@@ -707,14 +736,15 @@ export const products: Product[] = [
   },
   {
     slug: "building-wraps-hoarding-graphics",
+    target: { ar: "لوحة المشروع", en: "construction hoarding" },
     cat: "outdoor",
     photo: img("coated.jpg"),
     en: {
       name: "Building wraps & hoardings",
       card: "Façade banners, construction hoardings, mall hanging banners and window graphics.",
-      title: "Hoarding & Building Wrap Printing in Riyadh",
+      title: "Construction Hoarding & Building Wraps in Riyadh",
       description: "Hoarding & building wrap printing in Riyadh: façade banners, site hoardings, hanging banners and window graphics, printed and installed across Saudi Arabia.",
-      h1: "Building wraps and hoarding graphics",
+      h1: "Construction hoarding and building wraps",
       intro: "Large surfaces need large-format print and a team that can install it safely. We produce and fit façade banners, site hoardings and hanging banners in Riyadh and across Saudi Arabia, including the frames and fixings.",
       features: ["Mesh and flex banners for façades", "Printed hoarding panels for construction sites", "Hanging banners for malls and atriums", "Site survey, frames, fixings and installation"],
       uses: ["Construction and fit-out sites", "Coming-soon and opening announcements", "Mall and atrium campaigns", "Property and real-estate marketing"],
@@ -722,9 +752,9 @@ export const products: Product[] = [
     ar: {
       name: "تغليف المباني وأسوار المشاريع",
       card: "بنرات الواجهات وأسوار مواقع الإنشاء والبنرات المعلّقة في المولات وملصقات النوافذ.",
-      title: "طباعة تغليف المباني وأسوار المشاريع في الرياض",
+      title: "لوحة المشروع وأسوار وتغليف المباني في الرياض",
       description: "طباعة تغليف المباني وأسوار المشاريع في الرياض: بنرات الواجهات وأسوار مواقع الإنشاء والبنرات المعلّقة وملصقات النوافذ مع التركيب في أنحاء السعودية.",
-      h1: "تغليف المباني وأسوار المشاريع",
+      h1: "لوحة المشروع وأسوار المواقع وتغليف المباني",
       intro: "المساحات الكبيرة تحتاج طباعة بمقاسات كبيرة وفريقاً يركّبها بأمان. ننتج ونركّب بنرات الواجهات وأسوار المواقع والبنرات المعلّقة في الرياض وأنحاء السعودية مع هياكلها ومثبّتاتها.",
       features: ["بنرات مِش وفلكس للواجهات", "ألواح مطبوعة لأسوار مواقع الإنشاء", "بنرات معلّقة للمولات والأبهاء", "معاينة الموقع والهياكل والتثبيت والتركيب"],
       uses: ["مواقع الإنشاء والتشطيب", "إعلانات قريباً والافتتاح", "حملات المولات", "التسويق العقاري"],
@@ -732,6 +762,7 @@ export const products: Product[] = [
   },
   {
     slug: "flags-pole-banners",
+    target: { ar: "طباعة اعلام", en: "flag printing" },
     cat: "outdoor",
     photo: img("flags.jpg"),
     en: {
@@ -757,6 +788,7 @@ export const products: Product[] = [
   },
   {
     slug: "corporate-gifts",
+    target: { ar: "هدايا دعائية", en: "corporate gifts" },
     cat: "gifts",
     photo: img("gifts.png", true),
     related: ["ramadan-eid-giveaway-bags"],
@@ -783,15 +815,16 @@ export const products: Product[] = [
   },
   {
     slug: "event-giveaways-lanyards",
+    target: { ar: "لانيارد", en: "lanyard" },
     cat: "gifts",
     photo: img("lanyard.jpg"),
     related: ["ramadan-eid-giveaway-bags"],
     en: {
       name: "Event giveaways & lanyards",
       card: "Printed lanyards, ID badges, tote bags, T-shirts and caps for events and exhibitions.",
-      title: "Event Giveaways, Lanyards & Badges in Riyadh",
+      title: "Custom Lanyards & Event Giveaways in Riyadh",
       description: "Event giveaways, lanyards & badges in Riyadh, Saudi Arabia: printed lanyards, ID cards and holders, tote bags, T-shirts, caps and promotional items for events.",
-      h1: "Event giveaways, lanyards and badges",
+      h1: "Custom lanyards, badges and event giveaways",
       intro: "Lanyards and badges identify your team, and a good giveaway brings visitors to your stand. We print them with your branding and deliver them packed and counted before the event, in Riyadh or elsewhere in Saudi Arabia.",
       features: ["Printed lanyards with a choice of clips", "ID cards, badge holders and wristbands", "Tote bags, T-shirts, caps and uniforms", "Pens, notebooks and small promotional items", "Fridge magnets and printed bookmarks"],
       uses: ["Exhibition staff and visitor badges", "Conference delegate packs", "Brand activation giveaways", "Team uniforms and volunteer kits"],
@@ -799,9 +832,9 @@ export const products: Product[] = [
     ar: {
       name: "توزيعات الفعاليات وشرائط البطاقات",
       card: "شرائط بطاقات مطبوعة وبطاقات تعريفية وحقائب قماشية وتيشيرتات وكابات للفعاليات والمعارض.",
-      title: "توزيعات الفعاليات وشرائط البطاقات في الرياض",
+      title: "طباعة لانيارد وتوزيعات فعاليات في الرياض",
       description: "توزيعات الفعاليات وشرائط البطاقات في الرياض: بطاقات تعريفية وحواملها وحقائب قماشية وتيشيرتات وكابات وهدايا دعائية للمعارض والمؤتمرات في السعودية.",
-      h1: "توزيعات الفعاليات وشرائط البطاقات والبطاقات التعريفية",
+      h1: "طباعة لانيارد وبطاقات وتوزيعات الفعاليات",
       intro: "شرائط البطاقات والبطاقات التعريفية تعرّف بفريقك، والهدية الجيدة تجذب الزوار إلى جناحك. نطبعها بهويتك ونسلّمها مجهّزة ومعدودة قبل الفعالية، في الرياض أو في أي مدينة أخرى في السعودية.",
       features: ["شرائط بطاقات مطبوعة مع خيارات المشابك", "بطاقات تعريفية وحواملها وأساور", "حقائب قماشية وتيشيرتات وكابات وزيّ موحّد", "أقلام ودفاتر وهدايا دعائية صغيرة", "مغناطيس ثلاجة وفواصل كتب مطبوعة"],
       uses: ["بطاقات موظفي وزوار المعارض", "حقائب المشاركين في المؤتمرات", "هدايا الحملات الميدانية", "زيّ الفرق وأطقم المتطوعين"],
@@ -809,6 +842,7 @@ export const products: Product[] = [
   },
   {
     slug: "custom-t-shirt-printing",
+    target: { ar: "طباعة تيشيرت", en: "t shirt printing" },
     cat: "custom",
     photo: img("custom-tshirts.webp"),
     en: {
@@ -834,6 +868,7 @@ export const products: Product[] = [
   },
   {
     slug: "custom-hoodies-sweatshirts-jackets",
+    target: { ar: "طباعة هودي", en: "custom hoodie" },
     cat: "custom",
     photo: img("custom-hoodies.webp"),
     en: {
@@ -859,6 +894,7 @@ export const products: Product[] = [
   },
   {
     slug: "polo-shirts-uniforms",
+    target: { ar: "يونيفورم", en: "uniforms riyadh" },
     cat: "custom",
     photo: img("polo-uniforms.webp"),
     related: ["custom-t-shirt-printing", "custom-hoodies-sweatshirts-jackets", "name-badges-name-tags"],
@@ -875,9 +911,9 @@ export const products: Product[] = [
     ar: {
       name: "بولو شيرت وزي موحّد",
       card: "قمصان بولو وزي موحّد للموظفين مطرّزة أو مطبوعة بشعارك وبمقاسات فريقك.",
-      title: "طباعة وتطريز بولو شيرت وزي موحّد في الرياض",
+      title: "يونيفورم وزي موحد وبولو بشعارك في الرياض",
       description: "طباعة وتطريز بولو شيرت وزي موحّد في الرياض: بولو وقمصان عمل وملابس موظفين مطرّزة أو مطبوعة بشعارك للفرق والشركات والفعاليات في أنحاء السعودية.",
-      h1: "قمصان بولو وزي موحّد بشعارك",
+      h1: "يونيفورم وزي موحّد وقمصان بولو بشعارك",
       intro: "قميص البولو الذي يحمل شعارك يمنح فريقك مظهراً أنيقاً يسهل تمييزه، عند الكاونتر أو في الموقع أو في الفعالية. نطرّز أو نطبع البولو وقمصان العمل والزي الموحّد بهويتك، بالألوان والمقاسات التي يحتاجها موظفوك، للشركات في الرياض وأنحاء السعودية.",
       features: ["قمصان بولو قطنية ورياضية مسامية", "تطريز أو طباعة الشعار على الصدر والكم والظهر", "قمصان عمل وزي موحّد بألوان علامتك", "جميع المقاسات من العيّنات إلى طلبات الجملة"],
       uses: ["موظفو المتاجر والمطاعم والاستقبال", "فرق الفعاليات والمعارض", "الزي الموحّد للشركات", "المدارس والأندية والفرق الرياضية"],
@@ -885,15 +921,16 @@ export const products: Product[] = [
   },
   {
     slug: "custom-bags-caps-mugs",
+    target: { ar: "طباعة اكياس", en: "paper bags" },
     cat: "custom",
     photo: img("custom-merch.webp"),
     related: ["ramadan-eid-giveaway-bags"],
     en: {
       name: "Custom bags, caps & mugs",
       card: "Paper bags, tote and travel bags, caps and mugs printed with your logo or artwork.",
-      title: "Custom Printed Bags, Caps & Mugs in Riyadh, KSA",
+      title: "Custom Paper Bags, Caps & Mugs in Riyadh",
       description: "Custom printed bags, caps & mugs in Riyadh, Saudi Arabia: paper shopping bags, tote and duffel bags, caps and mugs with your logo for shops and events.",
-      h1: "Custom printed bags, caps and mugs",
+      h1: "Custom paper bags, caps and mugs",
       intro: "Everyday items put your logo in front of people again and again. We print paper bags for shops, fabric and travel bags, caps and mugs, and can pack them together as a branded set, for shops and events in Riyadh and across Saudi Arabia.",
       features: ["Paper shopping bags, tote bags and duffel bags", "Baseball caps with print or embroidery", "Ceramic mugs with full-colour print", "Mixed sets packed for gifting or retail"],
       uses: ["Retail and boutique packaging", "Event and exhibition giveaways", "Employee welcome kits", "Café, restaurant and brand merchandise"],
@@ -901,9 +938,9 @@ export const products: Product[] = [
     ar: {
       name: "حقائب وكابات وأكواب حسب الطلب",
       card: "أكياس ورقية وحقائب قماشية وحقائب سفر وكابات وأكواب مطبوعة بشعارك أو تصميمك.",
-      title: "طباعة حقائب وكابات وأكواب حسب الطلب في الرياض",
+      title: "طباعة أكياس وكابات وأكواب بشعارك في الرياض",
       description: "طباعة حقائب وكابات وأكواب حسب الطلب في الرياض: أكياس تسوق ورقية وحقائب قماشية وحقائب سفر وكابات وأكواب سيراميك بشعارك للمحلات والفعاليات في السعودية.",
-      h1: "حقائب وكابات وأكواب مطبوعة حسب الطلب",
+      h1: "طباعة أكياس وكابات وأكواب بشعارك",
       intro: "المنتجات اليومية تضع شعارك أمام الناس مرة بعد مرة. نطبع الأكياس الورقية للمحلات والحقائب القماشية وحقائب السفر والكابات والأكواب، ويمكننا تجهيزها معاً كطقم يحمل هويتك، للمحلات والفعاليات في الرياض وأنحاء السعودية.",
       features: ["أكياس تسوق ورقية وحقائب قماشية وحقائب سفر", "كابات بالطباعة أو التطريز", "أكواب سيراميك بطباعة ملوّنة كاملة", "أطقم متنوعة مجهّزة للإهداء أو البيع"],
       uses: ["تغليف المتاجر والبوتيكات", "توزيعات الفعاليات والمعارض", "حقائب الترحيب بالموظفين", "منتجات الكافيهات والمطاعم والعلامات"],
@@ -911,6 +948,7 @@ export const products: Product[] = [
   },
   {
     slug: "name-badges-name-tags",
+    target: { ar: "بطاقة اسم", en: "name tag" },
     cat: "custom",
     photo: img("name-badges.webp"),
     en: {
@@ -926,9 +964,9 @@ export const products: Product[] = [
     ar: {
       name: "بطاقات الأسماء للموظفين",
       card: "بطاقات أسماء معدنية وبلاستيكية للموظفين مطبوعة بالشعار والاسم والمسمّى الوظيفي.",
-      title: "بطاقات أسماء الموظفين (نيم تاق) حسب الطلب في الرياض",
+      title: "باج وبطاقة اسم للموظفين في الرياض",
       description: "بطاقات أسماء الموظفين (نيم تاق) حسب الطلب في الرياض: معدنية ذهبية وفضية وبلاستيكية بالشعار والاسم والمسمّى، بمغناطيس أو دبوس، في السعودية.",
-      h1: "بطاقات أسماء الموظفين حسب الطلب",
+      h1: "باج وبطاقة اسم للموظفين حسب الطلب",
       intro: "بطاقة الاسم تعرّف العميل بمن يتحدث معه وتمنح الفريق مظهراً موحّداً. نطبع شعارك مع اسم كل موظف ومسمّاه على بطاقات معدنية أو بلاستيكية، بالعربية أو الإنجليزية أو باللغتين، للشركات في الرياض وأنحاء السعودية.",
       features: ["بطاقات معدنية ذهبية وفضية مصقولة أو بلاستيكية", "شعار ملوّن مع الأسماء والمسمّيات لكل موظف", "تصميم بالعربية أو الإنجليزية أو باللغتين", "تثبيت بمغناطيس أو دبوس أو مشبك"],
       uses: ["موظفو الاستقبال والمتاجر والضيافة", "العيادات والصيدليات والمستشفيات", "فرق المعارض والفعاليات", "الفنادق والمطاعم والكافيهات"],
@@ -936,6 +974,7 @@ export const products: Product[] = [
   },
   {
     slug: "parking-permits-hang-tags",
+    target: { ar: null, en: "clothing tags" },
     cat: "custom",
     photo: img("parking-hang-tags.png"),
     en: {
@@ -961,31 +1000,33 @@ export const products: Product[] = [
   },
   {
     slug: "custom-key-tags",
+    target: { ar: "ميدالية مفاتيح", en: "keychain" },
     cat: "custom",
     photo: img("key-tags.webp"),
     en: {
-      name: "Key tags & plastic tags",
+      name: "Keychains & key tags",
       card: "Printed plastic key tags, loyalty tags and product tags, cut to shape with a punched hole.",
-      title: "Custom Key Tags & Printed Plastic Tags in Riyadh, KSA",
+      title: "Custom Keychains & Plastic Key Tags in Riyadh",
       description: "Custom key tags & printed plastic tags in Riyadh, Saudi Arabia: full-colour key tags, membership, loyalty, luggage and product tags, cut to size.",
-      h1: "Custom key tags and printed plastic tags",
-      intro: "A small tag on a key ring is seen every day. We print plastic tags in full colour on both sides, cut them to your size or shape, and punch them ready for a ring or strap, for businesses in Riyadh and across Saudi Arabia.",
+      h1: "Custom keychains and plastic key tags",
+      intro: "A keychain with your logo is seen every day. We make custom keychains and print plastic key tags in full colour on both sides, cut them to your size or shape, and punch them ready for a ring or strap, for businesses in Riyadh and across Saudi Arabia.",
       features: ["Full-colour print on one or both sides", "Standard sizes or custom die-cut shapes", "Barcode, QR code and numbering options", "Punched hole, supplied with rings on request"],
       uses: ["Gym, club and loyalty membership tags", "Car showrooms, workshops and rental keys", "Hotel, locker and luggage tags", "Product and clothing hang tags"],
     },
     ar: {
       name: "ميداليات مفاتيح وبطاقات بلاستيكية",
       card: "بطاقات مفاتيح بلاستيكية مطبوعة وبطاقات ولاء وبطاقات منتجات مقصوصة حسب الشكل مع ثقب للتعليق.",
-      title: "ميداليات مفاتيح وبطاقات بلاستيكية مطبوعة في الرياض",
+      title: "ميدالية مفاتيح وبطاقات بلاستيكية في الرياض",
       description: "ميداليات مفاتيح وبطاقات بلاستيكية مطبوعة في الرياض: بطاقات ملوّنة للمفاتيح والعضوية والولاء والحقائب والمنتجات، مقصوصة بالمقاس في أنحاء السعودية.",
-      h1: "ميداليات المفاتيح والبطاقات البلاستيكية المطبوعة",
-      intro: "البطاقة الصغيرة في حلقة المفاتيح تُرى كل يوم. نطبع البطاقات البلاستيكية بالألوان على الوجهين، ونقصّها بالمقاس أو الشكل الذي تريده، ونثقبها لتكون جاهزة للحلقة أو الشريط، للشركات في الرياض وأنحاء السعودية.",
+      h1: "ميداليات مفاتيح وبطاقات بلاستيكية بشعارك",
+      intro: "ميدالية المفاتيح التي تحمل شعارك تُرى كل يوم. نصنع ميداليات المفاتيح حسب الطلب ونطبع البطاقات البلاستيكية بالألوان على الوجهين، ونقصّها بالمقاس أو الشكل الذي تريده، ونثقبها لتكون جاهزة للحلقة أو الشريط، للشركات في الرياض وأنحاء السعودية.",
       features: ["طباعة ملوّنة على وجه واحد أو وجهين", "مقاسات قياسية أو أشكال مقصوصة حسب الطلب", "خيارات الباركود ورمز QR والترقيم", "ثقب للتعليق مع حلقات عند الطلب"],
       uses: ["بطاقات عضوية الأندية والنوادي الرياضية وبرامج الولاء", "معارض السيارات والورش ومفاتيح التأجير", "بطاقات الفنادق والخزائن والحقائب", "بطاقات المنتجات والملابس"],
     },
   },
   {
     slug: "custom-branded-safety-sets",
+    target: { ar: "سترة سلامة", en: "safety vest" },
     cat: "custom",
     photo: img("safety-sets.webp"),
     related: ["wayfinding-safety-signage", "custom-t-shirt-printing", "custom-hoodies-sweatshirts-jackets"],
@@ -994,7 +1035,7 @@ export const products: Product[] = [
       card: "Reflective vests, safety helmets and site safety wear printed with your company logo.",
       title: "Custom-Branded Safety Vests & Helmets in Riyadh",
       description: "Custom-branded safety vests & helmets in Riyadh, Saudi Arabia: reflective vests, safety helmets and site wear printed with your logo for staff and contractors.",
-      h1: "Custom-branded safety sets",
+      h1: "Safety vests and helmets with your logo",
       intro: "A branded safety set shows at a glance who belongs on site. We print your logo and company name on reflective vests, helmets and other safety items, and supply them as matching sets for your team, in Riyadh or anywhere in Saudi Arabia.",
       features: ["Reflective vests with your logo on the front and back", "Safety helmets branded with your logo", "Matching sets for staff, visitors and contractors", "Colours, sizes and quantities chosen per order"],
       uses: ["Construction and project sites", "Factories and warehouses", "Event and exhibition build-up crews", "Client and visitor site tours"],
@@ -1002,9 +1043,9 @@ export const products: Product[] = [
     ar: {
       name: "أطقم سلامة بشعار شركتك",
       card: "سترات عاكسة وخوذ سلامة وملابس مواقع مطبوعة بشعار شركتك.",
-      title: "طباعة سترات وخوذ السلامة بشعار شركتك في الرياض",
+      title: "سترة سلامة وخوذة بشعار شركتك في الرياض",
       description: "طباعة سترات وخوذ السلامة بشعار شركتك في الرياض: سترات عاكسة وخوذ سلامة وملابس مواقع مطبوعة بشعارك للموظفين والمقاولين والزوار في أنحاء السعودية.",
-      h1: "أطقم السلامة المطبوعة بشعار شركتك",
+      h1: "سترة سلامة وخوذة بشعار شركتك",
       intro: "طقم السلامة الذي يحمل هويتك يوضح من أول نظرة من ينتمي إلى الموقع. نطبع شعارك واسم شركتك على السترات العاكسة والخوذ وغيرها من أدوات السلامة، ونوفّرها أطقماً موحّدة لفريقك في الرياض أو أي مدينة في السعودية.",
       features: ["سترات عاكسة مطبوع عليها شعارك من الأمام والخلف", "خوذ سلامة تحمل شعار شركتك", "أطقم موحّدة للموظفين والزوار والمقاولين", "الألوان والمقاسات والكميات حسب كل طلب"],
       uses: ["مواقع الإنشاء والمشاريع", "المصانع والمستودعات", "فرق تجهيز الفعاليات والمعارض", "جولات العملاء والزوار في المواقع"],

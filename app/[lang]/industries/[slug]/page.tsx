@@ -5,6 +5,7 @@ import { ArrowRight } from "lucide-react"
 import { CallButton, ReplyNote } from "@/components/site/reach"
 import { getDict } from "@/content"
 import { getIndustry, industries } from "@/content/industries"
+import { hubLink } from "@/content/product-hubs"
 import { getProduct } from "@/content/products"
 import { ProductVisual } from "@/components/site/product-visual"
 import { Reveal } from "@/components/site/reveal"
@@ -36,6 +37,7 @@ export default async function IndustryPage({ params }: PageProps<"/[lang]/indust
   const c = industry[lang]
   const items = industry.products.map(getProduct).filter((p): p is NonNullable<typeof p> => !!p)
   const url = `${siteUrl}/${lang}/industries/${slug}`
+  const hub = hubLink("advertising-signage-printing", lang)
 
   const jsonLd = [
     {
@@ -146,6 +148,13 @@ export default async function IndustryPage({ params }: PageProps<"/[lang]/indust
 </li>
             ))}
           </ul>
+          <p className="mt-10 text-lg">
+            {hub.lead}{" "}
+            <Link href={hub.href} className="font-semibold text-gold underline underline-offset-4">
+              {hub.link}
+            </Link>
+            .
+          </p>
         </div>
       </section>
 

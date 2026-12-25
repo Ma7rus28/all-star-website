@@ -1,3 +1,4 @@
+import type { Target } from "@/lib/targets"
 import type { Product } from "./products"
 
 // Riyadh landing pages, one per service line, at /{lang}/riyadh/{slug}.
@@ -33,6 +34,8 @@ export type LandingCopy = {
 
 export type Landing = {
   slug: string
+  /** The search this page is written for. No two pages may share one: the build checks. */
+  target: Target
   pillar: "events" | "exhibitions" | "advertising"
   /** Catalogue categories linked from this page. */
   productCats: Product["cat"][]
@@ -63,6 +66,7 @@ const whyAr = [
 export const landings: Landing[] = [
   {
     slug: "event-management-company",
+    target: { ar: "تنظيم فعاليات", en: "event management company riyadh" },
     pillar: "events",
     productCats: ["display", "print", "custom", "gifts"],
     quoteService: "event",
@@ -174,13 +178,14 @@ export const landings: Landing[] = [
   },
   {
     slug: "exhibition-stand-builders",
+    target: { ar: "بوث معرض", en: "exhibition booth" },
     pillar: "exhibitions",
     productCats: ["display", "print", "fitout"],
     quoteService: "stand",
     en: {
-      title: "Exhibition Planner & Stand Builders in Riyadh",
+      title: "Exhibition Booth & Stand Builders in Riyadh",
       description: "Exhibition planner and stand builders in Riyadh: custom stand design with 3D visuals, fabrication, graphics, lighting, installation and dismantling.",
-      h1: "Exhibition stand design and build in Riyadh",
+      h1: "Exhibition booth and stand builders in Riyadh",
       intro: [
         "We design, build, install and dismantle exhibition stands for companies showing at trade fairs and conferences in Riyadh, from shell-scheme upgrades to custom double-deck stands and country pavilions.",
         "You get 3D visuals to approve before anything is built, then fabrication, graphics, lighting and AV, and a team on site for build-up and breakdown.",
@@ -209,9 +214,9 @@ export const landings: Landing[] = [
       ],
     },
     ar: {
-      title: "تنظيم معارض وتصميم وتنفيذ أجنحة المعارض في الرياض",
+      title: "تصميم بوث معرض وأجنحة معارض في الرياض",
       description: "تنظيم معارض وتصميم وتنفيذ أجنحة المعارض في الرياض: تصميم خاص بمجسمات ثلاثية الأبعاد، تصنيع، جرافيك، إضاءة، تركيب وفكّ للمعارض التجارية والأجنحة الوطنية.",
-      h1: "تصميم وتنفيذ أجنحة المعارض في الرياض",
+      h1: "تصميم وتنفيذ بوث وأجنحة المعارض في الرياض",
       intro: [
         "نصمّم أجنحة المعارض ونصنّعها ونركّبها ونفكّها للشركات المشاركة في المعارض التجارية والمؤتمرات في الرياض، من تطوير الأجنحة الجاهزة إلى الأجنحة الخاصة بطابقين والأجنحة الوطنية.",
         "تستلم مجسمات ثلاثية الأبعاد لاعتمادها قبل البدء، ثم التصنيع والجرافيك والإضاءة والأنظمة المرئية، وفريقاً في الموقع للتركيب والفكّ.",
@@ -242,6 +247,7 @@ export const landings: Landing[] = [
   },
   {
     slug: "advertising-signage-printing",
+    target: { ar: "شركة دعاية واعلان الرياض", en: "advertising agency in riyadh" },
     pillar: "advertising",
     productCats: ["signage", "outdoor", "print", "services"],
     serviceLinks: [
@@ -318,6 +324,7 @@ export const landings: Landing[] = [
   },
   {
     slug: "awards-ceremony-events",
+    target: { ar: "حفلات تكريم", en: "awards ceremony" },
     pillar: "events",
     productCats: [],
     productSlugs: ["stage-venue-branding", "led-screen-rental", "acrylic-fabrication", "laser-cutting-engraving", "certificates-vouchers-tickets", "invitation-greeting-cards", "backdrop-printing-media-walls", "photo-booth-setup", "entrance-arches-reception-branding", "name-badges-name-tags"],
@@ -385,6 +392,7 @@ export const landings: Landing[] = [
   },
   {
     slug: "gala-dinner-events",
+    target: { ar: "حفل عشاء", en: "gala dinner" },
     pillar: "events",
     productCats: [],
     productSlugs: ["stage-venue-branding", "entrance-arches-reception-branding", "led-screen-rental", "backdrop-printing-media-walls", "photo-booth-setup", "invitation-greeting-cards", "corporate-gifts", "gift-boxes-packaging", "acrylic-fabrication", "projector-av-rental"],
