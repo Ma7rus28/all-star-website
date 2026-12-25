@@ -5,6 +5,26 @@ import type { ProductExtra } from "@/content/product-faqs"
 // Written from what each page in products*.ts already says. Same rules: no prices, no turnaround promises, no client names.
 
 export const buyerExtras: Record<string, Record<Locale, ProductExtra>> = {
+  "founding-day-national-day-gifts": {
+    en: {
+      more: [],
+      faq: [
+        { q: "When should I order Founding Day gifts?", a: "As early as you can. Founding Day is on 22 February and many companies order in the same weeks. Send us the items, the quantity and the date you need them on WhatsApp, and we confirm whether it can be done in time." },
+        { q: "What can go in a Founding Day gift box?", a: "A notebook, a pen, a mug or tumbler, a card and small giveaways are common. Tell us your budget, the number of people and who will receive it, and we suggest a set." },
+        { q: "Can you print the national emblem or an official campaign logo?", a: "Only if you have permission to use it. Otherwise we design with heritage patterns, colours and Arabic lettering, and place your own logo on the pieces." },
+        { q: "Do you make National Day giveaways too?", a: "Yes. We make the same items for National Day on 23 September." },
+      ],
+    },
+    ar: {
+      more: [],
+      faq: [
+        { q: "متى أطلب توزيعات يوم التأسيس؟", a: "في أقرب وقت ممكن. يوم التأسيس في 22 فبراير، وتطلب شركات كثيرة في الأسابيع نفسها. أرسل لنا القطع والكمية والموعد المطلوب على واتساب، ونؤكد لك إمكانية التنفيذ في الموعد." },
+        { q: "ماذا يوضع في علبة هدايا يوم التأسيس؟", a: "غالباً دفتر وقلم وكوب أو كوب حراري وبطاقة وتوزيعات صغيرة. أخبرنا بميزانيتك وعدد الأشخاص ولمن الهدية، ونقترح لك طقماً مناسباً." },
+        { q: "هل تطبعون الشعار الوطني أو شعار حملة رسمية؟", a: "فقط إذا كان لديك إذن باستخدامه. وفي غير ذلك نصمّم بنقوش وألوان تراثية وخطوط عربية، ونضع شعارك على القطع." },
+        { q: "هل تنفّذون توزيعات اليوم الوطني أيضاً؟", a: "نعم. ننفّذ القطع نفسها لليوم الوطني في 23 سبتمبر." },
+      ],
+    },
+  },
   "booklet-catalogue-printing": {
     en: {
       more: [],

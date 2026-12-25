@@ -179,7 +179,7 @@ export const ar: Dict = {
       { label: "أفتتح محلاً", slugs: ["3d-led-letter-signage", "flyers-brochures-printing", "business-cards-stationery-printing", "sticker-label-printing", "polo-shirts-uniforms"] },
       { label: "مطعم أو كافيه", slugs: ["restaurant-menu-printing", "cups-food-packaging", "nfc-qr-menu-cards", "3d-led-letter-signage", "polo-shirts-uniforms"] },
       { label: "فعالية أو معرض", slugs: ["roll-up-pop-up-banner-stands", "backdrop-printing-media-walls", "event-giveaways-lanyards", "promotion-counters-display-cubes", "delegate-press-kits"] },
-      { label: "هدايا للعملاء أو الموظفين", slugs: ["corporate-gifts", "gift-boxes-packaging", "ramadan-eid-giveaway-bags", "calendars", "notebooks-notepads-folders"] },
+      { label: "هدايا للعملاء أو الموظفين", slugs: ["corporate-gifts", "gift-boxes-packaging", "founding-day-national-day-gifts", "ramadan-eid-giveaway-bags", "calendars", "notebooks-notepads-folders"] },
       { label: "تغليف لمنتجي", slugs: ["gift-boxes-packaging", "sticker-label-printing", "danglers-pos-displays", "booklet-catalogue-printing"] },
       { label: "ملابس لفريقي", slugs: ["custom-t-shirt-printing", "polo-shirts-uniforms", "custom-hoodies-sweatshirts-jackets", "custom-branded-safety-sets"] },
     ],

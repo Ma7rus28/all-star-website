@@ -795,7 +795,7 @@ export const products: Product[] = [
     target: { ar: "هدايا دعائية", en: "corporate gifts" },
     cat: "gifts",
     photo: img("gifts.png", true),
-    related: ["ramadan-eid-giveaway-bags"],
+    related: ["founding-day-national-day-gifts", "ramadan-eid-giveaway-bags"],
     en: {
       name: "Corporate gifts",
       card: "Branded corporate gift sets: notebooks, pens, mugs, bottles and boxed sets with your logo.",
@@ -822,7 +822,7 @@ export const products: Product[] = [
     target: { ar: "لانيارد", en: "lanyard" },
     cat: "gifts",
     photo: img("lanyard.jpg"),
-    related: ["ramadan-eid-giveaway-bags"],
+    related: ["founding-day-national-day-gifts", "ramadan-eid-giveaway-bags"],
     en: {
       name: "Event giveaways & lanyards",
       card: "Printed lanyards, ID badges, tote bags, T-shirts and caps for events and exhibitions.",
@@ -928,7 +928,7 @@ export const products: Product[] = [
     target: { ar: "طباعة اكياس", en: "paper bags" },
     cat: "custom",
     photo: img("custom-merch.webp"),
-    related: ["ramadan-eid-giveaway-bags"],
+    related: ["founding-day-national-day-gifts", "ramadan-eid-giveaway-bags"],
     en: {
       name: "Custom bags, caps & mugs",
       card: "Paper bags, tote and travel bags, caps and mugs printed with your logo or artwork.",
@@ -1006,7 +1006,7 @@ export const products: Product[] = [
     slug: "custom-key-tags",
     target: { ar: "ميدالية مفاتيح", en: "keychain" },
     cat: "custom",
-    photo: img("key-tags.webp"),
+    photo: { src: "/images/work/all-star-key-tag.webp" },
     en: {
       name: "Keychains & key tags",
       card: "Printed plastic key tags, loyalty tags and product tags, cut to shape with a punched hole.",

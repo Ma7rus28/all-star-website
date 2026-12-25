@@ -103,7 +103,7 @@ export const industries: Industry[] = [
   {
     slug: "schools-universities",
     target: { ar: "لوحات مدرسية", en: null },
-    products: ["wayfinding-safety-signage", "large-format-banner-printing", "backdrop-printing-media-walls", "stage-venue-branding", "certificates-vouchers-tickets", "polo-shirts-uniforms", "sports-jerseys", "notebooks-notepads-folders", "booklet-catalogue-printing", "name-badges-name-tags", "custom-wallpaper", "roll-up-pop-up-banner-stands"],
+    products: ["wayfinding-safety-signage", "large-format-banner-printing", "backdrop-printing-media-walls", "stage-venue-branding", "certificates-vouchers-tickets", "founding-day-national-day-gifts", "polo-shirts-uniforms", "sports-jerseys", "notebooks-notepads-folders", "booklet-catalogue-printing", "name-badges-name-tags", "custom-wallpaper", "roll-up-pop-up-banner-stands"],
     en: {
       name: "Schools and universities",
       title: "School & University Signage and Printing in Riyadh",

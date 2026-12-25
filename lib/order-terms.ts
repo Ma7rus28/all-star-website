@@ -4,7 +4,7 @@
 const bulk = {
   area: ["large-format-banner-printing", "sticker-label-printing", "die-cut-stickers", "holographic-stickers", "vinyl-lettering-cut-stickers"],
   length: ["3d-led-letter-signage", "light-box-signage", "stainless-steel-signage", "halo-lit-arabic-illuminated-letters", "led-neon-signs"],
-  pieces: ["corporate-gifts", "event-giveaways-lanyards", "custom-key-tags", "name-badges-name-tags", "parking-permits-hang-tags", "usb-mouse-pads-coasters", "ramadan-eid-giveaway-bags"],
+  pieces: ["corporate-gifts", "event-giveaways-lanyards", "custom-key-tags", "name-badges-name-tags", "parking-permits-hang-tags", "usb-mouse-pads-coasters", "founding-day-national-day-gifts", "ramadan-eid-giveaway-bags"],
 }
 
 /** Stickers and banners can be printed the same day, when the job and the day allow it. */
