@@ -57,6 +57,8 @@ const alsoCalled: Record<string, string> = Object.fromEntries(
     "دفتر": "دفاتر",
     "شنط": "اكياس حقائب",
     "بنر": "بنرات",
+    "ستيكر": "ملصقات",
+    "ستيكرات": "ملصقات",
   }).map(([k, v]) => [fold(k).trim(), v])
 )
 

@@ -14,7 +14,7 @@ import { cn } from "@/lib/utils"
 const steps = ["product", "use", "qty", "size", "spec", "when", "summary"] as const
 type Step = (typeof steps)[number]
 
-const blank = { product: "", options: [] as string[], use: "", qty: "", size: "", picks: [] as string[], spec: "", date: "", city: "", name: "", notes: "" }
+const blank = { product: "", options: [] as string[], use: "", qty: "", size: "", picks: [] as string[], spec: "", date: "", urgent: false, city: "", name: "", notes: "" }
 
 const latinDigits = (s: string) => s.replace(/[٠-٩]/g, (d) => String("٠١٢٣٤٥٦٧٨٩".indexOf(d)))
 export const today = () => new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 10)
@@ -106,6 +106,7 @@ export function QuoteSteps({ t, lang, catalogue, product, job }: { t: Dict["help
     { step: "size", label: t.rows.size, value: a.size.trim() },
     { step: "spec", label: t.rows.spec, value: spec },
     { step: "when", label: t.rows.date, value: dateText },
+    ...(a.urgent ? [{ step: "when" as const, label: t.rows.urgent, value: t.yes }] : []),
     { step: "when", label: t.rows.city, value: a.city.trim() },
   ]
   const message = [
@@ -271,6 +272,10 @@ export function QuoteSteps({ t, lang, catalogue, product, job }: { t: Dict["help
                 <div className="grid content-start gap-1.5">
                   {label("qh-city", t.city)}
                   <input id="qh-city" value={a.city} onChange={(e) => set({ city: e.target.value })} maxLength={60} autoComplete="address-level2" className={inputClass} />
+                </div>
+                <div className="sm:col-span-2">
+                  {chip(t.urgent, a.urgent, () => set({ urgent: !a.urgent }))}
+                  {a.urgent && <p className="mt-2 text-sm text-muted-foreground">{t.urgentNote}</p>}
                 </div>
               </div>
             )}

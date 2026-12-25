@@ -1,7 +1,7 @@
 import type { Metadata } from "next"
 import Link from "next/link"
 import { notFound } from "next/navigation"
-import { ArrowRight, Check } from "lucide-react"
+import { ArrowRight, BadgePercent, Check, Zap } from "lucide-react"
 import { getDict } from "@/content"
 import { hubFor } from "@/content/product-hubs"
 import { getProduct, products } from "@/content/products"
@@ -13,6 +13,7 @@ import { RelatedProjects } from "@/components/site/related-projects"
 import { CtaBand } from "@/components/site/sections"
 import { hasLocale, locales } from "@/lib/i18n"
 import { faqJsonLd, pageMeta, siteUrl } from "@/lib/seo"
+import { orderTerms } from "@/lib/order-terms"
 import { isSet, site, waHref } from "@/lib/site"
 import { CallButton, ReplyNote } from "@/components/site/reach"
 
@@ -86,6 +87,7 @@ export default async function ProductPage({ params }: PageProps<"/[lang]/product
 
   const hub = hubFor(slug, lang)
 
+  const terms = orderTerms(slug)
   return (
     <>
       <script
@@ -128,6 +130,22 @@ export default async function ProductPage({ params }: PageProps<"/[lang]/product
               <CallButton t={t.reach} />
             </div>
             <ReplyNote t={t.reach} className="mt-4" />
+            {(terms.bulk || terms.sameDay) && (
+              <ul className="mt-3 grid gap-2 text-sm">
+                {terms.bulk && (
+                  <li className="flex gap-2">
+                    <BadgePercent aria-hidden="true" className="size-5 shrink-0 text-gold" />
+                    {t.catalogue.terms[terms.bulk]}
+                  </li>
+                )}
+                {terms.sameDay && (
+                  <li className="flex gap-2">
+                    <Zap aria-hidden="true" className="size-5 shrink-0 text-gold" />
+                    {t.catalogue.terms.sameDay}
+                  </li>
+                )}
+              </ul>
+            )}
             <Intelligence key={`${lang}-${slug}`} t={t.helper} lang={lang} product={c.name} variant="link" />
           </div>
           <div className="relative aspect-[4/3] overflow-hidden rounded-3xl border border-border bg-muted">

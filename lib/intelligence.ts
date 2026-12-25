@@ -6,12 +6,12 @@ import { fold, rankProducts, words } from "@/lib/suggest"
 // with no AI service: replies are the website's own answers (lib/answers.ts) and the fixed lines in
 // content/en.ts and ar.ts, so it cannot make up a price, a date or a promise.
 
-export type TopicId = "price" | "time" | "outside" | "pay" | "sample" | "wrong" | "reorder" | "cancel" | "reviews" | "privacy"
+export type TopicId = "price" | "time" | "sameDay" | "discount" | "outside" | "pay" | "sample" | "wrong" | "reorder" | "cancel" | "reviews" | "privacy"
 export type Answer = { q: string; a: string; about?: string; href?: string }
 export type AnswerBook = { topics: Record<TopicId, string>; answers: Answer[] }
 
 /** What a message says about a job. Dates are YYYY-MM-DD. */
-export type Job = { qty?: string; size?: string; date?: string; city?: string }
+export type Job = { qty?: string; size?: string; date?: string; city?: string; urgent?: boolean }
 
 export type Lines = Record<
   "hello" | "thanks" | "bot" | "person" | "where" | "hours" | "contact" | "services" | "design" | "understood" | "understoodPick" | "priceFor" | "fixedPrice" | "weMake" | "closest" | "unknown",
@@ -89,6 +89,7 @@ export function readJob(message: string, lang: Locale, today: string): { job: Jo
   // Two quantities belong to two products, so neither is assumed.
   if (job.qty && quantity.test(s)) delete job.qty
 
+  if (has.urgent.test(fold(s))) job.urgent = true
   const city = CITIES.find(([, , re]) => re.test(fold(s).replace(/ لل/g, " ال")))
   if (city) job.city = lang === "ar" ? city[1] : city[0]
   return { job, rest: s }
@@ -102,6 +103,9 @@ const has = {
   person: /\b(human|speak to|talk to|call me|agent|representative|customer service)\b|موظف|اكلم|اتكلم مع|خدمه العملاء|اتصلوا/,
   price: /\b(price|prices|pricing|cost|costs|how much|quote|quotation|quotations|rates?|cheap|budget)\b|سعر|اسعار|بكم|تكلف|تسعير/,
   time: /\b(how long|how fast|how soon|when (will|can|would)|ready|turnaround|urgent|urgently|rush|same day|tomorrow|tonight|deadline|lead time|how many days|express|notice)\b|\b(in|within) \d+ (hours?|days?|weeks?)\b|(خلال|في) (\d+ )?(يوم|ايام|اسبوع|ساع)|يستغرق|كم المده|كم يوم|مستعجل|بكرا|بكره|غدا|متي|عاجل/,
+  urgent: /\b(urgent|urgently|rush|asap|tomorrow|tonight|(need|want|ready|by) .*today)\b|مستعجل|عاجل|ضروري|بكرا|بكره|غدا|(احتاج|ابي|ابغي|اريد).* اليوم/,
+  sameDay: /\bsame day\b|\b(print|ready|need|done|finish\w*|collect)\b.*\btoday\b|نفس اليوم|(طباع|تطبع|جاهز|احتاج|ابي|ابغي|اريد).* اليوم/,
+  discount: /\b(discounts?|bulk|wholesale)\b(?! (coupons?|vouchers?|cards?))|(?<!كوبون |كوبونات |قسايم )(خصم|خصومات|تخفيض)|جمله/,
   deliver: /\b(deliver|delivers|delivery|ship|shipping|outside riyadh|other cities)\b|توصيل|توصلون|شحن|خارج الرياض/,
   pay: /\b(pay|payment|payments|bank|transfer|cash|mada|installments?|deposit)\b|الدفع|ادفع|تحويل|تقسيط|كاش|مدي|عربون/,
   cancel: /\b(cancel|cancellation|refund|refunds|money back|return policy)\b|الغاء|الغي|استرداد|استرجاع/,
@@ -168,7 +172,7 @@ export function reply(brain: Brain, lines: Lines, starters: string[], message: s
   // Several products named equally: the visitor chooses, unless one is already being discussed.
   const tied = top?.titled ? ranked.filter((r) => r.titled >= top.titled) : []
   // "How much is it?" is about the product already being discussed.
-  const product = tied.length > 1 ? tied.find((r) => r.p.href === about?.href)?.p : tied.length ? top.p : about
+  const product = tied.length > 1 ? ranked.find((r) => r.titled > 0 && r.p.href === about?.href)?.p : tied.length ? top.p : about
   const { topics } = brain.book
 
   const nextFor = (p?: SearchEntry, used?: string) => {
@@ -181,7 +185,7 @@ export function reply(brain: Brain, lines: Lines, starters: string[], message: s
   if (has.bot.test(text)) return say("bot", lines.bot, { person: true })
   if (has.person.test(text)) return say("person", lines.person, { person: true })
 
-  const spec = Object.keys(job).filter((k) => k !== "city").length
+  const spec = Object.keys(job).filter((k) => k !== "city" && k !== "urgent").length
   const wantsPrice = has.price.test(text)
 
   // Published prices exist only for the NFC and QR products; they are listed on the product itself.
@@ -191,11 +195,14 @@ export function reply(brain: Brain, lines: Lines, starters: string[], message: s
       about: product, quote: { product, job }, link: { href: product.href, label: product.title }, next: nextFor(product),
     })
   }
+  if (has.discount.test(text)) return say("discount", topics.discount, { about: product, quote: { product, job }, next: nextFor(product) })
   // A job with details in it: say what was understood and carry on with the quote.
   if (spec && (product || wantsPrice || tied.length > 1)) {
     const choices = product ? [] : (tied.length ? tied : ranked).slice(0, 3).map((r) => r.p)
     return say("quotation", choices.length ? lines.understoodPick : lines.understood, { about: product, quote: { product, job }, products: choices, next: [] })
   }
+
+  if (has.sameDay.test(text)) return say("same day", topics.sameDay, { about: product, quote: { product, job }, next: nextFor(product) })
 
   const found = has.asks.test(text) || about ? findAnswer(brain, message, product) : undefined
   const answered = (hit: { answer: Answer }) => {

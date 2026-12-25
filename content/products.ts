@@ -578,6 +578,33 @@ export const products: Product[] = [
       uses: ["أجنحة المعارض الجاهزة", "المؤتمرات ومناطق التسجيل", "عروض التجزئة وأكشاك المولات", "أبهاء المكاتب وأيام التوظيف"],
     },
   },
+  // Added 2026-12-25 at the owner's request. The text describes only what the photo shows: no size or material claims.
+  {
+    slug: "lama-stands",
+    cat: "display",
+    photo: img("lama-stand-mall.webp"),
+    related: ["roll-up-pop-up-banner-stands", "forex-stands", "poster-stands-posters"],
+    en: {
+      name: "Lama stands",
+      card: "Tall curved stands with your print on both sides, for malls, lobbies and exhibitions.",
+      title: "Lama Stand Printing in Riyadh | Curved Display Stands",
+      description: "Lama stands in Riyadh, Saudi Arabia: tall curved display stands printed on both sides with your design for malls, showrooms, exhibitions and lobbies.",
+      h1: "Lama stands printed with your design",
+      intro: "A lama stand is a tall, curved stand that carries your design on both sides and stands on its own. People see it from either direction, so it works well in the middle of a walkway, beside an entrance or next to a product display. We design it, print it and deliver it in Riyadh and across Saudi Arabia.",
+      features: ["Curved shape with a print on each side", "Stands on its own, with no wall or frame needed", "Same design on both sides, or a different one on each", "Design in Arabic, English or both"],
+      uses: ["Malls and shop entrances", "Exhibitions and conferences", "Showrooms and product launches", "Office and hotel lobbies"],
+    },
+    ar: {
+      name: "لاما ستاند",
+      card: "ستاندات طويلة منحنية بطباعة على الوجهين للمولات والمعارض ومداخل المباني.",
+      title: "طباعة لاما ستاند في الرياض | ستاندات عرض منحنية",
+      description: "لاما ستاند في الرياض: ستاندات عرض طويلة منحنية مطبوعة على الوجهين بتصميمك للمولات وصالات العرض والمعارض والفعاليات والأبهاء، مع التوصيل في السعودية.",
+      h1: "لاما ستاند مطبوع بتصميمك",
+      intro: "اللاما ستاند ستاند طويل منحني يحمل تصميمك على الوجهين ويقف بذاته. يراه الناس من الاتجاهين، لذلك يناسب وسط الممرات وجوار المداخل وبجانب عرض المنتجات. نصممه ونطبعه ونوصله في الرياض وأنحاء السعودية.",
+      features: ["شكل منحني بطباعة على كل وجه", "يقف بذاته دون حاجة إلى جدار أو إطار", "تصميم واحد على الوجهين أو تصميم مختلف لكل وجه", "تصميم بالعربية أو الإنجليزية أو باللغتين"],
+      uses: ["المولات ومداخل المحلات", "المعارض والمؤتمرات", "صالات العرض وإطلاق المنتجات", "أبهاء المكاتب والفنادق"],
+    },
+  },
   {
     slug: "forex-stands",
     cat: "display",

@@ -123,6 +123,7 @@ export function IntelligencePanel({
       q.job.qty && [t.rows.qty, Number(q.job.qty).toLocaleString("en-US")],
       q.job.size && [t.rows.size, q.job.size],
       q.job.date && [t.rows.date, new Intl.DateTimeFormat(lang === "ar" ? "ar-SA-u-ca-gregory-nu-latn" : "en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }).format(new Date(`${q.job.date}T00:00:00Z`))],
+      q.job.urgent && [t.rows.urgent, t.yes],
       q.job.city && [t.rows.city, q.job.city],
     ].filter((r): r is [string, string] => !!r)
 

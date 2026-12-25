@@ -8,7 +8,7 @@ import type { Locale } from "@/lib/i18n"
 import type { Answer, AnswerBook, TopicId } from "@/lib/intelligence"
 
 // The home page questions, in their order there. Both languages keep the same order.
-const homeTopics: TopicId[] = ["price", "time", "outside", "pay", "sample", "wrong", "reorder", "cancel", "reviews", "privacy"]
+const homeTopics: TopicId[] = ["price", "time", "outside", "sameDay", "discount", "pay", "sample", "wrong", "reorder", "cancel", "reviews", "privacy"]
 
 /** Every question the website already answers. The assistant only ever replies with these and its own fixed lines. */
 export function buildAnswerBook(lang: Locale): AnswerBook {
