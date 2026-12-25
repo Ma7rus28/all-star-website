@@ -15,8 +15,10 @@ export type LandingCopy = {
   services: string[]
   whyTitle: string
   why: { t: string; d: string }[]
-  /** Comparison table under the services; the first cell links to the product page. */
-  table?: { title: string; head: string[]; rows: { slug: string; cells: string[] }[] }
+  /** Comparison table under the services; the first cell links to the product page, or to `href` (path without the language). `more` adds a last cell with a link. */
+  table?: { title: string; head: string[]; rows: { slug: string; href?: string; cells: string[]; more?: { href: string; text: string } }[] }
+  /** Helps the visitor pick the right kind of supplier; `href` is a path without the language. */
+  choose?: { title: string; intro: string; items: { t: string; d: string; href?: string; link?: string }[] }
   areaTitle: string
   area: string
   faq: { q: string; a: string }[]
@@ -258,6 +260,7 @@ export const landings: Landing[] = [
     pillar: "advertising",
     productCats: ["signage", "outdoor", "print", "services"],
     serviceLinks: [
+      "graphic-design",
       "3d-led-letter-signage",
       "light-box-signage",
       "large-format-banner-printing",
@@ -266,18 +269,20 @@ export const landings: Landing[] = [
       "flags-pole-banners",
       "wayfinding-safety-signage",
       "business-cards-stationery-printing",
+      null,
     ],
     quoteService: "advertising",
     en: {
-      title: "Advertising Agency & Signage Company in Riyadh",
-      description: "Advertising agency and signage company in Riyadh: shop signs, 3D LED letters, light boxes, banners, stickers, vehicle wraps and building wraps, installed.",
-      h1: "Advertising agency, signage and printing in Riyadh",
+      title: "Advertising Agency in Riyadh: Signage, Printing & Exhibitions",
+      description: "Advertising company in Riyadh for branding, shop signs, 3D LED letters, banners, vehicle wraps, printing and exhibition stands, designed and installed.",
+      h1: "Advertising company in Riyadh for branding, signage, printing and exhibitions",
       intro: [
-        "All Star Productions is an advertising agency and signage company in Riyadh. We produce and install the advertising that puts a brand on the city's streets: shop-front signs and 3D LED letters, light boxes, large-format banners, building and hoarding wraps, vehicle wraps and flags.",
+        "All Star Productions is an advertising company in As Salhiyah, Riyadh. We design brand identities, make and install shop signs and 3D LED letters, print banners, stickers and stationery, wrap vehicles and buildings, and build exhibition stands.",
         "Artwork, printing, fabrication and installation are handled by one team, and our installers fit signs and graphics on site across the city.",
       ],
       servicesTitle: "Advertising services in Riyadh",
       services: [
+        "Logos, brand identity and artwork",
         "Shop-front signs and 3D LED letters",
         "Light boxes, hanging signs and LED neon",
         "Large-format banner and backdrop printing",
@@ -286,12 +291,40 @@ export const landings: Landing[] = [
         "Flags, pole banners and National Day branding",
         "Wayfinding and safety signage",
         "Business stationery, stickers and labels",
+        "Exhibition stands, designed and built",
       ],
       whyTitle: "Why work with us",
-      why: whyEn,
+      why: [
+        ...whyEn,
+        { t: `Rated ${reviewStats.rating} on Google`, d: `From ${reviewStats.count} customer reviews (${reviewStats.month.en}). You can read them all on our Google Business Profile.` },
+      ],
+      table: {
+        title: "What each service includes",
+        head: ["Service", "What is included", "Materials and options", "See more"],
+        rows: [
+          { slug: "graphic-design", cells: ["Branding and logo design", "Logo, brand identity and print-ready artwork", "Arabic and English typography"], more: { href: "/products/graphic-design", text: "About our design work" } },
+          { slug: "3d-led-letter-signage", cells: ["Shop signs and 3D letters", "Site survey, fabrication, wiring and installation", "Acrylic, stainless steel or aluminium; front-lit, back-lit or not lit"], more: { href: "/projects#bedowin-storefront-sign", text: "A lit shop sign we made" } },
+          { slug: "large-format-banner-printing", cells: ["Banner printing", "Artwork check, printing, finishing and installation", "Flex, coated, blockout and mesh, in custom sizes"], more: { href: "/products/large-format-banner-printing", text: "Banner options" } },
+          { slug: "sticker-label-printing", cells: ["Stickers and wall graphics", "Printing, cutting to shape and application on site", "Vinyl, frosted film and one-way-vision film"], more: { href: "/projects#contour-wall-graphics", text: "A full wall we covered" } },
+          { slug: "vehicle-wrapping-fleet-branding", cells: ["Vehicle branding", "Design for the vehicle model, printing, lamination and application", "Full wrap, partial wrap or cut lettering"], more: { href: "/projects#joint-clinic-van-branding", text: "A van we branded (video)" } },
+          { slug: "exhibition-stands", href: "/riyadh/exhibition-stand-builders", cells: ["Exhibition stands", "3D visuals, fabrication, graphics, build-up and dismantling", "Custom stands, shell-scheme upgrades and pavilions"], more: { href: "/projects#cat-idea-exhibition-stand", text: "A two-bay stand we built" } },
+        ],
+      },
+      choose: {
+        title: "Which type of advertising company do you need?",
+        intro: "\"Advertising company\" covers very different businesses in Riyadh. Start from what you need made.",
+        items: [
+          { t: "Signs, printing and installation", d: "Choose a company that makes and fits the work itself. This is the core of what we do.", href: "/riyadh/printing-press", link: "What we print" },
+          { t: "A stand at an exhibition", d: "Choose a stand builder who shows you a 3D visual first and stays for build-up and dismantling. We do this too.", href: "/riyadh/exhibition-stand-builders", link: "Exhibition stands" },
+          { t: "A new logo or brand identity", d: "Choose a designer who also thinks about how it will look on a sign, a card and a van. Our designers prepare all of these.", href: "/products/graphic-design", link: "Logo and graphic design" },
+          { t: "TV campaigns and media buying", d: "A full-service media agency is the better fit. We can produce the signs, banners and stands that go with the campaign." },
+        ],
+      },
       areaTitle: "Where we install",
       area: "We survey, deliver and install across Riyadh, from shop fronts on King Fahd Road and Tahlia Street to malls, offices, compounds and construction sites, and ship printed work to other Saudi cities.",
       faq: [
+        { q: "What does an advertising company in Riyadh do?", a: "It depends on the company. Some plan media campaigns; others produce the advertising people see in the street. All Star Productions does the second: design, signs, printing, vehicle and building wraps and exhibition stands, with installation." },
+        { q: "Do you handle branding and exhibitions too?", a: "Yes. We design logos and brand identities, and we design, build, install and dismantle exhibition stands, so your sign, your print and your stand follow one identity." },
         { q: "Are you an advertising agency or a print shop?", a: "Both. As an advertising agency in Riyadh we design the work, and the same team prints, builds and installs it." },
         { q: "Do you install signs, or only make them?", a: "Both. We survey the site, fabricate the sign and install it, including wiring for illuminated signs." },
         { q: "Can you make signs in Arabic and English?", a: "Yes. Signs, letters and graphics can be Arabic, English or bilingual, set in your brand typeface." },
@@ -300,15 +333,16 @@ export const landings: Landing[] = [
       ],
     },
     ar: {
-      title: "شركة دعاية وإعلان ولوحات وطباعة في الرياض",
-      description: "شركة دعاية وإعلان ولوحات وطباعة في الرياض: لوحات محلات وحروف بارزة مضيئة ولايت بوكس وطباعة بنرات وتغليف سيارات وأعلام وتغليف مباني مع الإنتاج والتركيب.",
-      h1: "شركة دعاية وإعلان ولوحات وطباعة في الرياض",
+      title: "شركة دعاية وإعلان في الرياض: لوحات وطباعة ومعارض",
+      description: "شركة دعاية وإعلان في الرياض للهوية البصرية ولوحات المحلات والحروف البارزة والبنرات وتغليف السيارات والمطبوعات وأجنحة المعارض، مع التصميم والتركيب.",
+      h1: "شركة دعاية وإعلان في الرياض للهوية واللوحات والطباعة والمعارض",
       intro: [
-        "أول ستار للإنتاج شركة دعاية وإعلان في الرياض. ننتج ونركّب الإعلانات التي تضع علامتك في شوارع الرياض: لوحات واجهات المحلات والحروف البارزة المضيئة، والصناديق المضيئة، والبنرات بالمقاسات الكبيرة، وتغليف المباني وأسوار المشاريع، وتغليف السيارات، والأعلام.",
+        "أول ستار للإنتاج شركة دعاية وإعلان في حي الصالحية بالرياض. نصمّم الهوية البصرية، ونصنع لوحات المحلات والحروف البارزة المضيئة ونركّبها، ونطبع البنرات والستيكرات ومطبوعات الشركات، ونغلّف السيارات والمباني، وننفّذ أجنحة المعارض.",
         "التصميم والطباعة والتصنيع والتركيب يتولاها فريق واحد، ويركّب فنيّونا اللوحات والملصقات في الموقع في أنحاء المدينة.",
       ],
       servicesTitle: "خدمات الدعاية والإعلان في الرياض",
       services: [
+        "الشعارات والهوية البصرية والتصاميم",
         "لوحات محلات وواجهات وحروف بارزة مضيئة",
         "الصناديق المضيئة واللوحات المعلّقة ونيون LED",
         "طباعة البنرات والخلفيات بالمقاسات الكبيرة",
@@ -317,12 +351,40 @@ export const landings: Landing[] = [
         "الأعلام وبنرات الأعمدة وهوية اليوم الوطني",
         "اللوحات الإرشادية ولوحات السلامة",
         "مطبوعات الشركات والملصقات والليبل",
+        "تصميم أجنحة المعارض وتنفيذها",
       ],
       whyTitle: "لماذا نحن",
-      why: whyAr,
+      why: [
+        ...whyAr,
+        { t: `تقييمنا ${reviewStats.rating} على Google`, d: `بناءً على ${reviewStats.count} تقييماً من العملاء (${reviewStats.month.ar}). يمكنك قراءتها كلها في ملفنا على Google.` },
+      ],
+      table: {
+        title: "ماذا تشمل كل خدمة",
+        head: ["الخدمة", "ماذا تشمل", "الخامات والخيارات", "شاهد المزيد"],
+        rows: [
+          { slug: "graphic-design", cells: ["الهوية وتصميم الشعار", "الشعار والهوية البصرية وملفات جاهزة للطباعة", "خطوط عربية وإنجليزية"], more: { href: "/products/graphic-design", text: "عن أعمال التصميم لدينا" } },
+          { slug: "3d-led-letter-signage", cells: ["لوحات المحلات والحروف البارزة", "معاينة الموقع والتصنيع والتمديد الكهربائي والتركيب", "أكريليك أو ستانلس ستيل أو ألمنيوم، بإضاءة أمامية أو خلفية أو بدون إضاءة"], more: { href: "/projects#bedowin-storefront-sign", text: "لوحة محل مضيئة نفّذناها" } },
+          { slug: "large-format-banner-printing", cells: ["طباعة البنرات", "مراجعة الملف والطباعة والتشطيب والتركيب", "فلكس ومطلي وبلاك آوت ومِش، بمقاسات حسب الطلب"], more: { href: "/products/large-format-banner-printing", text: "خيارات البنرات" } },
+          { slug: "sticker-label-printing", cells: ["الستيكرات وجرافيك الجدران", "الطباعة والقص حسب الشكل والتركيب في الموقع", "فينيل وفيلم مثلّج وفيلم رؤية باتجاه واحد"], more: { href: "/projects#contour-wall-graphics", text: "جدار كامل غطّيناه" } },
+          { slug: "vehicle-wrapping-fleet-branding", cells: ["هوية المركبات", "تصميم يناسب موديل المركبة والطباعة والسلوفان والتركيب", "تغليف كامل أو جزئي أو حروف مقصوصة"], more: { href: "/projects#joint-clinic-van-branding", text: "فان نفّذنا هويته (فيديو)" } },
+          { slug: "exhibition-stands", href: "/riyadh/exhibition-stand-builders", cells: ["أجنحة المعارض", "تصميم ثلاثي الأبعاد وتصنيع وجرافيك وتركيب وفكّ", "أجنحة خاصة وتطوير الأجنحة الجاهزة والأجنحة الوطنية"], more: { href: "/projects#cat-idea-exhibition-stand", text: "جناح من قسمين نفّذناه" } },
+        ],
+      },
+      choose: {
+        title: "أي نوع من شركات الدعاية والإعلان تحتاج؟",
+        intro: "عبارة «شركة دعاية وإعلان» تشمل في الرياض شركات مختلفة جداً. ابدأ بما تريد تنفيذه.",
+        items: [
+          { t: "لوحات وطباعة وتركيب", d: "اختر شركة تصنع العمل وتركّبه بنفسها. هذا أساس عملنا.", href: "/riyadh/printing-press", link: "ماذا نطبع" },
+          { t: "جناح في معرض", d: "اختر منفّذ أجنحة يعرض عليك تصميماً ثلاثي الأبعاد أولاً ويتابع التركيب والفكّ. وهذا من خدماتنا أيضاً.", href: "/riyadh/exhibition-stand-builders", link: "أجنحة المعارض" },
+          { t: "شعار أو هوية جديدة", d: "اختر مصمّماً يفكّر أيضاً في شكل الشعار على اللوحة والكرت والسيارة. مصمّمونا يجهّزون ذلك كله.", href: "/products/graphic-design", link: "تصميم الشعار والجرافيك" },
+          { t: "حملات التلفزيون وشراء المساحات الإعلانية", d: "الأنسب لك وكالة إعلامية متكاملة. ويمكننا إنتاج اللوحات والبنرات والأجنحة المرافقة للحملة." },
+        ],
+      },
       areaTitle: "أين نركّب",
       area: "نعاين ونوصّل ونركّب في أنحاء الرياض، من واجهات المحلات في طريق الملك فهد وشارع التحلية إلى المولات والمكاتب والمجمعات ومواقع الإنشاء، ونشحن المطبوعات إلى مدن المملكة الأخرى.",
       faq: [
+        { q: "ماذا تقدّم شركة الدعاية والإعلان في الرياض؟", a: "يختلف ذلك من شركة إلى أخرى. بعضها يخطّط الحملات الإعلامية، وبعضها ينتج الإعلانات التي يراها الناس في الشارع. أول ستار للإنتاج من النوع الثاني: تصميم ولوحات وطباعة وتغليف سيارات ومبانٍ وأجنحة معارض، مع التركيب." },
+        { q: "هل تنفّذون الهوية البصرية والمعارض أيضاً؟", a: "نعم. نصمّم الشعارات والهويات البصرية، ونصمّم أجنحة المعارض ونصنّعها ونركّبها ونفكّها، فتكون اللوحة والمطبوعات والجناح بهوية واحدة." },
         { q: "هل أنتم شركة دعاية وإعلان أم مطبعة؟", a: "الاثنان معاً. نحن شركة دعاية وإعلان في الرياض نصمّم العمل، والفريق نفسه يطبعه ويصنعه ويركّبه." },
         { q: "هل تركّبون اللوحات أم تصنعونها فقط؟", a: "الاثنان. نعاين الموقع ونصنّع اللوحة ونركّبها، بما في ذلك التمديد الكهربائي للوحات المضيئة." },
         { q: "هل تنفّذون لوحات بالعربية والإنجليزية؟", a: "نعم. اللوحات والحروف والجرافيك بالعربية أو الإنجليزية أو باللغتين، وبخط علامتك." },

@@ -263,10 +263,10 @@ export default async function RiyadhLanding({ params }: PageProps<"/[lang]/riyad
                   </tr>
                 </thead>
                 <tbody>
-                  {c.table.rows.map(({ slug: product, cells: [name, ...rest] }) => (
+                  {c.table.rows.map(({ slug: product, href, more, cells: [name, ...rest] }) => (
                     <tr key={product} className="border-b border-border align-top last:border-b-0">
                       <th scope="row" className="p-4 text-start font-semibold">
-                        <Link href={`/${lang}/products/${product}`} className="underline decoration-gold/50 underline-offset-4 hover:text-gold">
+                        <Link href={`/${lang}${href ?? `/products/${product}`}`} className="underline decoration-gold/50 underline-offset-4 hover:text-gold">
                           {name}
                         </Link>
                       </th>
@@ -275,11 +275,39 @@ export default async function RiyadhLanding({ params }: PageProps<"/[lang]/riyad
                           {cell}
                         </td>
                       ))}
+                      {more && (
+                        <td className="p-4">
+                          <Link href={`/${lang}${more.href}`} className="font-semibold text-gold underline underline-offset-4">
+                            {more.text}
+                          </Link>
+                        </td>
+                      )}
                     </tr>
                   ))}
                 </tbody>
               </table>
             </div>
+          </section>
+        )}
+        {c.choose && (
+          <section aria-labelledby="choose" className="md:col-span-2">
+            <h2 id="choose" className="text-2xl font-extrabold md:text-3xl">
+              {c.choose.title}
+            </h2>
+            <p className="mt-4 max-w-3xl text-lg text-muted-foreground">{c.choose.intro}</p>
+            <ul className="mt-6 grid gap-6 sm:grid-cols-2">
+              {c.choose.items.map((x) => (
+                <li key={x.t} className="rounded-2xl border border-border bg-card p-6">
+                  <h3 className="font-heading text-lg font-bold">{x.t}</h3>
+                  <p className="mt-2 text-muted-foreground">{x.d}</p>
+                  {x.href && x.link && (
+                    <Link href={`/${lang}${x.href}`} className="mt-4 inline-block font-semibold text-gold underline underline-offset-4">
+                      {x.link}
+                    </Link>
+                  )}
+                </li>
+              ))}
+            </ul>
           </section>
         )}
         <section aria-labelledby="area" className="md:col-span-2">
