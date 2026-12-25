@@ -32,6 +32,8 @@ export const indexablePaths = [
   "/projects",
   "/offers",
   "/contact",
+  "/about",
+  "/sitemap",
   ...landings.map((l) => `/riyadh/${l.slug}`),
   ...cities.map((c) => `/${c.slug}`),
   ...industries.map((i) => `/industries/${i.slug}`),
@@ -144,7 +146,7 @@ export const websiteJsonLd = (lang: Locale) => ({
 /** What kind of page this is, plus its path from the home page. `extra` adds the page's own contents. */
 export const pageJsonLd = (
   lang: Locale,
-  type: "ContactPage" | "CollectionPage",
+  type: "ContactPage" | "CollectionPage" | "AboutPage",
   path: string,
   name: string,
   description: string,

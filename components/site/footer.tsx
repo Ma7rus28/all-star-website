@@ -33,7 +33,11 @@ export function Footer({ lang, dict }: { lang: Locale; dict: Dict }) {
             {t.company}
           </h2>
           <ul className="mt-3">
-            {navLinks(lang, dict.nav).map((l) => (
+            {[
+              ...navLinks(lang, dict.nav),
+              { href: `/${lang}/about`, label: t.about },
+              { href: `/${lang}/sitemap`, label: t.sitemap },
+            ].map((l) => (
               <li key={l.href}>
                 <Link href={l.href} className={linkClass}>
                   {l.label}

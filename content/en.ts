@@ -447,6 +447,8 @@ export const en = {
     blurb: "Events, exhibition stands and advertising production in Saudi Arabia.",
     company: "Company",
     legal: "Legal",
+    about: "About us",
+    sitemap: "Sitemap",
     contact: "Contact",
     socials: "Socials",
     privacy: "Privacy Policy",

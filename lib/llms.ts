@@ -55,6 +55,8 @@ const pageLinks = () => `## Main pages
 - [Projects](${url("/projects")}): past work with photos and videos
 - [Offers](${url("/offers")}): current limited offers and featured items, with videos and pictures
 - [Contact and quote request](${url("/contact")})
+- [Company facts](${url("/about")}): what we make, where we work, opening hours, how to order and terms
+- [All pages](${url("/sitemap")})
 
 ## Services in Riyadh
 

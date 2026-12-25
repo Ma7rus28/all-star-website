@@ -45,13 +45,17 @@ export default async function ProductPage({ params }: PageProps<"/[lang]/product
   const c = product[lang]
   const brand = lang === "ar" ? site.nameAr : site.name
   const url = `${siteUrl}/${lang}/products/${slug}`
-  // Hand-picked related products first, then the rest of the same category.
+  // Hand-picked related products first, then the ones after this product in its category, starting again
+  // from the top, so every product gets links and not only the first few of each category.
+  const sameCat = products.filter((p) => p.cat === product.cat)
+  const place = sameCat.indexOf(product)
   const related = [
     ...(product.related ?? []).map(getProduct),
-    ...products.filter((p) => p.cat === product.cat),
+    ...sameCat.slice(place + 1),
+    ...sameCat.slice(0, place),
   ]
     .filter((p, i, all): p is NonNullable<typeof p> => !!p && p.slug !== slug && all.indexOf(p) === i)
-    .slice(0, 3)
+    .slice(0, 6)
   const catLabel = t.catalogue.filters.find((f) => f.id === product.cat)?.label
   // The quote button opens WhatsApp with the product and its page already in the message;
   // the contact form stays the fallback if no WhatsApp number is set.
@@ -315,7 +319,7 @@ export default async function ProductPage({ params }: PageProps<"/[lang]/product
             <h2 id="related" className="text-3xl font-extrabold md:text-4xl">
               {t.catalogue.related}
             </h2>
-            <ul className="mt-8 grid gap-4 sm:grid-cols-3">
+            <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {related.map((p, i) => (
                 <li key={p.slug}>
 <Reveal delay={(i % 3) * 70} className="h-full">
@@ -326,7 +330,7 @@ export default async function ProductPage({ params }: PageProps<"/[lang]/product
                         photo={p.photo}
                         cat={p.cat}
                         alt=""
-                        sizes="(min-width: 640px) 30vw, 92vw"
+                        sizes="(min-width: 1024px) 30vw, (min-width: 640px) 46vw, 92vw"
                         className={
                           p.photo?.zoom
                             ? "scale-[1.45] object-cover"

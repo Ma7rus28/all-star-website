@@ -1,5 +1,6 @@
 import "server-only"
 import { getDict } from "@/content"
+import { about } from "@/content/about"
 import { cities } from "@/content/cities"
 import { industries } from "@/content/industries"
 import { landings } from "@/content/landings"
@@ -30,6 +31,7 @@ export function buildSearchIndex(lang: Locale): SearchEntry[] {
     { kind: "page", title: t.servicesPage.title, snippet: t.servicesPage.sub, terms: t.marquee.join(" "), href: `${base}/services` },
     { kind: "page", title: t.projectsPage.title, snippet: t.projectsPage.sub, terms: "", href: `${base}/projects` },
     { kind: "page", title: t.contact.title, snippet: t.contact.sub, terms: `${t.nav.quote} ${t.nav.contact} WhatsApp`, href: `${base}/contact` },
+    { kind: "page", title: about[lang].h1, snippet: about[lang].description, terms: `${t.footer.about} ${about[lang].facts.map((f) => `${f.k} ${f.v}`).join(" ")}`, href: `${base}/about` },
     { kind: "page", title: t.catalogue.title.replace(/\.$/, ""), snippet: t.catalogue.sub, terms: t.nav.catalogue, href: `${base}#catalogue` },
     { kind: "page", title: t.process.title.replace(/\.$/, ""), snippet: t.process.sub, terms: t.nav.process, href: `${base}#process` },
     { kind: "page", title: t.faq.title.replace(/\.$/, ""), snippet: t.faq.items.map((i) => i.q).join(" · "), terms: t.faq.items.map((i) => i.a).join(" "), href: `${base}#faq` },
