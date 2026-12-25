@@ -1,5 +1,6 @@
 import type { Target } from "@/lib/targets"
 import type { Product } from "./products"
+import { reviewStats } from "./reviews"
 
 // Riyadh landing pages, one per service line, at /{lang}/riyadh/{slug}.
 // Each targets the phrases people type when looking for a supplier in Riyadh.
@@ -14,6 +15,8 @@ export type LandingCopy = {
   services: string[]
   whyTitle: string
   why: { t: string; d: string }[]
+  /** Comparison table under the services; the first cell links to the product page. */
+  table?: { title: string; head: string[]; rows: { slug: string; cells: string[] }[] }
   areaTitle: string
   area: string
   faq: { q: string; a: string }[]
@@ -37,6 +40,8 @@ export type Landing = {
   /** The search this page is written for. No two pages may share one: the build checks. */
   target: Target
   pillar: "events" | "exhibitions" | "advertising"
+  /** Header photo, when the service area's own photo does not fit. */
+  photo?: { src: string; alt: { en: string; ar: string }; contain?: boolean }
   /** Catalogue categories linked from this page. */
   productCats: Product["cat"][]
   /** Product page for each line of `services` (same order, null for none), so the list links to them. */
@@ -323,6 +328,133 @@ export const landings: Landing[] = [
         { q: "هل تنفّذون لوحات بالعربية والإنجليزية؟", a: "نعم. اللوحات والحروف والجرافيك بالعربية أو الإنجليزية أو باللغتين، وبخط علامتك." },
         { q: "هل أحتاج تصريحاً للوحة محل في الرياض؟", a: "اللوحات الخارجية في الرياض تحتاج عادةً إلى موافقة البلدية. نوفّر المخططات والمواصفات التي يحتاجها الطلب؛ أخبرنا بالموقع ونرشدك للخطوة التالية." },
         { q: "كيف أحصل على سعر للوحات أو الطباعة؟", a: "أرسل نموذج عرض السعر مع المقاس والكمية والموقع والتاريخ. تستلم عرض سعر مفصّلاً بالريال مع بيان الضريبة منفصلة." },
+      ],
+    },
+  },
+  {
+    slug: "printing-press",
+    target: { ar: "مطابع الرياض", en: "printing press riyadh" },
+    pillar: "advertising",
+    photo: {
+      src: "/images/work/stationery.webp",
+      alt: {
+        en: "Printed business stationery on a wooden desk: folder, letterhead, business cards, brochure and flyer in one design",
+        ar: "مطبوعات شركات على مكتب خشبي: فولدر وورق رسمي وكروت عمل وبروشور وفلاير بتصميم واحد",
+      },
+    },
+    productCats: ["print"],
+    serviceLinks: [
+      "business-cards-stationery-printing",
+      "flyers-brochures-printing",
+      "booklet-catalogue-printing",
+      "large-format-banner-printing",
+      "sticker-label-printing",
+      "cups-food-packaging",
+      "gift-boxes-packaging",
+      "custom-t-shirt-printing",
+      "corporate-gifts",
+    ],
+    quoteService: "advertising",
+    en: {
+      title: "Printing Company & Printing Press in Riyadh | All Star",
+      description: "Printing company in Riyadh for digital, offset and large-format printing: business cards, flyers, booklets, banners, stickers and packaging, delivered.",
+      h1: "Printing company and press in Riyadh",
+      intro: [
+        "All Star Productions is a printing company in As Salhiyah, Riyadh. We print business cards, flyers, booklets, banners, stickers, packaging and branded gifts for companies, shops, restaurants and events, and deliver across Saudi Arabia.",
+        "Short runs are printed digitally, larger quantities on offset, and banners and wall graphics in large format. If you have no design yet, our designers prepare it in Arabic and English.",
+      ],
+      servicesTitle: "What we print",
+      services: [
+        "Business cards, letterheads and envelopes",
+        "Flyers, brochures and leaflets",
+        "Booklets, catalogues and company profiles",
+        "Large-format banners and mesh",
+        "Stickers, labels and wall graphics",
+        "Cups, food boxes and paper bags",
+        "Gift boxes and product packaging",
+        "T-shirts and uniforms with your logo",
+        "Corporate gifts and bulk giveaways",
+      ],
+      whyTitle: "Why print with us",
+      why: [
+        { t: "One order for everything", d: "Cards, menus, stickers, banners and the shop sign come from one supplier, so the colours and the logo match." },
+        { t: "You approve before we print", d: "You see the artwork first. For clothing, we make a sample piece before a bulk order." },
+        { t: `Rated ${reviewStats.rating} on Google`, d: `From ${reviewStats.count} customer reviews (${reviewStats.month.en}). You can read them all on our Google Business Profile.` },
+      ],
+      table: {
+        title: "Materials and options by product",
+        head: ["Product", "Materials and finishes", "Good to know"],
+        rows: [
+          { slug: "business-cards-stationery-printing", cells: ["Business cards and stationery", "Lamination, spot UV, foil and embossing", "Digital for short runs, offset for volume"] },
+          { slug: "flyers-brochures-printing", cells: ["Flyers and brochures", "A4, A5, A6 or slim DL, in matte or gloss, with a half, tri, Z or gate fold", "Digital for short runs, offset for volume"] },
+          { slug: "booklet-catalogue-printing", cells: ["Booklets and catalogues", "Stapled, glued, wire-O or hardcover binding", "Send the page count with your request"] },
+          { slug: "large-format-banner-printing", cells: ["Banners", "Flex, coated, blockout and mesh, with hems, eyelets or pole pockets", "Quantity discount over 100 m². Same-day printing is sometimes possible, so ask us"] },
+          { slug: "sticker-label-printing", cells: ["Stickers and labels", "Vinyl, die-cut shapes, roll labels, frosted and one-way-vision film", "Quantity discount over 100 m². Same-day printing is sometimes possible, so ask us"] },
+          { slug: "cups-food-packaging", cells: ["Cups and food packaging", "Paper and double-wall cups, burger and cake boxes, takeaway bags", "Printed in your brand colours"] },
+          { slug: "invoice-books-receipts", cells: ["Invoice books and receipts", "Carbonless paper in two, three or four parts", "With numbering and perforation, in Arabic and English"] },
+          { slug: "event-giveaways-lanyards", cells: ["Small giveaways", "Printed with your logo", "Quantity discount over 500 pieces"] },
+        ],
+      },
+      areaTitle: "Delivery in Riyadh and across Saudi Arabia",
+      area: "Visit us on As Sanabel Street in As Salhiyah, Saturday to Thursday, 9:00 to 21:00, or send your order on WhatsApp. We deliver printed work across Riyadh and to every region of Saudi Arabia, and install banners, stickers and wall graphics when you need it.",
+      faq: [
+        { q: "Is All Star Productions a printing press?", a: "Yes. We take general printing press work such as cards, flyers, booklets and invoice books, as well as banners, stickers, packaging and branded gifts. We also make and install signs." },
+        { q: "What is the difference between digital and offset printing?", a: "Digital printing needs no plates, so it suits short runs and urgent changes. Offset uses plates, so it makes more sense for large quantities of the same design. Tell us the quantity and we choose the right method." },
+        { q: "Can you print on the same day in Riyadh?", a: "Stickers and banners can sometimes be printed the same day. It depends on the size of the job and the workload that day. Send your print-ready design on WhatsApp and we tell you." },
+        { q: "What file should I send for printing?", a: "A PDF or AI file at the real size, with fonts outlined. If you only have a logo or an idea, our designers can prepare the artwork." },
+        { q: "Do you give discounts on bulk printing?", a: "Yes. Quantity discounts apply to banners and stickers over 100 m² and to small items such as giveaways over 500 pieces." },
+        { q: "How do I get a printing quote?", a: "Send the product, size, quantity, city and date on WhatsApp or in the quote form. You receive an itemised quote in SAR with VAT shown separately." },
+      ],
+    },
+    ar: {
+      title: "مطابع الرياض: طباعة رقمية وأوفست وبنرات | أول ستار",
+      description: "تبحث في مطابع الرياض؟ أول ستار تطبع الكروت والفلايرات والكتيبات والبنرات والستيكرات والتغليف، طباعة رقمية وأوفست ومقاسات كبيرة، مع التوصيل.",
+      h1: "مطبعة في الرياض للطباعة الرقمية والأوفست",
+      intro: [
+        "أول ستار للإنتاج من مطابع الرياض في حي الصالحية. نطبع كروت العمل والفلايرات والكتيبات والبنرات والستيكرات والتغليف والهدايا الدعائية للشركات والمحلات والمطاعم والفعاليات، ونوصل إلى جميع أنحاء السعودية.",
+        "نطبع الكميات القليلة رقمياً، والكميات الكبيرة بالأوفست، والبنرات وجرافيك الجدران بالمقاسات الكبيرة. وإذا لم يكن لديك تصميم، يجهّزه مصمّمونا بالعربية والإنجليزية.",
+      ],
+      servicesTitle: "ماذا نطبع",
+      services: [
+        "كروت العمل والورق الرسمي والأظرف",
+        "الفلايرات والبروشورات والمطويات",
+        "الكتيبات والكتالوجات وبروفايل الشركات",
+        "البنرات والمِش بالمقاسات الكبيرة",
+        "الستيكرات والليبل وجرافيك الجدران",
+        "الأكواب وعلب الطعام والأكياس الورقية",
+        "علب الهدايا وتغليف المنتجات",
+        "التيشيرتات واليونيفورم بشعارك",
+        "هدايا الشركات والتوزيعات بالكميات",
+      ],
+      whyTitle: "لماذا تطبع معنا",
+      why: [
+        { t: "طلب واحد لكل مطبوعاتك", d: "الكروت والمنيو والستيكرات والبنرات ولوحة المحل من مورد واحد، فتتطابق الألوان والشعار." },
+        { t: "تعتمد التصميم قبل الطباعة", d: "ترى التصميم أولاً. وفي الملابس ننفّذ قطعة عينة قبل طلب الكمية." },
+        { t: `تقييمنا ${reviewStats.rating} على Google`, d: `بناءً على ${reviewStats.count} تقييماً من العملاء (${reviewStats.month.ar}). يمكنك قراءتها كلها في ملفنا على Google.` },
+      ],
+      table: {
+        title: "الخامات والخيارات لكل منتج",
+        head: ["المنتج", "الخامات والتشطيب", "معلومة تهمك"],
+        rows: [
+          { slug: "business-cards-stationery-printing", cells: ["كروت العمل ومطبوعات الشركات", "سلوفان وسبوت يو في وفويل وبروز", "رقمي للكميات القليلة وأوفست للكميات الكبيرة"] },
+          { slug: "flyers-brochures-printing", cells: ["الفلايرات والبروشورات", "مقاسات A4 وA5 وA6 وDL، مطفي أو لامع، وبأكثر من طريقة طي", "رقمي للكميات القليلة وأوفست للكميات الكبيرة"] },
+          { slug: "booklet-catalogue-printing", cells: ["الكتيبات والكتالوجات", "تدبيس أو تغرية أو سلك أو غلاف مقوّى", "أرسل عدد الصفحات مع طلبك"] },
+          { slug: "large-format-banner-printing", cells: ["البنرات", "فلكس ومغطى وبلاك آوت ومِش، مع ثني الأطراف أو الحلقات أو جيوب الأعمدة", "خصم كمية فوق 100 متر مربع. وقد تتوفر الطباعة في اليوم نفسه، فاسألنا"] },
+          { slug: "sticker-label-printing", cells: ["الستيكرات والليبل", "فينيل وقص داي كت وليبل رول وفيلم مثلّج وفيلم رؤية باتجاه واحد", "خصم كمية فوق 100 متر مربع. وقد تتوفر الطباعة في اليوم نفسه، فاسألنا"] },
+          { slug: "cups-food-packaging", cells: ["الأكواب وتغليف الطعام", "أكواب ورقية بطبقة أو طبقتين وعلب برجر وكيك وأكياس سفري", "تُطبع بألوان علامتك"] },
+          { slug: "invoice-books-receipts", cells: ["دفاتر الفواتير والسندات", "ورق مكربن من نسختين أو ثلاث أو أربع", "مع الترقيم والتخريم، بالعربية والإنجليزية"] },
+          { slug: "event-giveaways-lanyards", cells: ["التوزيعات الصغيرة", "مطبوعة بشعارك", "خصم كمية فوق 500 قطعة"] },
+        ],
+      },
+      areaTitle: "التوصيل في الرياض وجميع أنحاء السعودية",
+      area: "زرنا في شارع السنابل بحي الصالحية من السبت إلى الخميس، 9:00 إلى 21:00، أو أرسل طلبك عبر واتساب. نوصل المطبوعات في الرياض وإلى جميع مناطق المملكة، ونركّب البنرات والستيكرات وجرافيك الجدران عند الحاجة.",
+      faq: [
+        { q: "هل أول ستار للإنتاج مطبعة؟", a: "نعم. ننفّذ أعمال المطابع العامة مثل الكروت والفلايرات والكتيبات ودفاتر الفواتير، إضافة إلى البنرات والستيكرات والتغليف والهدايا الدعائية. كما نصنع اللوحات ونركّبها." },
+        { q: "ما الفرق بين الطباعة الرقمية والأوفست؟", a: "الطباعة الرقمية لا تحتاج إلى ألواح طباعة، فتناسب الكميات القليلة والتعديلات العاجلة. أما الأوفست فيستخدم ألواحاً، فيناسب الكميات الكبيرة من التصميم نفسه. أخبرنا بالكمية ونختار لك الطريقة المناسبة." },
+        { q: "هل تطبعون في اليوم نفسه في الرياض؟", a: "يمكن أحياناً طباعة الستيكرات والبنرات في اليوم نفسه، بحسب حجم العمل وضغط الطلبات في ذلك اليوم. أرسل تصميمك الجاهز للطباعة عبر واتساب ونخبرك." },
+        { q: "ما الملف المطلوب للطباعة؟", a: "ملف PDF أو AI بالمقاس الحقيقي مع تحويل الخطوط. وإذا كان لديك شعار أو فكرة فقط، يجهّز مصمّمونا التصميم." },
+        { q: "هل يوجد خصم على طباعة الكميات؟", a: "نعم. يوجد خصم كمية على البنرات والستيكرات فوق 100 متر مربع، وعلى القطع الصغيرة مثل التوزيعات فوق 500 قطعة." },
+        { q: "كيف أحصل على عرض سعر للطباعة؟", a: "أرسل المنتج والمقاس والكمية والمدينة والموعد عبر واتساب أو نموذج عرض السعر. تستلم عرض سعر مفصّلاً بالريال مع بيان الضريبة منفصلة." },
       ],
     },
   },

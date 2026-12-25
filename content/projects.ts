@@ -196,6 +196,7 @@ export const projects: Project[] = [
   {
     slug: "contour-wall-graphics",
     media: { kind: "photo", src: "/images/projects/contour-wall-graphics.jpg", width: 1600, height: 906 },
+    links: ["/riyadh/printing-press"],
     en: {
       title: "Contour line wall graphics",
       summary: "A full-wall graphic for a waiting area: flowing map-style contour lines on black, with bold yellow lines running across the whole wall.",
@@ -297,7 +298,7 @@ export const projects: Project[] = [
       uploaded: "2026-11-12",
       durationSeconds: 53,
     },
-    links: ["/products/vehicle-wrapping-fleet-branding", "/riyadh/advertising-signage-printing", "/industries/hospitals-clinics"],
+    links: ["/products/vehicle-wrapping-fleet-branding", "/riyadh/advertising-signage-printing", "/riyadh/printing-press", "/industries/hospitals-clinics"],
     en: {
       title: "Joint Clinic van branding",
       summary: "Vehicle branding for Joint Clinic on a Hyundai Staria van: a rear-window graphic with the logo, QR code, phone number and social accounts, and vinyl graphics on both sides with the logo, the clinic's services, its phone number and flowing line artwork, applied by our team.",

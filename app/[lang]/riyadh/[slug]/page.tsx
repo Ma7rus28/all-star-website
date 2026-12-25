@@ -37,7 +37,7 @@ export default async function RiyadhLanding({ params }: PageProps<"/[lang]/riyad
   if (!hasLocale(lang) || !landing) notFound()
   const t = getDict(lang)
   const c = landing[lang]
-  const photo = pillarPhotos[landing.pillar]
+  const photo = landing.photo ?? pillarPhotos[landing.pillar]
   // A hand-picked list for pages about one kind of event; otherwise every product in the linked
   // categories, so each product page is linked from a Riyadh page.
   const related = landing.productSlugs
@@ -246,6 +246,42 @@ export default async function RiyadhLanding({ params }: PageProps<"/[lang]/riyad
             ))}
           </ul>
         </section>
+        {c.table && (
+          <section aria-labelledby="options" className="min-w-0 md:col-span-2">
+            <h2 id="options" className="text-2xl font-extrabold md:text-3xl">
+              {c.table.title}
+            </h2>
+            <div role="region" aria-labelledby="options" tabIndex={0} className="mt-6 overflow-x-auto rounded-2xl border border-border bg-card">
+              <table className="w-full min-w-[40rem] text-start">
+                <thead>
+                  <tr className="border-b border-border">
+                    {c.table.head.map((h) => (
+                      <th key={h} scope="col" className="p-4 text-start font-heading font-bold">
+                        {h}
+                      </th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {c.table.rows.map(({ slug: product, cells: [name, ...rest] }) => (
+                    <tr key={product} className="border-b border-border align-top last:border-b-0">
+                      <th scope="row" className="p-4 text-start font-semibold">
+                        <Link href={`/${lang}/products/${product}`} className="underline decoration-gold/50 underline-offset-4 hover:text-gold">
+                          {name}
+                        </Link>
+                      </th>
+                      {rest.map((cell) => (
+                        <td key={cell} className="p-4 text-muted-foreground">
+                          {cell}
+                        </td>
+                      ))}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </section>
+        )}
         <section aria-labelledby="area" className="md:col-span-2">
           <h2 id="area" className="text-2xl font-extrabold md:text-3xl">
             {c.areaTitle}

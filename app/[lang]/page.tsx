@@ -1,6 +1,9 @@
+import Link from "next/link"
 import { notFound } from "next/navigation"
+import { ArrowRight } from "lucide-react"
 import { getDict } from "@/content"
 import { cities } from "@/content/cities"
+import { getLanding } from "@/content/landings"
 import { products, seasonal } from "@/content/products"
 import { BriefBuilder } from "@/components/site/brief-builder"
 import { CityLinks } from "@/components/site/city-links"
@@ -13,6 +16,9 @@ import { CtaBand, Faq, Marquee, Pricing, Process, SectionHead } from "@/componen
 import { WorkRibbon } from "@/components/site/work-ribbon"
 import { hasLocale } from "@/lib/i18n"
 import { faqJsonLd, siteUrl, ldText, websiteJsonLd } from "@/lib/seo"
+
+/** Main service pages, linked under the services tabs. */
+const mainServices = ["printing-press", "advertising-signage-printing", "exhibition-stand-builders", "event-management-company"]
 
 export default async function Home({ params }: PageProps<"/[lang]">) {
   const { lang } = await params
@@ -33,6 +39,19 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
         <div className="wrap">
           <SectionHead eyebrow={t.pillars.eyebrow} title={t.pillars.title} sub={t.pillars.sub} />
           <Pillars t={t.pillars} lang={lang} />
+          <ul className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+            {mainServices.map((slug) => (
+              <li key={slug}>
+                <Link
+                  href={`/${lang}/riyadh/${slug}`}
+                  className="flex h-full min-h-14 items-center justify-between gap-3 rounded-xl border border-border bg-card px-4 py-3 font-semibold hover:border-gold"
+                >
+                  {getLanding(slug)?.[lang].h1}
+                  <ArrowRight aria-hidden="true" className="size-4 shrink-0 text-gold rtl:rotate-180" />
+                </Link>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 

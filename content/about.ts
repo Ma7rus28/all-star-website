@@ -31,7 +31,7 @@ export const about: Record<Locale, Copy> = {
     description:
       "Company facts about All Star Productions in Riyadh: what we make, where we work in Saudi Arabia, opening hours, contact details and how to order.",
     h1: "About All Star Productions",
-    sub: "All Star Productions (أول ستار للإنتاج) is an events, exhibitions and advertising company in Riyadh. We design, print, build and install, and we deliver across Saudi Arabia.",
+    sub: "All Star Productions (أول ستار للإنتاج) is an events, exhibitions and advertising company and a printing company in Riyadh. We design, print, build and install, and we deliver across Saudi Arabia.",
     factsTitle: "Company facts",
     facts: [
       { k: "Name", v: "All Star Productions" },
@@ -91,7 +91,7 @@ export const about: Record<Locale, Copy> = {
     description:
       "معلومات عن شركة أول ستار للإنتاج في الرياض: ماذا ننفّذ، وأين نعمل في السعودية، وأوقات العمل وبيانات التواصل وخطوات الطلب.",
     h1: "عن أول ستار للإنتاج",
-    sub: "أول ستار للإنتاج (All Star Productions) شركة فعاليات ومعارض ودعاية وإعلان في الرياض. نصمّم ونطبع ونصنّع ونركّب، ونوصل إلى جميع أنحاء السعودية.",
+    sub: "أول ستار للإنتاج (All Star Productions) شركة فعاليات ومعارض ودعاية وإعلان ومطبعة في الرياض. نصمّم ونطبع ونصنّع ونركّب، ونوصل إلى جميع أنحاء السعودية.",
     factsTitle: "معلومات الشركة",
     facts: [
       { k: "الاسم", v: "أول ستار للإنتاج" },

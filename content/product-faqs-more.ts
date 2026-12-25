@@ -179,6 +179,7 @@ export const moreExtras: Record<string, Record<Locale, ProductExtra>> = {
       faq: [
         { q: "Do you do large-format banner printing in Riyadh?", a: "Yes. We print large banners in our Riyadh workshop on flex, coated, blockout and mesh materials, and install them across Riyadh and Saudi Arabia." },
         { q: "Which banner material should I use outdoors?", a: "Flex suits most outdoor banners; mesh lets wind through and suits building façades and fences; blockout is printed on both sides without show-through." },
+        { q: "What counts as large-format printing?", a: "Anything too big for a sheet press: banners, mesh for façades, backdrops, wall graphics, window stickers and vehicle graphics. Smaller sheets such as flyers and cards are printed digitally or on offset." },
         { q: "How big can you print?", a: "Very large areas are printed in panels and joined, so there is no practical limit. Send the size of the wall or frame and we confirm the layout." },
       ],
     },
@@ -187,6 +188,7 @@ export const moreExtras: Record<string, Record<Locale, ProductExtra>> = {
       faq: [
         { q: "هل تطبعون بنرات كبيرة الحجم في الرياض؟", a: "نعم. نطبع البنرات الكبيرة في ورشتنا بالرياض على الفلكس والمغطى والبلاك آوت والمش، ونركّبها في الرياض وأنحاء السعودية." },
         { q: "ما خامة البنر المناسبة للخارج؟", a: "الفلكس يناسب أغلب البنرات الخارجية، والمش يمرّر الهواء ويناسب واجهات المباني والأسوار، والبلاك آوت يُطبع على الوجهين دون أن تظهر الطباعة من الخلف." },
+        { q: "ما المقصود بالطباعة بالمقاسات الكبيرة؟", a: "كل ما يتجاوز مقاس أفرخ الطباعة: البنرات ومِش الواجهات والخلفيات وجرافيك الجدران وملصقات النوافذ والسيارات. أما المقاسات الصغيرة مثل الفلايرات والكروت فتُطبع رقمياً أو بالأوفست." },
         { q: "ما أكبر مقاس تطبعونه؟", a: "المساحات الكبيرة جداً تُطبع ألواحاً وتُوصل، فلا يوجد حد عملي. أرسل مقاس الجدار أو الإطار ونؤكد التقسيم." },
       ],
     },
