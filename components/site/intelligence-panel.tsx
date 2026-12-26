@@ -12,7 +12,8 @@ import { loadAnswerBook, loadSearchIndex } from "@/lib/search-client"
 import { isSet, site, waHref } from "@/lib/site"
 import { cn } from "@/lib/utils"
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog"
-import { QuoteSteps, today } from "./quote-steps"
+import { today } from "@/lib/quote-input"
+import { QuoteSteps } from "./quote-steps"
 
 type Turn = { id: number; mine?: string; reply?: Reply }
 type Data = { products: SearchEntry[]; book: AnswerBook }

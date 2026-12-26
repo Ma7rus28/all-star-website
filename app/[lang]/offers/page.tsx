@@ -4,6 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowRight, CalendarClock, MessageCircle } from "lucide-react";
 import { getDict } from "@/content";
+import { giftOrder } from "@/content/gift-order";
 import {
   activeOffers,
   embedUrl,
@@ -106,6 +107,13 @@ export default async function Offers({ params }: PageProps<"/[lang]/offers">) {
       />
       <PageHead title={t.title} sub={t.sub} />
       <div className="wrap py-16 md:py-24">
+        <p className="mb-12 flex flex-wrap items-center gap-x-6 gap-y-4 rounded-3xl border border-gold/40 bg-gold/8 p-6 text-lg font-semibold">
+          {giftOrder[lang].linkLead}
+          <Link href={`/${lang}/gift-order`} className="btn btn-line">
+            {giftOrder[lang].link}
+            <ArrowRight aria-hidden="true" className="size-5 shrink-0 rtl:rotate-180" />
+          </Link>
+        </p>
         {list.length === 0 ? (
           <div className="rounded-3xl border border-gold/40 bg-gold/8 p-6 text-center md:p-10">
             <h2 className="text-3xl font-extrabold md:text-4xl">

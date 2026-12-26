@@ -7,6 +7,7 @@ import type { Dict } from "@/content"
 import type { Locale } from "@/lib/i18n"
 import type { Job } from "@/lib/intelligence"
 import type { SearchEntry } from "@/lib/search"
+import { latinDigits, longDate, today } from "@/lib/quote-input"
 import { isSet, site, waHref } from "@/lib/site"
 import { suggestProducts } from "@/lib/suggest"
 import { cn } from "@/lib/utils"
@@ -15,9 +16,6 @@ const steps = ["product", "use", "qty", "size", "spec", "when", "summary"] as co
 type Step = (typeof steps)[number]
 
 const blank = { product: "", options: [] as string[], use: "", qty: "", size: "", picks: [] as string[], spec: "", date: "", urgent: false, city: "", name: "", notes: "" }
-
-const latinDigits = (s: string) => s.replace(/[٠-٩]/g, (d) => String("٠١٢٣٤٥٦٧٨٩".indexOf(d)))
-export const today = () => new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 10)
 
 /**
  * The guided part of All Star Intelligence: six questions that end in a ready WhatsApp message.
@@ -94,9 +92,7 @@ export function QuoteSteps({ t, lang, catalogue, product, job }: { t: Dict["help
     next()
   }
 
-  const dateText = a.date
-    ? new Intl.DateTimeFormat(lang === "ar" ? "ar-SA-u-ca-gregory-nu-latn" : "en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }).format(new Date(`${a.date}T00:00:00Z`))
-    : ""
+  const dateText = longDate(a.date, lang)
   const spec = [...a.picks, a.spec.trim()].filter(Boolean).join(lang === "ar" ? "، " : ", ")
   const qty = /^\d+$/.test(a.qty) ? Number(a.qty).toLocaleString("en-US") : a.qty.trim()
   const rows: { step: Step; label: string; value: string }[] = [

@@ -4,6 +4,7 @@ import { notFound } from "next/navigation"
 import { ArrowRight, BadgePercent, Check, Zap } from "lucide-react"
 import { getDict } from "@/content"
 import { citiesFor } from "@/content/cities"
+import { giftOrder, inGiftOrder } from "@/content/gift-order"
 import { industries } from "@/content/industries"
 import { hubFor } from "@/content/product-hubs"
 import { getProduct, products } from "@/content/products"
@@ -179,6 +180,14 @@ export default async function ProductPage({ params }: PageProps<"/[lang]/product
                   </li>
                 )}
               </ul>
+            )}
+            {inGiftOrder(slug) && (
+              <p className="mt-4">
+                {giftOrder[lang].linkLead}{" "}
+                <Link href={`/${lang}/gift-order#gift=${slug}`} className="font-semibold text-gold underline underline-offset-4">
+                  {giftOrder[lang].link}
+                </Link>
+              </p>
             )}
             <Intelligence key={`${lang}-${slug}`} t={t.helper} lang={lang} product={c.name} variant="link" />
           </div>
