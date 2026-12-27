@@ -8,8 +8,8 @@
 // en.ts and ar.ts reads these values, so only this object changes when the count changes.
 export const reviewStats = {
   rating: "5.0",
-  count: 32,
-  checked: "2026-12-17",
+  count: 34,
+  checked: "2026-12-27",
   month: { en: "December 2026", ar: "ديسمبر 2026" },
 }
 
