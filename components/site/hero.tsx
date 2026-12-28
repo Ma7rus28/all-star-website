@@ -180,7 +180,7 @@ export function Hero({
           </div>
 
           <Link
-            href={`/${lang}/riyadh/event-management-company#spotlight`}
+            href={`/${lang}/riyadh/event-accreditation#spotlight`}
             className="group block max-w-md overflow-hidden rounded-2xl border border-gold/60 bg-ink/80 shadow-2xl shadow-ink/60 backdrop-blur-sm transition hover:border-gold"
           >
             <video

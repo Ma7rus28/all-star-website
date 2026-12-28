@@ -56,7 +56,7 @@ export default async function Projects({ params }: PageProps<"/[lang]/projects">
       : [],
   )
 
-  const pageLd = pageJsonLd(lang, "CollectionPage", "/projects", t.title, t.metaDescription, {
+  const pageLd = pageJsonLd(lang, "CollectionPage", "/projects", t.title, t.sub, {
     hasPart: projects.map(({ slug, media: m, ...p }) => ({
       "@type": "CreativeWork",
       name: p[lang].title,

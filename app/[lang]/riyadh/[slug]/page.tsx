@@ -57,7 +57,7 @@ export default async function RiyadhLanding({ params }: PageProps<"/[lang]/riyad
       "@context": "https://schema.org",
       "@type": "Service",
       name: c.h1,
-      description: c.description,
+      description: c.intro.join(" "),
       url,
       provider: { "@id": `${siteUrl}/#business` },
       areaServed: { "@type": "City", name: lang === "ar" ? "الرياض" : "Riyadh" },
@@ -173,7 +173,10 @@ export default async function RiyadhLanding({ params }: PageProps<"/[lang]/riyad
                   <LazyVideo src={video.src} poster={video.poster} width={video.width} height={video.height} label={c.spotlight.videoTitle} muted />
                 </div>
                 {c.spotlight.videoTitle && (
-                  <figcaption className="mt-3 text-sm text-muted-foreground">{c.spotlight.videoTitle}</figcaption>
+                  <figcaption className="mt-3 text-sm text-muted-foreground">
+                    <span className="block font-semibold text-foreground">{c.spotlight.videoTitle}</span>
+                    {c.spotlight.videoDescription}
+                  </figcaption>
                 )}
               </figure>
             )}
@@ -196,6 +199,11 @@ export default async function RiyadhLanding({ params }: PageProps<"/[lang]/riyad
                 {c.spotlight.cta}
                 <ArrowRight aria-hidden="true" className="size-5 rtl:rotate-180" />
               </Link>
+              {c.spotlight.more && (
+                <Link href={`/${lang}${c.spotlight.more.href}`} className="font-semibold underline underline-offset-4 hover:text-gold">
+                  {c.spotlight.more.text}
+                </Link>
+              )}
               {spotlightProducts.map((p) => (
                 <Link
                   key={p.slug}

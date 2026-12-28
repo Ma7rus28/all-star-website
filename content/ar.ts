@@ -286,6 +286,7 @@ export const ar: Dict = {
     features: "ما الذي تحصل عليه",
     uses: "أشهر الاستخدامات",
     related: "منتجات ذات صلة",
+    seeAlso: "للفعاليات، شاهد أيضاً:",
     quote: "اطلب عرض سعر",
     quoteFor: "اطلب عرض سعر لـ",
     terms: {

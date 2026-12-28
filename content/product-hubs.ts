@@ -22,6 +22,7 @@ const event = [
   "name-badges-name-tags",
   "photo-booth-setup",
   "projector-av-rental",
+  "speaker-sound-rental",
   "stage-venue-branding",
 ]
 const print = [

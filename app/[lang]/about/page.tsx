@@ -37,7 +37,7 @@ export default async function About({ params }: PageProps<"/[lang]/about">) {
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: ldText(pageJsonLd(lang, "AboutPage", "/about", c.h1, c.description)) }}
+        dangerouslySetInnerHTML={{ __html: ldText(pageJsonLd(lang, "AboutPage", "/about", c.h1, c.sub)) }}
       />
       <PageHead title={c.h1} sub={c.sub} />
       <div className="wrap grid gap-16 py-16 md:gap-24 md:py-24">

@@ -3,6 +3,7 @@ import type { Target } from "@/lib/targets"
 import { extraProducts } from "./products-extra"
 import { nfcProducts } from "./products-nfc"
 import { printProducts } from "./products-print"
+import { serviceProducts } from "./products-services"
 
 // One entry per catalogue product. Each has its own page at /{lang}/products/{slug},
 // written around the phrases Saudi buyers search for. Keep claims factual:
@@ -36,6 +37,8 @@ export type Product = {
   prices?: { sar: number; quantity: number; en: string; ar: string }[]
   /** True for something made and handed over; leave out for a service such as a website. */
   physical?: boolean
+  /** True for something supplied or rented, so the page leaves out the "Made in Riyadh" line. */
+  supplied?: boolean
   /** Slugs shown first under "Related products"; the rest is filled from the same category. */
   related?: string[]
   en: ProductCopy
@@ -910,7 +913,7 @@ export const products: Product[] = [
     target: { ar: "يونيفورم", en: "uniforms riyadh" },
     cat: "custom",
     photo: img("polo-uniforms.webp"),
-    related: ["custom-t-shirt-printing", "custom-hoodies-sweatshirts-jackets", "name-badges-name-tags"],
+    related: ["embroidery", "custom-caps", "custom-t-shirt-printing", "custom-hoodies-sweatshirts-jackets", "name-badges-name-tags"],
     en: {
       name: "Polo shirts & uniforms",
       card: "Polo shirts and staff uniforms embroidered or printed with your logo, in your team's sizes.",
@@ -937,7 +940,7 @@ export const products: Product[] = [
     target: { ar: "طباعة اكياس", en: "paper bags" },
     cat: "custom",
     photo: img("custom-merch.webp"),
-    related: ["founding-day-national-day-gifts", "ramadan-eid-giveaway-bags"],
+    related: ["custom-caps", "custom-mugs", "embroidery", "founding-day-national-day-gifts", "ramadan-eid-giveaway-bags"],
     en: {
       name: "Custom bags, caps & mugs",
       card: "Paper bags, tote and travel bags, caps and mugs printed with your logo or artwork.",
@@ -1065,6 +1068,7 @@ export const products: Product[] = [
     },
   },
   ...printProducts,
+  ...serviceProducts,
   ...extraProducts,
   ...nfcProducts,
 ]

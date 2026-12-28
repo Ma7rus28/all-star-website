@@ -1,3 +1,4 @@
+import { Fragment } from "react"
 import type { Metadata } from "next"
 import Link from "next/link"
 import { notFound } from "next/navigation"
@@ -6,6 +7,7 @@ import { getDict } from "@/content"
 import { citiesFor } from "@/content/cities"
 import { giftOrder, inGiftOrder } from "@/content/gift-order"
 import { industries } from "@/content/industries"
+import { landings } from "@/content/landings"
 import { hubFor } from "@/content/product-hubs"
 import { getProduct, products } from "@/content/products"
 import { productExtras } from "@/content/product-faqs"
@@ -82,7 +84,7 @@ export default async function ProductPage({ params }: PageProps<"/[lang]/product
       "@context": "https://schema.org",
       "@type": "Service",
       name: c.h1,
-      description: c.description,
+      description: c.intro,
       serviceType: c.name,
       url,
       ...(offers && !product.physical && { offers }),
@@ -108,7 +110,7 @@ export default async function ProductPage({ params }: PageProps<"/[lang]/product
             "@context": "https://schema.org",
             "@type": "Product",
             name: c.name,
-            description: c.description,
+            description: c.intro,
             url,
             ...(product.photo && { image: `${siteUrl}${product.photo.src}` }),
             offers,
@@ -120,6 +122,8 @@ export default async function ProductPage({ params }: PageProps<"/[lang]/product
 
   const hub = hubFor(slug, lang)
   const usedBy = industries.filter((i) => i.products.includes(slug))
+  // Event pages that list this product link to it; link back so those pages are easy to reach too.
+  const eventPages = landings.filter((l) => l.productSlugs?.includes(slug))
 
   const terms = orderTerms(slug)
   return (
@@ -262,13 +266,27 @@ export default async function ProductPage({ params }: PageProps<"/[lang]/product
             </Link>
           </section>
         )}
-        <p className="text-lg text-muted-foreground md:col-span-2">{t.catalogue.area}</p>
+        {!product.supplied && <p className="text-lg text-muted-foreground md:col-span-2">{t.catalogue.area}</p>}
         {hub && (
           <p className="text-lg md:col-span-2">
             {hub.lead}{" "}
             <Link href={hub.href} className="font-semibold text-gold underline underline-offset-4">
               {hub.link}
             </Link>
+            .
+          </p>
+        )}
+        {eventPages.length > 0 && (
+          <p className="text-lg md:col-span-2">
+            {t.catalogue.seeAlso}{" "}
+            {eventPages.map((l, i) => (
+              <Fragment key={l.slug}>
+                {i > 0 && (lang === "ar" ? "، " : ", ")}
+                <Link href={`/${lang}/riyadh/${l.slug}`} className="font-semibold text-gold underline underline-offset-4">
+                  {l[lang].h1}
+                </Link>
+              </Fragment>
+            ))}
             .
           </p>
         )}

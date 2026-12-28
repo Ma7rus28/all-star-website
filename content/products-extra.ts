@@ -147,7 +147,7 @@ export const extraProducts: Product[] = [
     target: { ar: "تأجير بروجكتر", en: null },
     photo: { src: "/images/work/projector-av.webp" },
     cat: "display",
-    related: ["led-screen-rental", "stage-venue-branding", "kiosks"],
+    related: ["speaker-sound-rental", "led-screen-rental", "stage-venue-branding", "kiosks"],
     en: {
       name: "Projector & AV rental",
       card: "Projectors and screens, LED TVs on stands, iPads on stands and hologram displays for events.",

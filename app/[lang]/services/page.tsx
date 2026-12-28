@@ -27,7 +27,7 @@ export default async function Services({ params }: PageProps<"/[lang]/services">
   if (!hasLocale(lang)) notFound()
   const t = getDict(lang)
 
-  const jsonLd = pageJsonLd(lang, "CollectionPage", "/services", t.servicesPage.title, t.meta.servicesDescription, {
+  const jsonLd = pageJsonLd(lang, "CollectionPage", "/services", t.servicesPage.title, t.servicesPage.sub, {
     mainEntity: {
       "@type": "ItemList",
       itemListElement: landings.map((l, i) => ({
@@ -38,10 +38,25 @@ export default async function Services({ params }: PageProps<"/[lang]/services">
       })),
     },
   })
+  // One service per section of this page, with the points listed in it.
+  const servicesLd = t.pillars.items.map((item) => ({
+    "@context": "https://schema.org",
+    "@type": "Service",
+    name: item.name,
+    description: item.desc,
+    url: `${siteUrl}/${lang}/services#${item.id}`,
+    provider: { "@id": `${siteUrl}/#business` },
+    areaServed: { "@type": "Country", name: lang === "ar" ? "المملكة العربية السعودية" : "Saudi Arabia" },
+    hasOfferCatalog: {
+      "@type": "OfferCatalog",
+      name: t.servicesPage.includes,
+      itemListElement: item.points.map((name) => ({ "@type": "Offer", itemOffered: { "@type": "Service", name } })),
+    },
+  }))
 
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ldText(jsonLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ldText([...jsonLd, ...servicesLd]) }} />
       <PageHead title={t.servicesPage.title} sub={t.servicesPage.sub} />
       <div className="wrap grid gap-6 py-16 md:py-24">
         {t.pillars.items.map((item, i) => {

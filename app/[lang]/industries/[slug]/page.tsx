@@ -44,7 +44,7 @@ export default async function IndustryPage({ params }: PageProps<"/[lang]/indust
       "@context": "https://schema.org",
       "@type": "Service",
       name: c.h1,
-      description: c.description,
+      description: c.intro.join(" "),
       url,
       provider: { "@id": `${siteUrl}/#business` },
       areaServed: [

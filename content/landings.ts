@@ -31,6 +31,8 @@ export type LandingCopy = {
     cta: string
     /** Pre-filled in the quote form's message. */
     needs: string
+    /** Link to a fuller page about this service; `href` is a path without the language. */
+    more?: { href: string; text: string }
     /** Title and description of the demo video, for its label and Google's video results. */
     videoTitle?: string
     videoDescription?: string
@@ -78,14 +80,6 @@ export const landings: Landing[] = [
     productCats: ["display", "print", "custom", "gifts"],
     quoteService: "event",
     spotlightProducts: ["name-badges-name-tags", "event-giveaways-lanyards"],
-    spotlightVideo: {
-      src: "/videos/event-accreditation-system-riyadh.mp4",
-      poster: "/videos/event-accreditation-system-riyadh.jpg",
-      width: 1600,
-      height: 784,
-      uploaded: "2026-12-17",
-      durationSeconds: 30,
-    },
     en: {
       title: "Event Management Company in Riyadh | All Star Productions",
       description: "Event management company in Riyadh: corporate events, conferences, product launches, gala dinners and National Day activations, with stage, AV and branding.",
@@ -122,8 +116,7 @@ export const landings: Landing[] = [
         ],
         cta: "Get a quote",
         needs: "Event accreditation: badges, QR / barcode check-in and access control",
-        videoTitle: "Event accreditation system for exhibitions and events in Riyadh",
-        videoDescription: "A 30-second look at the All Star Productions accreditation system for exhibitions and events in Riyadh: the live dashboard with check-ins by checkpoint, the attendee list, the badge print station, the badge designer with QR codes and the event setup.",
+        more: { href: "/riyadh/event-accreditation", text: "How event accreditation works, with a demo video" },
       },
       faq: [
         { q: "What kinds of events do you manage in Riyadh?", a: "Corporate conferences and forums, product launches, openings, gala dinners, award ceremonies, mall activations and National Day or Founding Day events, for audiences from a meeting room to a full hall." },
@@ -170,8 +163,7 @@ export const landings: Landing[] = [
         ],
         cta: "اطلب عرض سعر",
         needs: "اعتماد الفعالية: بطاقات، تسجيل حضور بـQR أو باركود، والتحكم في الدخول",
-        videoTitle: "نظام اعتماد المعارض والفعاليات في الرياض",
-        videoDescription: "جولة في 30 ثانية على نظام الاعتماد من أول ستار للإنتاج للمعارض والفعاليات في الرياض: لوحة متابعة مباشرة لتسجيل الدخول حسب نقاط التفتيش، وقائمة الحضور، ومحطة طباعة البطاقات، ومصمم البطاقات برموز QR، وإعداد الفعالية.",
+        more: { href: "/riyadh/event-accreditation", text: "كيف يعمل اعتماد الفعاليات، مع فيديو توضيحي" },
       },
       faq: [
         { q: "ما أنواع الفعاليات التي تنظّمونها في الرياض؟", a: "مؤتمرات ومنتديات الشركات، وحفلات التدشين والافتتاح، وحفلات العشاء وتوزيع الجوائز، والحملات في المولات، وفعاليات اليوم الوطني ويوم التأسيس، من قاعة اجتماعات إلى قاعة كاملة." },
@@ -525,7 +517,7 @@ export const landings: Landing[] = [
     target: { ar: "حفلات تكريم", en: "awards ceremony" },
     pillar: "events",
     productCats: [],
-    productSlugs: ["stage-venue-branding", "led-screen-rental", "acrylic-fabrication", "laser-cutting-engraving", "certificates-vouchers-tickets", "invitation-greeting-cards", "backdrop-printing-media-walls", "photo-booth-setup", "entrance-arches-reception-branding", "name-badges-name-tags"],
+    productSlugs: ["trophies-shields", "stage-venue-branding", "led-screen-rental", "speaker-sound-rental", "acrylic-fabrication", "laser-cutting-engraving", "certificates-vouchers-tickets", "invitation-greeting-cards", "backdrop-printing-media-walls", "photo-booth-setup", "entrance-arches-reception-branding", "name-badges-name-tags"],
     quoteService: "event",
     en: {
       title: "Awards Ceremony & Awards Night Events Company, Riyadh",
@@ -593,7 +585,7 @@ export const landings: Landing[] = [
     target: { ar: "حفل عشاء", en: "gala dinner" },
     pillar: "events",
     productCats: [],
-    productSlugs: ["stage-venue-branding", "entrance-arches-reception-branding", "led-screen-rental", "backdrop-printing-media-walls", "photo-booth-setup", "invitation-greeting-cards", "corporate-gifts", "gift-boxes-packaging", "acrylic-fabrication", "projector-av-rental"],
+    productSlugs: ["stage-venue-branding", "entrance-arches-reception-branding", "led-screen-rental", "backdrop-printing-media-walls", "photo-booth-setup", "invitation-greeting-cards", "corporate-gifts", "gift-boxes-packaging", "acrylic-fabrication", "projector-av-rental", "speaker-sound-rental"],
     quoteService: "event",
     en: {
       title: "Gala Dinner Event Company in Riyadh | All Star Productions",
@@ -653,6 +645,123 @@ export const landings: Landing[] = [
         { q: "هل يمكن الجمع بين حفل العشاء وحفل التكريم؟", a: "نعم. كثير من حفلات العشاء تتضمن تكريماً، فنضيف الدروع والشهادات وإعلان الفائزين على الشاشة إلى الخطة نفسها وعرض السعر نفسه." },
         { q: "كيف أحصل على سعر لحفل عشاء؟", a: "أرسل نموذج عرض السعر مع التاريخ والموقع وعدد الضيوف والبرنامج. تستلم عرض سعر مفصّلاً بالريال مع بيان الضريبة منفصلة." },
         { q: "هل تنظّمون فعاليات الشركات الأخرى أيضاً؟", a: "نعم. نحن شركة تنظيم فعاليات في الرياض للمؤتمرات وحفلات التدشين وحفلات التكريم وفعاليات اليوم الوطني إلى جانب حفلات العشاء." },
+      ],
+    },
+  },
+  {
+    slug: "event-accreditation",
+    // No search volume in Keyword Planner; written for organisers who already know the term.
+    target: { ar: "اعتماد الفعاليات", en: "event accreditation" },
+    pillar: "events",
+    productCats: [],
+    productSlugs: ["name-badges-name-tags", "event-giveaways-lanyards", "wayfinding-safety-signage", "entrance-arches-reception-branding", "delegate-press-kits", "projector-av-rental"],
+    quoteService: "event",
+    spotlightVideo: {
+      src: "/videos/event-accreditation-system-riyadh.mp4",
+      poster: "/videos/event-accreditation-system-riyadh.jpg",
+      width: 1600,
+      height: 784,
+      uploaded: "2026-12-17",
+      durationSeconds: 30,
+    },
+    en: {
+      title: "Event Accreditation & QR Check-In in Riyadh | All Star",
+      description: "Event accreditation in Riyadh: printed badges with QR codes, on-site badge printing, check-in desks and access control by zone for exhibitions and conferences.",
+      h1: "Event accreditation in Riyadh: badges and QR codes",
+      intro: [
+        "Accreditation answers two questions at every door: who is this person, and may they come in here? We set up the system, print the badges and staff the desks for exhibitions, conferences and private events in Riyadh.",
+        "Every guest gets a badge with their own QR code or barcode. Scanning it at the entrance checks them in, and scanning it at a zone shows whether their badge category is allowed inside.",
+      ],
+      servicesTitle: "What event accreditation includes",
+      services: [
+        "Event set-up: dates, zones, checkpoints and badge categories",
+        "Badge design in your event branding",
+        "A QR code or barcode for each guest",
+        "Badge printing before the event and at the venue",
+        "Lanyards and badge holders",
+        "Registration and check-in desks with staff",
+        "Scanning at the entrances and at restricted zones",
+        "A live dashboard of check-ins and a record of who attended",
+      ],
+      whyTitle: "Why organisers use one team for it",
+      why: [
+        { t: "Badges and system together", d: "The people who print the badges also run the scanning, so a code that does not scan is ours to fix, not a debate between two suppliers." },
+        { t: "The rest of the entrance too", d: "Entrance arches, direction signs, counters and lanyards can come from the same team and the same quote." },
+        { t: "Arabic and English", d: "Names and categories on badges, and the staff at the desks, in both languages." },
+      ],
+      areaTitle: "Where we work",
+      area: "We run accreditation at exhibition halls, hotels, conference centres and outdoor venues in Riyadh, and travel to other Saudi cities on request.",
+      spotlight: {
+        eyebrow: "See the system",
+        title: "From the guest list to the last scan",
+        intro: "The video shows the system itself. This is the order things happen in for your event.",
+        points: [
+          { t: "1. You send the guest list", d: "Names, companies and categories in one file. We agree which category may enter which zone." },
+          { t: "2. We design and print the badges", d: "You approve the layout, then each badge is printed with its own code. Late names are printed at the venue." },
+          { t: "3. Guests check in by scanning", d: "The desk scans the badge instead of searching a list, and the check-in is recorded." },
+          { t: "4. You see the numbers", d: "The dashboard shows check-ins by checkpoint during the event, and the record stays with you afterwards." },
+        ],
+        cta: "Get a quote",
+        needs: "Event accreditation: badges, QR / barcode check-in and access control",
+        videoTitle: "Event accreditation system for exhibitions and events in Riyadh",
+        videoDescription: "A 30-second look at the All Star Productions accreditation system for exhibitions and events in Riyadh: the live dashboard with check-ins by checkpoint, the attendee list, the badge print station, the badge designer with QR codes and the event setup.",
+      },
+      faq: [
+        { q: "What is event accreditation?", a: "It is the process of approving who may attend an event, giving each person a badge, and checking that badge at the doors. It usually covers guests, speakers, media, exhibitors, contractors and staff, each with different access." },
+        { q: "Can badges be printed at the venue?", a: "Yes. We can set up a badge print station at the registration desk for late registrations, name changes and lost badges." },
+        { q: "How do you keep visitors out of VIP or backstage areas?", a: "Each badge category is linked to the zones it may enter. Staff scan the badge at the zone entrance, and the scan shows whether that category is allowed." },
+        { q: "What do you need from us to start?", a: "The event date and venue, the expected number of guests, the badge categories, the zones and your logo or event artwork. The guest list can follow later." },
+        { q: "Can we order the badges only, without the system?", a: "Yes. We also print badges and lanyards on their own. See the name badges and lanyards pages below." },
+      ],
+    },
+    ar: {
+      title: "اعتماد الفعاليات وتسجيل الحضور بـQR في الرياض",
+      description: "اعتماد الفعاليات في الرياض: بطاقات مطبوعة برموز QR وطباعة في الموقع ومكاتب تسجيل حضور والتحكم في الدخول حسب المنطقة للمعارض والمؤتمرات في السعودية.",
+      h1: "اعتماد الفعاليات في الرياض: بطاقات ورموز QR",
+      intro: [
+        "يجيب الاعتماد عن سؤالين عند كل باب: من هذا الشخص، وهل يُسمح له بالدخول هنا؟ نجهّز النظام ونطبع البطاقات ونوفّر فريق مكاتب التسجيل للمعارض والمؤتمرات والفعاليات الخاصة في الرياض.",
+        "يحصل كل ضيف على بطاقة تحمل رمز QR أو باركود خاصاً به. مسحها عند المدخل يسجّل حضوره، ومسحها عند أي منطقة يوضح إن كانت فئة بطاقته مسموحاً لها بالدخول.",
+      ],
+      servicesTitle: "ماذا يشمل اعتماد الفعاليات",
+      services: [
+        "إعداد الفعالية: التواريخ والمناطق ونقاط التفتيش وفئات البطاقات",
+        "تصميم البطاقة بهوية فعاليتك",
+        "رمز QR أو باركود لكل ضيف",
+        "طباعة البطاقات قبل الفعالية وفي الموقع",
+        "أشرطة وحوامل البطاقات",
+        "مكاتب تسجيل وحضور مع فريق العمل",
+        "المسح عند المداخل والمناطق المقيّدة",
+        "لوحة متابعة مباشرة لتسجيل الدخول وسجلّ بمن حضر",
+      ],
+      whyTitle: "لماذا يختار المنظّمون فريقاً واحداً",
+      why: [
+        { t: "البطاقات والنظام معاً", d: "من يطبع البطاقات هو من يدير المسح، فإن لم يُقرأ رمز فإصلاحه علينا، لا نقاش بين مورّدين." },
+        { t: "وبقية المدخل أيضاً", d: "أقواس المداخل ولوحات الإرشاد والكاونترات والأشرطة يمكن أن تأتي من الفريق نفسه وفي العرض نفسه." },
+        { t: "بالعربية والإنجليزية", d: "الأسماء والفئات على البطاقات وفريق مكاتب التسجيل باللغتين." },
+      ],
+      areaTitle: "أين نعمل",
+      area: "ندير الاعتماد في قاعات المعارض والفنادق ومراكز المؤتمرات والمواقع الخارجية في الرياض، وننتقل إلى مدن المملكة الأخرى عند الطلب.",
+      spotlight: {
+        eyebrow: "شاهد النظام",
+        title: "من قائمة الضيوف إلى آخر مسح",
+        intro: "يعرض الفيديو النظام نفسه، وهذا ترتيب الخطوات في فعاليتك.",
+        points: [
+          { t: "1. ترسل قائمة الضيوف", d: "الأسماء والشركات والفئات في ملف واحد، ونتفق على المناطق المسموحة لكل فئة." },
+          { t: "2. نصمّم البطاقات ونطبعها", d: "تعتمد التصميم، ثم تُطبع كل بطاقة برمزها الخاص. والأسماء المتأخرة تُطبع في الموقع." },
+          { t: "3. يسجّل الضيوف حضورهم بالمسح", d: "يمسح المكتب البطاقة بدل البحث في قائمة، ويُحفظ تسجيل الحضور." },
+          { t: "4. ترى الأرقام", d: "تعرض لوحة المتابعة تسجيل الدخول حسب نقطة التفتيش أثناء الفعالية، ويبقى السجلّ معك بعدها." },
+        ],
+        cta: "اطلب عرض سعر",
+        needs: "اعتماد الفعالية: بطاقات، تسجيل حضور بـQR أو باركود، والتحكم في الدخول",
+        videoTitle: "نظام اعتماد المعارض والفعاليات في الرياض",
+        videoDescription: "جولة في 30 ثانية على نظام الاعتماد من أول ستار للإنتاج للمعارض والفعاليات في الرياض: لوحة متابعة مباشرة لتسجيل الدخول حسب نقاط التفتيش، وقائمة الحضور، ومحطة طباعة البطاقات، ومصمم البطاقات برموز QR، وإعداد الفعالية.",
+      },
+      faq: [
+        { q: "ما هو اعتماد الفعاليات؟", a: "هو الموافقة على من يحضر الفعالية ومنح كل شخص بطاقة ثم التحقق منها عند الأبواب. ويشمل عادةً الضيوف والمتحدثين والإعلام والعارضين والمقاولين والفريق، ولكل فئة صلاحية دخول مختلفة." },
+        { q: "هل يمكن طباعة البطاقات في الموقع؟", a: "نعم. يمكننا تجهيز محطة طباعة عند مكتب التسجيل للتسجيل المتأخر وتعديل الأسماء والبطاقات المفقودة." },
+        { q: "كيف تمنعون الزوار من دخول مناطق كبار الشخصيات أو الكواليس؟", a: "ترتبط كل فئة بطاقة بالمناطق المسموحة لها. يمسح الفريق البطاقة عند مدخل المنطقة فيظهر إن كانت الفئة مسموحاً لها." },
+        { q: "ماذا تحتاجون منا للبدء؟", a: "تاريخ الفعالية وموقعها والعدد المتوقع وفئات البطاقات والمناطق وشعارك أو تصاميم الفعالية. ويمكن إرسال قائمة الضيوف لاحقاً." },
+        { q: "هل يمكن طلب البطاقات فقط بدون النظام؟", a: "نعم. نطبع البطاقات والأشرطة وحدها أيضاً. شاهد صفحتي بطاقات الأسماء والأشرطة أدناه." },
       ],
     },
   },

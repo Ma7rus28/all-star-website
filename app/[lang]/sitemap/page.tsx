@@ -64,7 +64,7 @@ export default async function SitemapPage({ params }: PageProps<"/[lang]/sitemap
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: ldText(pageJsonLd(lang, "CollectionPage", "/sitemap", c.h1, c.description)) }}
+        dangerouslySetInnerHTML={{ __html: ldText(pageJsonLd(lang, "CollectionPage", "/sitemap", c.h1, c.sub)) }}
       />
       <PageHead title={c.h1} sub={c.sub} />
       <div className="wrap gap-10 py-16 sm:columns-2 md:py-24 lg:columns-3">

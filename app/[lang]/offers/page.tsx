@@ -95,7 +95,7 @@ export default async function Offers({ params }: PageProps<"/[lang]/offers">) {
         ]
       : [],
   );
-  const pageLd = pageJsonLd(lang, "CollectionPage", "/offers", t.title, t.metaDescription);
+  const pageLd = pageJsonLd(lang, "CollectionPage", "/offers", t.title, t.sub);
 
   return (
     <>

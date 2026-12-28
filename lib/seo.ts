@@ -23,7 +23,7 @@ export const siteUrl = (
 ).replace(/\/$/, "")
 
 /** Date of the last content change on the site (not the legal pages). Update it with each content release; the sitemap shows it to search engines. */
-export const contentUpdated = "2026-12-26"
+export const contentUpdated = "2026-12-28"
 
 /** Every indexable page, without the language prefix. */
 export const indexablePaths = [
@@ -78,8 +78,9 @@ export function pageMeta(lang: Locale, path: string, title: string, description:
   }
 }
 
-/** Structured data that tells Google who the business is, where it is and what it offers. */
-export function businessJsonLd(lang: Locale, description: string, services: string[]) {
+/** Structured data that tells Google who the business is and where it is. On every page, so it holds only facts true of the
+ *  whole site; `description` is the sentence in the footer. The services are listed on the services page, where they are shown. */
+export function businessJsonLd(lang: Locale, description: string) {
   return {
     "@context": "https://schema.org",
     "@type": ["LocalBusiness", "ProfessionalService"],
@@ -123,10 +124,6 @@ export function businessJsonLd(lang: Locale, description: string, services: stri
     hasMap: site.mapsUrl,
     sameAs: [site.googleProfile, site.mapsUrl, site.linkedin, site.instagram, site.threads, site.tiktok, site.x, site.youtube, `https://wa.me/${site.whatsapp.replace(/\D/g, "")}`],
     knowsLanguage: ["en", "ar"],
-    makesOffer: services.map((name) => ({
-      "@type": "Offer",
-      itemOffered: { "@type": "Service", name },
-    })),
   }
 }
 
@@ -144,7 +141,8 @@ export const websiteJsonLd = (lang: Locale) => ({
   publisher: { "@id": `${siteUrl}/#business` },
 })
 
-/** What kind of page this is, plus its path from the home page. `extra` adds the page's own contents. */
+/** What kind of page this is, plus its path from the home page. `description` must be text shown on the page
+ *  (seo/check_schema.py checks this). `extra` adds the page's own contents. */
 export const pageJsonLd = (
   lang: Locale,
   type: "ContactPage" | "CollectionPage" | "AboutPage",
@@ -163,7 +161,6 @@ export const pageJsonLd = (
       name,
       description,
       inLanguage: lang,
-      dateModified: contentUpdated,
       about: { "@id": `${siteUrl}/#business` },
       ...extra,
     },

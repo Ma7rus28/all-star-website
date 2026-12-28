@@ -23,7 +23,7 @@ export default async function GiftOrderPage({ params }: PageProps<"/[lang]/gift-
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: ldText(pageJsonLd(lang, "CollectionPage", "/gift-order", c.h1, c.description)) }}
+        dangerouslySetInnerHTML={{ __html: ldText(pageJsonLd(lang, "CollectionPage", "/gift-order", c.h1, c.sub)) }}
       />
       <PageHead title={c.h1} sub={c.sub} />
       <div className="wrap py-16 md:py-24">

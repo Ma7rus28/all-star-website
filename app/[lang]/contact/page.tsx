@@ -38,7 +38,7 @@ export default async function Contact({ params }: PageProps<"/[lang]/contact">) 
     { label: t.hours, value: lang === "ar" ? site.hoursAr : site.hours },
   ]
 
-  const jsonLd = pageJsonLd(lang, "ContactPage", "/contact", t.title, dict.meta.contactDescription)
+  const jsonLd = pageJsonLd(lang, "ContactPage", "/contact", t.title, t.sub)
 
   return (
     <>

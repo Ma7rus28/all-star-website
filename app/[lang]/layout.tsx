@@ -67,7 +67,7 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
           type="application/ld+json"
           dangerouslySetInnerHTML={{
             __html: JSON.stringify(
-              businessJsonLd(lang, dict.meta.description, dict.pillars.items.flatMap((i) => i.points))
+              businessJsonLd(lang, dict.footer.blurb)
             ).replace(/</g, "\\u003c"),
           }}
         />

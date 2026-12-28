@@ -21,6 +21,10 @@ const nextConfig: NextConfig = {
   // The card payment page was removed; send old links and bookmarks to the quote page.
   async redirects() {
     return [
+      // These folders have no page of their own.
+      { source: "/:lang(en|ar)/products", destination: "/:lang#catalogue", permanent: true },
+      { source: "/:lang(en|ar)/riyadh", destination: "/:lang/services", permanent: true },
+      { source: "/:lang(en|ar)/industries", destination: "/:lang/services", permanent: true },
       { source: "/:lang(en|ar)/pay/:path*", destination: "/:lang/contact", permanent: true },
       { source: "/:lang(en|ar)/pay", destination: "/:lang/contact", permanent: true },
     ]

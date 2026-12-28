@@ -284,6 +284,7 @@ export const en = {
     features: "What you get",
     uses: "Popular uses",
     related: "Related products",
+    seeAlso: "For events, see also:",
     quote: "Get a quote",
     quoteFor: "Get a quote for",
     terms: {
