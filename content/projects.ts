@@ -39,6 +39,29 @@ export type Project = {
 
 export const projects: Project[] = [
   {
+    slug: "acrylic-x-trophies",
+    media: {
+      kind: "video",
+      src: "/videos/acrylic-x-trophies.mp4",
+      poster: "/images/projects/acrylic-x-trophies.jpg",
+      width: 720,
+      height: 1280,
+      uploaded: "2026-12-28",
+      durationSeconds: 28,
+    },
+    links: ["/products/trophies-shields", "/products/acrylic-fabrication", "/products/laser-cutting-engraving"],
+    en: {
+      title: "Acrylic X trophies for event speakers",
+      summary: "Trophies made in our workshop for the speakers at an event: thick clear acrylic laser cut into an X, printed in red, then mounted on a black base with a silver plate that carries each speaker's name.",
+      scope: ["Laser cutting of clear acrylic", "Red printing on each piece", "Black bases", "Name plates, a different name on each trophy"],
+    },
+    ar: {
+      title: "دروع أكريليك بشكل X لمتحدثي فعالية",
+      summary: "دروع صنعناها في ورشتنا لمتحدثي إحدى الفعاليات: أكريليك شفاف سميك مقصوص بالليزر على شكل حرف X، مطبوع بالأحمر، ومثبّت على قاعدة سوداء عليها لوحة فضية باسم كل متحدث.",
+      scope: ["قص الأكريليك الشفاف بالليزر", "طباعة حمراء على كل قطعة", "قواعد سوداء", "لوحات أسماء، باسم مختلف على كل درع"],
+    },
+  },
+  {
     slug: "riyadh-season-concert",
     media: {
       kind: "video",
