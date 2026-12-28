@@ -32,6 +32,7 @@ export const indexablePaths = [
   "/projects",
   "/offers",
   "/gift-order",
+  "/print-quote",
   "/contact",
   "/about",
   "/sitemap",
@@ -145,7 +146,7 @@ export const websiteJsonLd = (lang: Locale) => ({
  *  (seo/check_schema.py checks this). `extra` adds the page's own contents. */
 export const pageJsonLd = (
   lang: Locale,
-  type: "ContactPage" | "CollectionPage" | "AboutPage",
+  type: "ContactPage" | "CollectionPage" | "AboutPage" | "WebPage",
   path: string,
   name: string,
   description: string,

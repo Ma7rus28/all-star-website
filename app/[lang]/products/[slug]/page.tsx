@@ -6,6 +6,7 @@ import { ArrowRight, BadgePercent, Check, Zap } from "lucide-react"
 import { getDict } from "@/content"
 import { citiesFor } from "@/content/cities"
 import { giftOrder, inGiftOrder } from "@/content/gift-order"
+import { printQuote, printQuoteFor } from "@/content/print-quote"
 import { industries } from "@/content/industries"
 import { landings } from "@/content/landings"
 import { hubFor } from "@/content/product-hubs"
@@ -190,6 +191,14 @@ export default async function ProductPage({ params }: PageProps<"/[lang]/product
                 {giftOrder[lang].linkLead}{" "}
                 <Link href={`/${lang}/gift-order#gift=${slug}`} className="font-semibold text-gold underline underline-offset-4">
                   {giftOrder[lang].link}
+                </Link>
+              </p>
+            )}
+            {printQuoteFor[slug] && (
+              <p className="mt-4">
+                {printQuote[lang].linkLead}{" "}
+                <Link href={`/${lang}/print-quote#product=${printQuoteFor[slug]}`} className="font-semibold text-gold underline underline-offset-4">
+                  {printQuote[lang].link}
                 </Link>
               </p>
             )}

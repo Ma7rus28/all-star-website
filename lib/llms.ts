@@ -55,6 +55,7 @@ const pageLinks = () => `## Main pages
 - [Projects](${url("/projects")}): past work with photos and videos
 - [Offers](${url("/offers")}): current limited offers and featured items, with videos and pictures
 - [Gift order](${url("/gift-order")}): pick branded gifts, set quantities and send the list on WhatsApp for a quote
+- [Print quote request](${url("/print-quote")}): six questions about a print job, sent as one WhatsApp message
 - [Contact and quote request](${url("/contact")})
 - [Company facts](${url("/about")}): what we make, where we work, opening hours, how to order and terms
 - [All pages](${url("/sitemap")})

@@ -5,6 +5,7 @@ import { getDict } from "@/content"
 import { about, sitemapPage } from "@/content/about"
 import { cities } from "@/content/cities"
 import { giftOrder } from "@/content/gift-order"
+import { printQuote } from "@/content/print-quote"
 import { industries } from "@/content/industries"
 import { landings } from "@/content/landings"
 import { products } from "@/content/products"
@@ -35,6 +36,7 @@ export default async function SitemapPage({ params }: PageProps<"/[lang]/sitemap
         { path: "/projects", label: t.nav.projects },
         { path: "/offers", label: t.nav.offers },
         { path: "/gift-order", label: giftOrder[lang].h1 },
+        { path: "/print-quote", label: printQuote[lang].link },
         { path: "/contact", label: t.nav.contact },
         { path: "/about", label: about[lang].h1 },
       ],
