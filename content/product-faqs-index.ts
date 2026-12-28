@@ -17,6 +17,7 @@ export const indexExtras: Record<string, Record<Locale, ProductExtra>> = {
       ],
       faq: [
         { q: "Do you print Ramadan giveaway bags in Riyadh?", a: "Yes. We print paper giveaway bags for Ramadan and Eid in Riyadh with your logo, family name or own design, and deliver across Saudi Arabia." },
+        { q: "Do you make Eid giveaways for children?", a: "Yes. We print Eid giveaway bags and boxes for children with a cheerful design, the family name or the children's names, plus matching stickers and cards. Tell us what goes inside, such as sweets or a small toy, and how many you need, and we suggest a size that fits." },
         { q: "Bags or boxes: which is better for giveaways?", a: "Bags suit light items and large numbers because they are quick to fill and hand out. Boxes suit perfume, chocolate and fragile items, and gifts for clients." },
         { q: "What is the last day to order Ramadan and Eid gifts?", a: "For Ramadan 2027, the last day to order is 1 February, about one week before Ramadan. For Eid al-Fitr 2027, it is 2 March, about one week before Eid. Order earlier if you can, especially for large quantities, as the weeks before Ramadan and Eid are the busiest. For Ramadan or Eid orders, send us the quantity, the size and the date you need them, and we confirm the timing with your quote." },
         { q: "Can you pack the giveaways for us?", a: "Yes. Tell us what goes into each bag or box and how many you need, and we add the packing to your quote as its own line." },
@@ -30,6 +31,7 @@ export const indexExtras: Record<string, Record<Locale, ProductExtra>> = {
       ],
       faq: [
         { q: "هل تطبعون أكياس توزيعات رمضان في الرياض؟", a: "نعم. نطبع أكياس توزيعات رمضان والعيد الورقية في الرياض بشعارك أو اسم العائلة أو تصميمك الخاص، ونوصلها إلى أنحاء السعودية." },
+        { q: "هل تجهزون توزيعات العيد للأطفال؟", a: "نعم. نطبع أكياس وبوكسات توزيعات العيد للأطفال بتصميم مبهج أو باسم العائلة أو أسماء الأطفال، مع ستيكرات وبطاقات مطابقة. أخبرنا بما ستضعه في الداخل، مثل الحلويات أو لعبة صغيرة، وبالعدد المطلوب، ونقترح عليك المقاس المناسب." },
         { q: "أيهما أفضل للتوزيعات: الأكياس أم البوكسات؟", a: "الأكياس تناسب القطع الخفيفة والأعداد الكبيرة لأنها سريعة التعبئة والتوزيع. والبوكسات تناسب العطور والشوكولاتة والقطع القابلة للكسر وهدايا العملاء." },
         { q: "ما آخر موعد لطلب توزيعات رمضان والعيد؟", a: "آخر موعد لطلبات رمضان 2027 هو 1 فبراير، أي قبل رمضان بنحو أسبوع. ولطلبات عيد الفطر 2027 هو 2 مارس، أي قبل العيد بنحو أسبوع. ويُفضّل الطلب قبل ذلك، خصوصاً للكميات الكبيرة، فالأسابيع التي تسبق رمضان والعيد هي الأكثر ازدحاماً. لطلبات رمضان أو العيد، أرسل لنا الكمية والمقاس وتاريخ الاستلام، ونؤكد لك الموعد مع عرض السعر." },
         { q: "هل يمكنكم تعبئة التوزيعات لنا؟", a: "نعم. أخبرنا بمحتوى كل كيس أو بوكس والعدد المطلوب، ونضيف التعبئة إلى عرض السعر في بند مستقل." },
