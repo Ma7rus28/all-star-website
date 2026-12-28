@@ -18,6 +18,7 @@ export const ar: Dict = {
     projects: "مشاريعنا",
     process: "طريقة العمل",
     catalogue: "المنتجات",
+    printQuote: "طلب طباعة",
     offers: "العروض",
     contact: "تواصل معنا",
     quote: "اطلب عرض سعر",

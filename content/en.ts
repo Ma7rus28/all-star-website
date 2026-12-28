@@ -16,6 +16,7 @@ export const en = {
     projects: "Projects",
     process: "Process",
     catalogue: "Catalogue",
+    printQuote: "Print request",
     offers: "Offers",
     contact: "Contact",
     quote: "Get a quote",

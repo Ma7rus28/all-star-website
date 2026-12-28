@@ -64,7 +64,7 @@ export function DesktopNav({
                   href={l.href}
                   aria-current={current ? "page" : undefined}
                   className={cn(
-                    "inline-flex min-h-11 items-center rounded-full px-2.5 text-[0.9375rem] font-medium whitespace-nowrap transition-colors hover:bg-foreground/10 hover:text-foreground",
+                    "inline-flex min-h-11 items-center rounded-full px-2 text-[0.9375rem] 2xl:px-2.5 font-medium whitespace-nowrap transition-colors hover:bg-foreground/10 hover:text-foreground",
                     l.href.endsWith("/offers") ? "text-gold" : current ? "text-foreground" : "text-muted-foreground"
                   )}
                 >
