@@ -22,7 +22,9 @@ export function ClickTracker() {
           ? "Call click"
           : /^\/(en|ar)\/contact(#|$)/.test(href)
             ? "Quote button click"
-            : null
+            : /^\/(en|ar)\/print-quote(#|$)/.test(href)
+              ? "Print request click"
+              : null
       if (!event) return
       const placement =
         a.dataset.track ??

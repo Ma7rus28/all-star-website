@@ -487,6 +487,10 @@ export const en = {
     callLabel: "Call All Star Productions",
     reply: "We reply within 1 hour, Saturday to Thursday, 9:00–21:00.",
   },
+  printButton: {
+    label: "Print request",
+    aria: "Make a print request",
+  },
   whatsapp: {
     label: "Chat with us on WhatsApp",
     message: "Hello All Star Productions, I would like a quote.",

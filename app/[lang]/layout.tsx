@@ -14,6 +14,7 @@ import { Header } from "@/components/site/header"
 import { CursorStars } from "@/components/site/cursor-stars"
 import { MotionFx } from "@/components/site/motion-fx"
 import { Providers } from "@/components/site/providers"
+import { PrintRequestButton } from "@/components/site/print-request-button"
 import { WhatsAppButton } from "@/components/site/whatsapp-button"
 import { dirOf, hasLocale, locales } from "@/lib/i18n"
 import { businessJsonLd, pageMeta, siteUrl } from "@/lib/seo"
@@ -86,6 +87,7 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
             {children}
           </main>
           <Footer lang={lang} dict={dict} />
+          <PrintRequestButton lang={lang} t={dict.printButton} />
           <WhatsAppButton t={dict.whatsapp} />
           <CookieConsent lang={lang} t={dict.cookie} />
           <ConsentedAnalytics />
