@@ -14,7 +14,7 @@ export function PrintRequestButton({ lang, t }: { lang: Locale; t: Dict["printBu
   // With no WhatsApp button the print button takes its place in the corner.
   const stacked = isSet(site.whatsapp)
   const bottom = stacked
-    ? "bottom-[calc(var(--consent-space,0px)_+_5.5rem)] md:bottom-[calc(var(--consent-space,0px)_+_6.75rem)] lg:bottom-[6.75rem]"
+    ? "bottom-[calc(var(--consent-space,0px)_+_6.75rem)] md:bottom-[calc(var(--consent-space,0px)_+_8rem)] lg:bottom-[8rem]"
     : "bottom-[calc(var(--consent-space,0px)_+_1.25rem)] md:bottom-[calc(var(--consent-space,0px)_+_1.75rem)] lg:bottom-7"
   return (
     <Link
