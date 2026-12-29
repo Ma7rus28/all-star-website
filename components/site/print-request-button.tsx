@@ -7,7 +7,7 @@ import { isSet, site } from "@/lib/site"
  * Floating Print Request button: a shopping cart with a printer inside, in gold.
  * Sits directly above the floating WhatsApp button (same right edge, same size) and
  * follows it above the cookie banner via --consent-space. It bounces on its own beat,
- * offset from WhatsApp's, and carries a "Print request" tag so it reads at a glance.
+ * offset from WhatsApp's. Icon only: the link is named by its aria-label.
  * Motion stops for visitors who ask for reduced motion (global rule in globals.css).
  */
 export function PrintRequestButton({ lang, t }: { lang: Locale; t: Dict["printButton"] }) {
@@ -25,13 +25,6 @@ export function PrintRequestButton({ lang, t }: { lang: Locale; t: Dict["printBu
       className={`pr-bounce group fixed right-5 z-40 grid size-14 place-items-center rounded-full bg-[image:var(--gold-grad)] text-ink shadow-lg shadow-gold-deep/70 ring-2 ring-gold-light/70 transition-[bottom] duration-300 focus-visible:outline-foreground md:right-7 md:size-16 ${bottom}`}
     >
       <span aria-hidden="true" className="pr-ring absolute inset-0 rounded-full bg-gold" />
-      {/* Tag to the left of the button in both languages, like the button's own position. */}
-      <span
-        aria-hidden="true"
-        className="pointer-events-none absolute top-1/2 right-full mr-2.5 -translate-y-1/2 rounded-full border border-gold/60 bg-ink/90 px-3 py-1.5 text-xs font-semibold whitespace-nowrap text-gold-light shadow-lg backdrop-blur md:text-sm"
-      >
-        {t.label}
-      </span>
       <CartPrinterIcon className="relative size-8 transition-[scale] duration-300 group-hover:scale-110 md:size-9" />
     </Link>
   )
