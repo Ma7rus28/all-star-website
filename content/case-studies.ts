@@ -1,5 +1,5 @@
 // The full story of a finished job, at /{lang}/projects/{slug}. The slug must be one in content/projects.ts,
-// which holds the title, summary, video and scope. Only write what the owner confirmed or the footage shows:
+// which holds the title, summary, video or photo, and scope. Only write what the owner confirmed or the footage shows:
 // no guessed sizes, quantities, times or client names.
 
 type CaseCopy = {
@@ -20,11 +20,15 @@ type CaseCopy = {
 export type CaseStudy = {
   slug: string
   images: { src: string; width: number; height: number }[]
+  /** The pictures show parts of the finished job, not steps in order, so they are not numbered. */
+  details?: boolean
   en: CaseCopy
   ar: CaseCopy
 }
 
 const image = (name: string) => ({ src: `/images/projects/acrylic-x-trophies-${name}.jpg`, width: 720, height: 405 })
+
+const isuzu = (name: string) => ({ src: `/images/projects/isuzu-3d-letter-signs-${name}.jpg`, width: 533, height: 300 })
 
 export const caseStudies: CaseStudy[] = [
   {
@@ -103,6 +107,85 @@ export const caseStudies: CaseStudy[] = [
         points: ["الشعار أو رسم للشكل", "الكمية والمقاس المطلوب", "قائمة الأسماء بالعربية أو الإنجليزية", "تاريخ الفعالية"],
       },
       link: "اقرأ كيف صنعناها",
+    },
+  },
+  {
+    slug: "isuzu-3d-letter-signs",
+    images: [isuzu("letters"), isuzu("arabic"), isuzu("panel")],
+    details: true,
+    en: {
+      title: "ISUZU 3D Letter Signs, English & Arabic | All Star Productions",
+      description: "See the red ISUZU 3D letter signs we made in English and Arabic on white panels, wired for lighting, and what to send us for a quote on your own sign.",
+      h1: "3D letter signs for ISUZU in English and Arabic",
+      brief: {
+        title: "The job",
+        text: ["ISUZU signs with the name in raised red letters. One panel carries the name in English and Arabic side by side. Another carries larger English letters."],
+      },
+      stepsTitle: "A closer look at the signs",
+      steps: [
+        {
+          title: "Raised red letters",
+          text: "The letters have red faces and deep red sides. The depth makes the name stand out from the panel, even when you see it from an angle.",
+          alt: "Close view of large red 3D letters with deep sides on a white panel",
+        },
+        {
+          title: "English and Arabic together",
+          text: "The two names share one panel, in the same red and the same raised style, so they read as one sign.",
+          alt: "The ISUZU name in raised red Arabic letters on a white panel",
+        },
+        {
+          title: "White panels, wired for lighting",
+          text: "The letters are fixed to white backing panels, and the signs were wired for lighting in our workshop before they went out.",
+          alt: "End of a white backing panel with raised red ISUZU letters",
+        },
+      ],
+      result: {
+        title: "Ready for installation",
+        text: ["The photo shows the finished signs loaded on the truck, ready to go out for installation."],
+      },
+      order: {
+        title: "Planning a 3D letter sign?",
+        text: "Your sign can be in Arabic, English or both, with or without lighting. To prepare a quote, we need:",
+        points: ["Your logo or the text for the sign", "A photo of the wall or shop front", "The width and height of the space", "With or without lighting", "The location"],
+      },
+      link: "See the signs in detail",
+    },
+    ar: {
+      title: "لوحات ISUZU بحروف بارزة بالعربية والإنجليزية | أول ستار للإنتاج",
+      description: "شاهد لوحات ISUZU بحروف بارزة حمراء بالعربية والإنجليزية على ألواح بيضاء مجهّزة بتمديدات الإضاءة، وما نحتاجه منك لتجهيز عرض سعر للوحتك.",
+      h1: "لوحات بحروف بارزة لـ ISUZU بالعربية والإنجليزية",
+      brief: {
+        title: "المطلوب",
+        text: ["لوحات تحمل اسم ISUZU بحروف حمراء بارزة. لوح يجمع الاسم بالإنجليزية والعربية جنباً إلى جنب، ولوح آخر بحروف إنجليزية أكبر."],
+      },
+      stepsTitle: "نظرة أقرب على اللوحات",
+      steps: [
+        {
+          title: "حروف حمراء بارزة",
+          text: "للحروف واجهات حمراء وجوانب حمراء عميقة. هذا العمق يبرز الاسم عن اللوح، حتى عند النظر إليه من زاوية جانبية.",
+          alt: "صورة قريبة لحروف حمراء كبيرة بارزة بجوانب عميقة على لوح أبيض",
+        },
+        {
+          title: "العربية والإنجليزية معاً",
+          text: "الاسمان على لوح واحد، باللون الأحمر نفسه والأسلوب البارز نفسه، فيظهران كلوحة واحدة.",
+          alt: "اسم ISUZU بحروف عربية حمراء بارزة على لوح أبيض",
+        },
+        {
+          title: "ألواح بيضاء مجهّزة للإضاءة",
+          text: "الحروف مثبّتة على ألواح خلفية بيضاء، وجهّزنا تمديدات الإضاءة في ورشتنا قبل خروج اللوحات.",
+          alt: "طرف لوح خلفي أبيض عليه حروف ISUZU حمراء بارزة",
+        },
+      ],
+      result: {
+        title: "جاهزة للتركيب",
+        text: ["تظهر في الصورة اللوحات بعد انتهائها، محمّلة على الشاحنة وجاهزة للتركيب."],
+      },
+      order: {
+        title: "تخطط للوحة بحروف بارزة؟",
+        text: "يمكن أن تكون لوحتك بالعربية أو الإنجليزية أو بهما معاً، مع إضاءة أو بدونها. لتجهيز عرض السعر نحتاج إلى:",
+        points: ["الشعار أو نص اللوحة", "صورة للجدار أو واجهة المحل", "عرض المساحة وارتفاعها", "مع إضاءة أو بدونها", "الموقع"],
+      },
+      link: "شاهد اللوحات عن قرب",
     },
   },
 ]

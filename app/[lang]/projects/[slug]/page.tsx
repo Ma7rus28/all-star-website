@@ -5,6 +5,7 @@ import { notFound } from "next/navigation"
 import { ArrowRight, Check } from "lucide-react"
 import { getDict } from "@/content"
 import { caseStudies, getCaseStudy } from "@/content/case-studies"
+import { getLanding } from "@/content/landings"
 import { getProduct } from "@/content/products"
 import { projects } from "@/content/projects"
 import { LazyVideo } from "@/components/site/lazy-video"
@@ -72,13 +73,16 @@ export default async function CaseStudyPage({ params }: PageProps<"/[lang]/proje
         ]
       : []),
   ]
+  const List = study.details ? "ul" : "ol"
   const h2 = "text-3xl font-extrabold md:text-4xl"
 
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ldText(jsonLd) }} />
       <header className="dots border-b border-border pt-36 pb-14 md:pt-44 md:pb-20">
-        <div className="wrap grid gap-10 md:grid-cols-[minmax(0,7fr)_minmax(0,4fr)] md:items-center md:gap-14">
+        <div
+          className={`wrap grid gap-10 md:gap-14 ${m.kind === "video" ? "md:grid-cols-[minmax(0,7fr)_minmax(0,4fr)] md:items-center" : ""}`}
+        >
           <div>
             <nav aria-label="Breadcrumb" className="text-sm text-muted-foreground">
               <ol className="flex flex-wrap items-center gap-2">
@@ -110,7 +114,7 @@ export default async function CaseStudyPage({ params }: PageProps<"/[lang]/proje
             </div>
             <ReplyNote t={t.reach} className="mt-4" />
           </div>
-          {m.kind === "video" && (
+          {m.kind === "video" ? (
             <div className="mx-auto w-full max-w-xs overflow-hidden rounded-2xl border border-border bg-ink">
               <LazyVideo
                 src={m.src}
@@ -121,6 +125,17 @@ export default async function CaseStudyPage({ params }: PageProps<"/[lang]/proje
                 eager
               />
             </div>
+          ) : (
+            <Image
+              src={m.src}
+              alt={p.alt ?? p.title}
+              width={m.width}
+              height={m.height}
+              loading="eager"
+              fetchPriority="high"
+              sizes="(min-width: 1280px) 1200px, 92vw"
+              className="h-auto w-full rounded-2xl border border-border"
+            />
           )}
         </div>
       </header>
@@ -141,7 +156,7 @@ export default async function CaseStudyPage({ params }: PageProps<"/[lang]/proje
           <h2 id="steps" className={h2}>
             {c.stepsTitle}
           </h2>
-          <ol className="mt-8 grid gap-6 md:grid-cols-3">
+          <List className="mt-8 grid gap-6 md:grid-cols-3">
             {c.steps.map((s, i) => (
               <li key={s.title} className="overflow-hidden rounded-2xl border border-border bg-card">
                 <Image
@@ -152,13 +167,13 @@ export default async function CaseStudyPage({ params }: PageProps<"/[lang]/proje
                 />
                 <div className="p-6">
                   <h3 className="font-heading text-xl font-bold">
-                    {i + 1}. {s.title}
+                    {study.details ? s.title : `${i + 1}. ${s.title}`}
                   </h3>
                   <p className="mt-3 text-muted-foreground">{s.text}</p>
                 </div>
               </li>
             ))}
-          </ol>
+          </List>
         </section>
 
         <section aria-labelledby="result" className="max-w-3xl">
@@ -172,14 +187,14 @@ export default async function CaseStudyPage({ params }: PageProps<"/[lang]/proje
           ))}
           <ul className="mt-8 grid gap-3">
             {project.links
-              ?.filter((l) => l.startsWith("/products/"))
+              ?.filter((l) => l.startsWith("/products/") || l.startsWith("/riyadh/"))
               .map((l) => (
                 <li key={l}>
                   <Link
                     href={`/${lang}${l}`}
                     className="inline-flex items-center gap-2 font-semibold text-gold underline-offset-4 hover:underline"
                   >
-                    {getProduct(l.split("/")[2])?.[lang].h1}
+                    {(l.startsWith("/riyadh/") ? getLanding : getProduct)(l.split("/")[2])?.[lang].h1}
                     <ArrowRight aria-hidden="true" className="size-4 shrink-0 rtl:rotate-180" />
                   </Link>
                 </li>
