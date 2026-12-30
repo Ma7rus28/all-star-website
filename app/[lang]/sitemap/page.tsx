@@ -2,6 +2,7 @@ import type { Metadata } from "next"
 import Link from "next/link"
 import { notFound } from "next/navigation"
 import { getDict } from "@/content"
+import { caseStudies } from "@/content/case-studies"
 import { about, sitemapPage } from "@/content/about"
 import { cities } from "@/content/cities"
 import { giftOrder } from "@/content/gift-order"
@@ -34,6 +35,7 @@ export default async function SitemapPage({ params }: PageProps<"/[lang]/sitemap
         { path: "", label: c.home },
         { path: "/services", label: t.nav.services },
         { path: "/projects", label: t.nav.projects },
+        ...caseStudies.map((x) => ({ path: `/projects/${x.slug}`, label: x[lang].h1 })),
         { path: "/offers", label: t.nav.offers },
         { path: "/gift-order", label: giftOrder[lang].h1 },
         { path: "/print-quote", label: printQuote[lang].link },

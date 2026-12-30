@@ -5,6 +5,7 @@ import { cities } from "@/content/cities"
 import { industries } from "@/content/industries"
 import { landings } from "@/content/landings"
 import { products } from "@/content/products"
+import { projectPath } from "@/content/case-studies"
 import { projects } from "@/content/projects"
 import type { Locale } from "@/lib/i18n"
 
@@ -82,7 +83,7 @@ export function buildSearchIndex(lang: Locale): SearchEntry[] {
     title: p[lang].title,
     snippet: p[lang].summary,
     terms: p[lang].scope.join(" "),
-    href: `${base}/projects#${p.slug}`,
+    href: `${base}${projectPath(p.slug)}`,
   }))
 
   return [...services, ...productEntries, ...projectEntries, ...pages]

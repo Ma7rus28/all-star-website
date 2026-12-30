@@ -1,4 +1,5 @@
 import type { Metadata } from "next"
+import { caseStudies } from "@/content/case-studies"
 import { cities } from "@/content/cities"
 import { industries } from "@/content/industries"
 import { landings } from "@/content/landings"
@@ -23,13 +24,14 @@ export const siteUrl = (
 ).replace(/\/$/, "")
 
 /** Date of the last content change on the site (not the legal pages). Update it with each content release; the sitemap shows it to search engines. */
-export const contentUpdated = "2026-12-28"
+export const contentUpdated = "2026-12-31"
 
 /** Every indexable page, without the language prefix. */
 export const indexablePaths = [
   "",
   "/services",
   "/projects",
+  ...caseStudies.map((c) => `/projects/${c.slug}`),
   "/offers",
   "/gift-order",
   "/print-quote",

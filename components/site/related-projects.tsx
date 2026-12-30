@@ -2,6 +2,7 @@ import Image from "next/image"
 import Link from "next/link"
 import { ArrowRight, MapPin } from "lucide-react"
 import type { Dict } from "@/content"
+import { projectPath } from "@/content/case-studies"
 import { isPanoramic, projectsFor } from "@/content/projects"
 import { Reveal } from "./reveal"
 import type { Locale } from "@/lib/i18n"
@@ -31,7 +32,7 @@ export function RelatedProjects({
               <li key={slug}>
 <Reveal delay={(i % 2) * 70} className="h-full">
 <div data-spot="" className="group h-full overflow-hidden rounded-2xl border border-border bg-card">
-                <Link href={`/${lang}/projects#${slug}`} className="block">
+                <Link href={`/${lang}${projectPath(slug)}`} className="block">
                   <div
                     className="relative overflow-hidden bg-ink"
                     style={{ aspectRatio: isPanoramic(media) ? `${media.width} / ${media.height}` : "16 / 9" }}

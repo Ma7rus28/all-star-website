@@ -1,5 +1,6 @@
 // Builds /llms.txt and /llms-full.txt from the site content, so the summaries AI assistants read
 // always match the pages. English only (the Arabic pages mirror the English ones under /ar).
+import { caseStudies } from "@/content/case-studies"
 import { en } from "@/content/en"
 import { cities } from "@/content/cities"
 import { industries } from "@/content/industries"
@@ -53,6 +54,7 @@ const pageLinks = () => `## Main pages
 - [Home](${url("")}): overview, product catalogue, process and reviews
 - [Services](${url("/services")}): events, exhibitions, advertising and fit-out
 - [Projects](${url("/projects")}): past work with photos and videos
+${caseStudies.map((c) => `- [${c.en.h1}](${url(`/projects/${c.slug}`)}): ${c.en.description}`).join("\n")}
 - [Offers](${url("/offers")}): current limited offers and featured items, with videos and pictures
 - [Gift order](${url("/gift-order")}): pick branded gifts, set quantities and send the list on WhatsApp for a quote
 - [Print quote request](${url("/print-quote")}): six questions about a print job, sent as one WhatsApp message

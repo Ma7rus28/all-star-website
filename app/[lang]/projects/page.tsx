@@ -4,6 +4,7 @@ import Link from "next/link"
 import { notFound } from "next/navigation"
 import { ArrowRight, Check, MapPin } from "lucide-react"
 import { getDict } from "@/content"
+import { getCaseStudy } from "@/content/case-studies"
 import { getIndustry } from "@/content/industries"
 import { getLanding } from "@/content/landings"
 import { getProduct } from "@/content/products"
@@ -115,6 +116,12 @@ export default async function Projects({ params }: PageProps<"/[lang]/projects">
                     </li>
                   ))}
                 </ul>
+                {getCaseStudy(p.slug) && (
+                  <Link href={`/${lang}/projects/${p.slug}`} className="btn btn-line mt-8">
+                    {getCaseStudy(p.slug)?.[lang].link}
+                    <ArrowRight aria-hidden="true" className="size-5 rtl:rotate-180" />
+                  </Link>
+                )}
                 {p.links && (
                   <ul className="mt-8 grid gap-3">
                     {p.links.map((link) => (
