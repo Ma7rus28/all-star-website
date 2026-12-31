@@ -181,6 +181,15 @@ export const landings: Landing[] = [
     pillar: "exhibitions",
     productCats: ["display", "print", "fitout"],
     quoteService: "stand",
+    // 3D design of our own booth, not a finished job: always call it a 3D design.
+    spotlightVideo: {
+      src: "/videos/exhibition-booth-3d-design.mp4",
+      poster: "/videos/exhibition-booth-3d-design.jpg",
+      width: 1280,
+      height: 720,
+      uploaded: "2026-12-31",
+      durationSeconds: 8,
+    },
     en: {
       title: "Exhibition Booth & Stand Builders in Riyadh",
       description: "Exhibition booth and stand builders in Riyadh: custom stand design with 3D visuals, fabrication, graphics, lighting, installation and dismantling.",
@@ -204,6 +213,21 @@ export const landings: Landing[] = [
       why: whyEn,
       areaTitle: "Where we build",
       area: "Planning a show at the Riyadh Front Exhibition & Conference Center, the Riyadh International Convention & Exhibition Center or a hotel ballroom? Tell us the venue, hall and stand number and we will work to the organiser's rules and build-up times.",
+      spotlight: {
+        eyebrow: "3D design",
+        title: "See your booth in 3D before we build it",
+        intro: "This is a 3D design of an All Star Productions booth. We prepare the same kind of visual for your stand, so you can check the layout, colours and signs and ask for changes before production starts.",
+        points: [
+          { t: "Your logo and signs", d: "On the back wall, the top frame, the counter and the screen." },
+          { t: "Space to show products", d: "Shelves for display, and a counter for welcoming visitors." },
+          { t: "A place to talk", d: "A table and stools for short meetings, and a door to a storage room." },
+          { t: "Light and finishes", d: "Spotlights on the wall, light strips along the floor and counter, and wood slats." },
+        ],
+        cta: "Get a quote",
+        needs: "Exhibition booth with a 3D design",
+        videoTitle: "3D design of an exhibition booth",
+        videoDescription: "An 8-second walk around an All Star Productions booth design, from the front corner to the back wall.",
+      },
       faq: [
         { q: "What do you need to design an exhibition booth?", a: "The event name, the booth size and number of open sides, your logo and what you will show. We prepare a 3D visual for you to approve before building." },
         { q: "Are you an exhibition planner or a stand builder?", a: "Both. Most of our exhibition work is stand design and build: we plan the layout, graphics, deadlines and build-up with you, then design, build, install and dismantle the stand. Country and group pavilions are planned the same way. We also organise complete exhibitions; send us the brief and we will scope it with you." },
@@ -236,6 +260,21 @@ export const landings: Landing[] = [
       why: whyAr,
       areaTitle: "أين ننفّذ",
       area: "تشارك في معرض بمركز الرياض للمعارض والمؤتمرات (واجهة الرياض) أو مركز الرياض الدولي للمؤتمرات والمعارض أو قاعة فندق؟ أخبرنا بالموقع والقاعة ورقم الجناح، ونعمل وفق اشتراطات المنظّم ومواعيد التركيب.",
+      spotlight: {
+        eyebrow: "تصميم ثلاثي الأبعاد",
+        title: "شاهد البوث بتصميم ثلاثي الأبعاد قبل التنفيذ",
+        intro: "هذا تصميم ثلاثي الأبعاد لبوث أول ستار للإنتاج. نجهّز لجناحك تصميماً مثله، فتراجع توزيع المساحة والألوان واللوحات وتطلب التعديلات قبل بدء التصنيع.",
+        points: [
+          { t: "شعارك ولوحاتك", d: "على الجدار الخلفي والإطار العلوي والكاونتر والشاشة." },
+          { t: "مساحة لعرض المنتجات", d: "أرفف للعرض، وكاونتر لاستقبال الزوار." },
+          { t: "مكان للحديث مع الزوار", d: "طاولة وكراسي للاجتماعات القصيرة، وباب لغرفة تخزين." },
+          { t: "الإضاءة والتشطيب", d: "سبوت لايت على الجدار، وشرائط إضاءة حول الأرضية والكاونتر، وشرائح خشبية." },
+        ],
+        cta: "اطلب عرض سعر",
+        needs: "بوث معرض مع تصميم ثلاثي الأبعاد",
+        videoTitle: "تصميم ثلاثي الأبعاد لبوث معرض",
+        videoDescription: "جولة من 8 ثوانٍ في تصميم بوث أول ستار للإنتاج، من الزاوية الأمامية إلى الجدار الخلفي.",
+      },
       faq: [
         { q: "ماذا تحتاجون لتصميم بوث معرض؟", a: "اسم المعرض ومقاس البوث وعدد الجهات المفتوحة وشعارك وما ستعرضه. ونجهّز تصميماً ثلاثي الأبعاد لتعتمده قبل التنفيذ." },
         { q: "هل تتولون تنظيم المعارض أم تنفيذ الأجنحة فقط؟", a: "الاثنان. معظم أعمالنا في المعارض تصميم الأجنحة وتنفيذها: نخطّط معك لمخطط الجناح والجرافيك والمواعيد والتركيب، ثم نصمّم الجناح وننفّذه ونركّبه ونفكّه، والأجنحة الوطنية والمشتركة تُنظَّم بالطريقة نفسها. وننظّم كذلك معارض كاملة؛ أرسل لنا التفاصيل لنحدّد النطاق معك." },
