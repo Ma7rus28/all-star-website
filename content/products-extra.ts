@@ -780,11 +780,11 @@ export const extraProducts: Product[] = [
     en: {
       name: "Graphic design",
       card: "Logos, brand identities, print artwork, social media and event designs in Arabic and English.",
-      title: "Logo Design & Graphic Design in Riyadh",
-      description: "Graphic design services in Riyadh, Saudi Arabia: logos, brand identities, print and packaging artwork, social media and event designs in Arabic and English.",
-      h1: "Logo design and graphic design",
-      intro: "Good print starts with good artwork. Our designers create logos and brand identities, prepare artwork for everything we print, and design social media, packaging and event graphics in Arabic and English, for clients in Riyadh and across Saudi Arabia.",
-      features: ["Logos and brand identities", "Print-ready artwork for every product", "Social media and digital designs", "Arabic and English typography"],
+      title: "Logo Design, Branding & Graphic Design in Riyadh",
+      description: "Branding and graphic design in Riyadh, Saudi Arabia: logos, brand identities, print and packaging artwork, social media and event designs in Arabic and English.",
+      h1: "Logo design, branding and graphic design",
+      intro: "Branding starts with a logo, and it has to work on everything that follows: the shop sign, the packaging and the business card. Our designers create logos and brand identities, prepare artwork for everything we print, and design social media, packaging and event graphics in Arabic and English, for clients in Riyadh and across Saudi Arabia.",
+      features: ["Branding: logo, colours, fonts and how to use them", "Print-ready artwork for every product", "Social media and digital designs", "Arabic and English typography"],
       uses: ["New businesses and rebrands", "Catalogues, menus and packaging", "Event and exhibition graphics", "Campaigns and seasonal designs"],
     },
     ar: {

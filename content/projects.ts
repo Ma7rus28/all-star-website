@@ -176,7 +176,7 @@ export const projects: Project[] = [
   {
     slug: "bedowin-storefront-sign",
     media: { kind: "photo", src: "/images/projects/bedowin-storefront-sign.jpg", width: 1600, height: 900 },
-    links: ["/products/halo-lit-arabic-illuminated-letters", "/riyadh/advertising-signage-printing"],
+    links: ["/products/halo-lit-arabic-illuminated-letters", "/riyadh/signage-company"],
     en: {
       title: "BEDOWIN illuminated shop sign",
       summary: "A shop-front sign for BEDOWIN: black 3D letters with lit edges and small triangle details, mounted on slim rails above the entrance.",
@@ -193,7 +193,7 @@ export const projects: Project[] = [
   {
     slug: "studio-b-halo-lit-sign",
     media: { kind: "photo", src: "/images/projects/studio-b-halo-lit-sign.jpg", width: 1600, height: 738 },
-    links: ["/products/halo-lit-arabic-illuminated-letters", "/riyadh/advertising-signage-printing"],
+    links: ["/products/halo-lit-arabic-illuminated-letters", "/riyadh/signage-company"],
     en: {
       title: "Studio B Home Décor halo-lit sign",
       summary: "A halo-lit sign for Studio B Home Décor: black letters standing off the wall, with white light glowing behind them, above the shop windows.",
@@ -282,7 +282,7 @@ export const projects: Project[] = [
   {
     slug: "isuzu-3d-letter-signs",
     media: { kind: "photo", src: "/images/projects/isuzu-3d-letter-signs.jpg", width: 1600, height: 492 },
-    links: ["/products/3d-led-letter-signage", "/riyadh/advertising-signage-printing"],
+    links: ["/products/3d-led-letter-signage", "/riyadh/signage-company"],
     en: {
       title: "ISUZU 3D letter signs",
       summary: "Red 3D letter signs with the ISUZU name in English and Arabic, built on white backing panels and wired for lighting, ready to go out for installation.",

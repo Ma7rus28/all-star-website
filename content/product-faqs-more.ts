@@ -34,6 +34,7 @@ export const moreExtras: Record<string, Record<Locale, ProductExtra>> = {
         { q: "Do you install ACP cladding for shop fronts in Riyadh?", a: "Yes. We survey the site, build the sub-frame, and fabricate and install aluminium composite panel (ACP) cladding for shop fronts and façades in Riyadh and across Saudi Arabia." },
         { q: "Can the sign be built into the ACP cladding?", a: "Yes. Panels can be routed and cut out for illuminated letters or a light box, so the sign and the façade are made and installed as one job." },
         { q: "Which ACP colours and finishes are available?", a: "Solid colours, metallic finishes and wood-look finishes. We match the panel colour to your brand and show you samples before ordering." },
+        { q: "What affects the cost of ACP cladding?", a: "The area in square metres, the panel type and finish, the frame behind it, the height and access, and any old cladding to remove. We measure the site first, so the quote matches the real area." },
       ],
     },
     ar: {
@@ -42,6 +43,7 @@ export const moreExtras: Record<string, Record<Locale, ProductExtra>> = {
         { q: "هل تركّبون تكسية كلادينج لواجهات المحلات في الرياض؟", a: "نعم. نعاين الموقع ونبني الهيكل ونصنّع ونركّب ألواح الألمنيوم المركّب (كلادينج ACP) لواجهات المحلات والمباني في الرياض وأنحاء السعودية." },
         { q: "هل يمكن دمج اللوحة في تكسية الكلادينج؟", a: "نعم. تُفرّغ الألواح لتركيب حروف مضيئة أو صندوق إضاءة، فتُنفَّذ اللوحة والواجهة كعمل واحد." },
         { q: "ما ألوان وتشطيبات الكلادينج المتوفرة؟", a: "ألوان سادة وتشطيبات معدنية وتشطيبات بشكل الخشب. نطابق لون الألواح مع هويتك ونعرض عليك العيّنات قبل الطلب." },
+        { q: "ما الذي يحدد سعر الكلادينج؟", a: "المساحة بالمتر المربع، ونوع الألواح وتشطيبها، والهيكل خلفها، والارتفاع وسهولة الوصول، وإزالة الكسوة القديمة إن وُجدت. نعاين الموقع ونأخذ المقاسات أولاً، فيطابق عرض السعر المساحة الفعلية." },
       ],
     },
   },
@@ -181,6 +183,7 @@ export const moreExtras: Record<string, Record<Locale, ProductExtra>> = {
         { q: "Which banner material should I use outdoors?", a: "Flex suits most outdoor banners; mesh lets wind through and suits building façades and fences; blockout is printed on both sides without show-through." },
         { q: "What counts as large-format printing?", a: "Anything too big for a sheet press: banners, mesh for façades, backdrops, wall graphics, window stickers and vehicle graphics. Smaller sheets such as flyers and cards are printed digitally or on offset." },
         { q: "How big can you print?", a: "Very large areas are printed in panels and joined, so there is no practical limit. Send the size of the wall or frame and we confirm the layout." },
+        { q: "What affects the cost of banner printing?", a: "The total area, the material, the finishing such as hems, eyelets or pole pockets, and whether you need installation. A quantity discount applies over 100 m². Send the sizes and we reply with an itemised quote." },
       ],
     },
     ar: {
@@ -190,6 +193,7 @@ export const moreExtras: Record<string, Record<Locale, ProductExtra>> = {
         { q: "ما خامة البنر المناسبة للخارج؟", a: "الفلكس يناسب أغلب البنرات الخارجية، والمش يمرّر الهواء ويناسب واجهات المباني والأسوار، والبلاك آوت يُطبع على الوجهين دون أن تظهر الطباعة من الخلف." },
         { q: "ما المقصود بالطباعة بالمقاسات الكبيرة؟", a: "كل ما يتجاوز مقاس أفرخ الطباعة: البنرات ومِش الواجهات والخلفيات وجرافيك الجدران وملصقات النوافذ والسيارات. أما المقاسات الصغيرة مثل الفلايرات والكروت فتُطبع رقمياً أو بالأوفست." },
         { q: "ما أكبر مقاس تطبعونه؟", a: "المساحات الكبيرة جداً تُطبع ألواحاً وتُوصل، فلا يوجد حد عملي. أرسل مقاس الجدار أو الإطار ونؤكد التقسيم." },
+        { q: "ما الذي يحدد سعر طباعة البنر؟", a: "المساحة الإجمالية والخامة والتشطيب، مثل ثني الأطراف أو الحلقات أو جيوب الأعمدة، وهل تحتاج إلى تركيب. ويوجد خصم كمية فوق 100 متر مربع. أرسل المقاسات ونرد عليك بعرض سعر مفصّل." },
       ],
     },
   },

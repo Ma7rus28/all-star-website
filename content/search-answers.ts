@@ -185,6 +185,17 @@ export const searchAnswers: Record<string, Record<Locale, SearchAnswer>> = {
       a: "تتولى أول ستار للإنتاج تنظيم حفلات العشاء الرسمية في الرياض: تجهيز القاعة والمسرح والإضاءة والصوت وشاشات LED والمدخل وتسجيل الضيوف. والدعوات وهوية الطاولات وهدايا الضيوف من الفريق نفسه وبعرض سعر واحد مفصّل.",
     },
   },
+  // Keyword Planner, 2026-12-25: "signage company in riyadh", "محل لوحات في الرياض"
+  "/riyadh/signage-company": {
+    en: {
+      q: "Which signage company in Riyadh designs, makes and installs signs?",
+      a: "All Star Productions does all three. We make 3D letters, light boxes, stainless steel, halo-lit and neon signs in Riyadh, then fit them on site. Send a photo of your shop front on WhatsApp and we reply with a quote.",
+    },
+    ar: {
+      q: "أي محل لوحات في الرياض يصمّم اللوحة ويصنعها ويركّبها؟",
+      a: "أول ستار للإنتاج تتولى المراحل الثلاث. نصنع الحروف البارزة واللوحات المضيئة والستانلس والهالو والنيون في الرياض، ثم نركّبها في الموقع. أرسل صورة واجهة محلك عبر واتساب ونرد عليك بعرض سعر.",
+    },
+  },
   // ChatGPT's own search for "best printing in riyadh" (2026-12-25): "printing companies in riyadh … digital printing large format"
   "/riyadh/printing-press": {
     en: {

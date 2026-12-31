@@ -14,6 +14,7 @@ export const serviceExtras: Record<string, Record<Locale, ProductExtra>> = {
         { q: "Can every shield have a different name?", a: "Yes. One order can carry the same design with a different name, title or date on each piece. Send the names as a list, in Arabic, English or both." },
         { q: "Engraving or printing: which should I choose?", a: "Engraving is cut into the surface, so it lasts and looks formal. Printing suits logos with several colours or a photo. Both can be used on one shield." },
         { q: "What do you need to prepare a quote?", a: "The number of pieces, the approximate size, your logo, the wording and the date of the ceremony. A picture of a shield you like also helps." },
+        { q: "What affects the price of a trophy or shield?", a: "The material, the size, engraving or printing, the number of pieces and the box. Ordering all the names together usually works out better than several small orders. Send the quantity and a picture of the style you like, and we reply with a quote." },
       ],
     },
     ar: {
@@ -25,6 +26,7 @@ export const serviceExtras: Record<string, Record<Locale, ProductExtra>> = {
         { q: "هل يمكن وضع اسم مختلف على كل درع؟", a: "نعم. يحمل الطلب الواحد التصميم نفسه مع اسم أو مسمّى أو تاريخ مختلف على كل درع. أرسل الأسماء في قائمة بالعربية أو الإنجليزية أو باللغتين." },
         { q: "الحفر أم الطباعة على الدروع؟", a: "الحفر داخل السطح فيدوم ويبدو رسمياً، والطباعة تناسب الشعارات متعددة الألوان أو الصور. ويمكن الجمع بينهما على درع واحد." },
         { q: "ماذا تحتاجون لتجهيز عرض السعر؟", a: "عدد الدروع والمقاس التقريبي والشعار والنص وتاريخ الحفل. وتساعدنا أيضاً صورة لدرع يعجبك." },
+        { q: "ما الذي يحدد سعر درع التكريم؟", a: "الخامة والمقاس والحفر أو الطباعة وعدد الدروع والعلبة. وجمع كل الأسماء في طلب واحد أوفر عادةً من عدة طلبات صغيرة. أرسل الكمية وصورة للشكل الذي يعجبك ونرد عليك بعرض سعر." },
       ],
     },
   },

@@ -18,7 +18,7 @@ import { hasLocale } from "@/lib/i18n"
 import { faqJsonLd, siteUrl, ldText, websiteJsonLd } from "@/lib/seo"
 
 /** Main service pages, linked under the services tabs. */
-const mainServices = ["printing-press", "advertising-signage-printing", "exhibition-stand-builders", "event-management-company"]
+const mainServices = ["printing-press", "signage-company", "advertising-signage-printing", "exhibition-stand-builders", "event-management-company"]
 
 export default async function Home({ params }: PageProps<"/[lang]">) {
   const { lang } = await params
@@ -39,7 +39,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
         <div className="wrap">
           <SectionHead eyebrow={t.pillars.eyebrow} title={t.pillars.title} sub={t.pillars.sub} />
           <Pillars t={t.pillars} lang={lang} />
-          <ul className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          <ul className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
             {mainServices.map((slug) => (
               <li key={slug}>
                 <Link

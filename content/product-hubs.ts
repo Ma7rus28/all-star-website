@@ -2,7 +2,7 @@ import type { Locale } from "@/lib/i18n"
 
 // The Riyadh service page each product belongs to. Every product page links back to it, so Google can tell
 // which page is the main one for the service.
-type Hub = "advertising-signage-printing" | "printing-press" | "exhibition-stand-builders" | "event-management-company"
+type Hub = "signage-company" | "advertising-signage-printing" | "printing-press" | "exhibition-stand-builders" | "event-management-company"
 
 const stand = [
   "3d-design-visuals",
@@ -46,6 +46,18 @@ const print = [
   "sticker-label-printing",
   "vinyl-lettering-cut-stickers",
 ]
+const signage = [
+  "3d-led-letter-signage",
+  "acp-cladding-facades",
+  "halo-lit-arabic-illuminated-letters",
+  "installation-removal",
+  "led-neon-signs",
+  "light-box-signage",
+  "road-parking-signs",
+  "signage-maintenance",
+  "stainless-steel-signage",
+  "wayfinding-safety-signage",
+]
 /** No Riyadh page covers these yet, so they get no link. */
 const none = ["digital-menu-social-link-websites", "landscaping", "web-development"]
 
@@ -53,6 +65,10 @@ const copy: Record<Hub, Record<Locale, { lead: string; link: string }>> = {
   "advertising-signage-printing": {
     en: { lead: "Part of our work in", link: "advertising, signage and printing in Riyadh" },
     ar: { lead: "ضمن أعمالنا في", link: "الدعاية والإعلان واللوحات والطباعة في الرياض" },
+  },
+  "signage-company": {
+    en: { lead: "Need the whole sign made and fitted? See our", link: "signage company page for Riyadh" },
+    ar: { lead: "تحتاج اللوحة كاملة مع التركيب؟ شاهد صفحة", link: "محل لوحات في الرياض" },
   },
   "printing-press": {
     en: { lead: "Part of our work as a", link: "printing company in Riyadh" },
@@ -78,6 +94,8 @@ export function hubFor(slug: string, lang: Locale) {
       ? "event-management-company"
       : print.includes(slug)
         ? "printing-press"
-        : "advertising-signage-printing"
+        : signage.includes(slug)
+          ? "signage-company"
+          : "advertising-signage-printing"
   return hubLink(hub, lang)
 }

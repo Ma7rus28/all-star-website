@@ -50,6 +50,7 @@ export const buyerExtras: Record<string, Record<Locale, ProductExtra>> = {
         { q: "Where can I get a company stamp made in Riyadh?", a: "We make company stamps in Riyadh with your logo, company name and details in Arabic and English. Send the logo and the exact text on WhatsApp, and check the layout before we make the stamp." },
         { q: "Which type of stamp should I choose?", a: "A self-inking stamp suits daily use at a counter, because it re-inks after each press. A wooden-handle stamp needs a separate ink pad. An embossing seal presses a raised mark into the paper without ink." },
         { q: "Can you make a date stamp or a \"paid\" stamp?", a: "Yes. We make date stamps and office stamps such as received, paid and approved, as well as logo stamps for packaging and cards." },
+        { q: "What affects the price of a stamp?", a: "The type of stamp, its size, and the number of stamps. Send the text, the logo and the type you want on WhatsApp, and we reply with a quote." },
       ],
     },
     ar: {
@@ -58,6 +59,7 @@ export const buyerExtras: Record<string, Record<Locale, ProductExtra>> = {
         { q: "أين أعمل ختم شركة في الرياض؟", a: "نصنع أختام الشركات في الرياض بشعارك واسم الشركة وبياناتها بالعربية والإنجليزية. أرسل الشعار والنص كما تريده على واتساب، وراجع التصميم قبل أن نصنع الختم." },
         { q: "أي نوع من الأختام أختار؟", a: "الختم ذاتي الحبر يناسب الاستخدام اليومي لأنه يتحبّر بعد كل ضغطة. والختم بيد خشبية يحتاج إلى حبّارة منفصلة. والختم البارز يترك أثراً نافراً على الورق بدون حبر." },
         { q: "هل تصنعون ختم تاريخ أو ختم «مدفوع»؟", a: "نعم. نصنع أختام التاريخ وأختام المكتب مثل «مستلم» و«مدفوع» و«معتمد»، وأختام الشعار للتغليف والبطاقات." },
+        { q: "ما الذي يحدد سعر الختم؟", a: "نوع الختم ومقاسه والعدد. أرسل النص والشعار والنوع المطلوب عبر واتساب ونرد عليك بعرض سعر." },
       ],
     },
   },
@@ -196,6 +198,7 @@ export const buyerExtras: Record<string, Record<Locale, ProductExtra>> = {
         { q: "Do you make acrylic signs in Riyadh?", a: "Yes. We cut, bend, print and polish acrylic in our Riyadh workshop to make signs, stands, podiums, display cases, trophies and name plates." },
         { q: "What do you need to quote an acrylic piece?", a: "A sketch or photo, the size, the colour or finish, the quantity, and what the piece has to hold. If it is a sign, tell us where it will be fixed." },
         { q: "Printing or engraving on acrylic: which is better?", a: "UV printing gives full colour and suits logos and photos. Engraving is cut into the surface, so it does not wear off, and suits names, plaques and awards." },
+        { q: "What affects the price of an acrylic piece?", a: "The size and thickness, the colour or finish, the cutting and bending, printing or engraving, and the quantity. We price finished pieces made to your size, not loose acrylic sheets." },
       ],
     },
     ar: {
@@ -204,6 +207,7 @@ export const buyerExtras: Record<string, Record<Locale, ProductExtra>> = {
         { q: "هل تصنعون لوحات اكريليك في الرياض؟", a: "نعم. نقصّ الأكريليك ونثنيه ونطبع عليه ونلمّعه في ورشتنا بالرياض لصنع اللوحات والستاندات ومنصات الخطابة وصناديق العرض والدروع ولوحات الأسماء." },
         { q: "ماذا تحتاجون لتسعير قطعة أكريليك؟", a: "رسم أو صورة، والمقاس، واللون أو التشطيب، والكمية، وما ستحمله القطعة. وإذا كانت لوحة، فأخبرنا أين ستُثبّت." },
         { q: "الطباعة أم الحفر على الأكريليك؟", a: "طباعة UV تعطي ألواناً كاملة وتناسب الشعارات والصور. والحفر داخل السطح فلا يزول، ويناسب الأسماء واللوحات التذكارية والجوائز." },
+        { q: "ما الذي يحدد سعر قطعة الأكريليك؟", a: "المقاس والسماكة، واللون أو التشطيب، والقص والثني، والطباعة أو الحفر، والكمية. نسعّر القطع الجاهزة المصنوعة حسب مقاسك، لا ألواح الأكريليك الخام." },
       ],
     },
   },

@@ -148,6 +148,7 @@ export const indexExtras: Record<string, Record<Locale, ProductExtra>> = {
         { q: "Where can I print a roll-up banner in Riyadh?", a: "We print roll-up banners in Riyadh and supply them with the stand and carry case, ready to use at your event anywhere in Saudi Arabia." },
         { q: "What is the difference between a roll-up and a pop-up stand?", a: "A roll-up is a single banner that pulls up from its base. A pop-up is a larger folding frame that makes a straight or curved backwall behind a booth or stage." },
         { q: "Can you print a new graphic for my existing stand?", a: "Yes. Send us the stand size and we print a replacement graphic to fit it." },
+        { q: "What affects the price of a roll-up banner?", a: "The size, the type of stand, the number of stands, and whether the artwork is ready. If you already have the stand, you only pay for the new graphic. Send the size and quantity for a quote." },
       ],
     },
     ar: {
@@ -159,6 +160,7 @@ export const indexExtras: Record<string, Record<Locale, ProductExtra>> = {
         { q: "أين أطبع رول أب في الرياض؟", a: "نطبع الرول أب في الرياض ونورّده مع الستاند وحقيبة الحمل، جاهزاً للاستخدام في فعاليتك في أي مكان بالسعودية." },
         { q: "ما الفرق بين الرول أب والبوب أب؟", a: "الرول أب بنر واحد يُسحب من قاعدته. والبوب أب إطار قابل للطي أكبر حجماً يكوّن خلفية مستقيمة أو منحنية خلف الجناح أو المسرح." },
         { q: "هل تطبعون تصميماً جديداً لستاند عندي؟", a: "نعم. أرسل لنا مقاس الستاند ونطبع تصميماً بديلاً يناسبه." },
+        { q: "ما الذي يحدد سعر الرول أب؟", a: "المقاس ونوع الستاند والعدد، وهل التصميم جاهز. وإذا كان الستاند لديك، تدفع تكلفة طباعة التصميم الجديد فقط. أرسل المقاس والعدد لتستلم عرض السعر." },
       ],
     },
   },
