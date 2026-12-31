@@ -39,6 +39,29 @@ export type Project = {
 
 export const projects: Project[] = [
   {
+    slug: "robot-t-shirt-printing",
+    media: {
+      kind: "video",
+      src: "/videos/robot-t-shirt-printing.mp4",
+      poster: "/images/projects/robot-t-shirt-printing.jpg",
+      width: 720,
+      height: 1280,
+      uploaded: "2026-12-31",
+      durationSeconds: 28,
+    },
+    links: ["/products/custom-t-shirt-printing"],
+    en: {
+      title: "Black T-shirts printed front and back",
+      summary: "Black T-shirts with a robot design in white and blue, small on the chest and large on the back. The sped-up video shows each print being placed, heat pressed and its film peeled off.",
+      scope: ["Small chest print", "Large back print", "Heat pressing", "White and blue print on black fabric"],
+    },
+    ar: {
+      title: "تيشيرتات سوداء مطبوعة من الأمام والخلف",
+      summary: "تيشيرتات سوداء بتصميم روبوتات بالأبيض والأزرق، صغير على الصدر وكبير على الظهر. يعرض الفيديو المسرّع وضع كل طبعة وكبسها بالحرارة ثم نزع الفيلم عنها.",
+      scope: ["طبعة صغيرة على الصدر", "طبعة كبيرة على الظهر", "كبس حراري", "طباعة بالأبيض والأزرق على قماش أسود"],
+    },
+  },
+  {
     slug: "acrylic-x-trophies",
     media: {
       kind: "video",
