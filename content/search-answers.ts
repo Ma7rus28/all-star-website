@@ -119,6 +119,17 @@ export const searchAnswers: Record<string, Record<Locale, SearchAnswer>> = {
       a: "تطبع أول ستار للإنتاج التيشيرتات للفعاليات والفرق والحملات في الرياض، على الأمام أو الخلف أو الصدر أو الأكمام. ننفّذ العيّنات المفردة وطلبات الجملة بمقاسات للرجال والنساء والأطفال.",
     },
   },
+  // "3d printing riyadh", "طباعة ثلاثية الأبعاد الرياض" (new page, 2027-01-01; not from Search Console)
+  "/products/3d-printing": {
+    en: {
+      q: "Where can I get 3D printing in Riyadh?",
+      a: "All Star Productions designs, 3D prints and finishes custom models, trophies and gifts in Riyadh. Send us a 3D file, a drawing or a photo with the size and the quantity on WhatsApp, and we reply with a quote.",
+    },
+    ar: {
+      q: "أين أجد طباعة ثلاثية الأبعاد في الرياض؟",
+      a: "تصمّم أول ستار للإنتاج المجسمات والدروع والهدايا وتطبعها بتقنية 3D وتشطّبها في الرياض. أرسل لنا ملفاً ثلاثي الأبعاد أو رسماً أو صورة مع المقاس والكمية عبر واتساب ونرد عليك بعرض سعر.",
+    },
+  },
   // "cnc cutting"
   "/products/cnc-cutting": {
     en: {

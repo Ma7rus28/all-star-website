@@ -39,6 +39,34 @@ export const indexExtras: Record<string, Record<Locale, ProductExtra>> = {
       ],
     },
   },
+  "3d-printing": {
+    en: {
+      more: [
+        "The work starts with a 3D file. If you have one, we check that it can be printed at the size you want. If you only have a drawing, a photo or a logo, our designers build the 3D model first and send you a picture of it to approve before anything is printed.",
+        "A fresh print shows fine lines where the layers meet. For a gift or a display piece we smooth the surface, paint it and add the last parts, such as a metal-look plate with your logo. Tell us where the piece will be used, and we suggest a finish that suits it.",
+      ],
+      faq: [
+        { q: "Do you offer 3D printing in Riyadh?", a: "Yes. We design, 3D print and finish custom models, trophies, corporate gifts and display pieces in Riyadh, and deliver across Saudi Arabia." },
+        { q: "Which file do I need for 3D printing?", a: "An STL, OBJ or STEP file is best. If you do not have one, send a drawing, photos from several sides or your logo with the size you want, and we prepare the 3D model for you to approve." },
+        { q: "Can you 3D print a model of a building or a stadium?", a: "Yes. Send the drawings or a 3D file and the size you want for the model. Very small details may need to be simplified to print well, and we show you this in the 3D design before printing." },
+        { q: "Can you 3D print only one piece?", a: "Yes. 3D printing needs no mould, so a single trophy, gift or prototype is possible. For a large number of identical pieces, ask us to compare it with laser cutting or another method." },
+        { q: "What affects the price of 3D printing?", a: "The size, the amount of detail, the finish, the number of pieces and whether you already have a 3D file. Send these with your request and we reply with a quote." },
+      ],
+    },
+    ar: {
+      more: [
+        "يبدأ العمل بملف ثلاثي الأبعاد. إن كان لديك ملف نتأكد أنه مناسب للطباعة بالمقاس المطلوب. وإن كان لديك رسم أو صورة أو شعار فقط، يبني مصممونا المجسم على الكمبيوتر أولاً ونرسل لك صورته لتعتمدها قبل الطباعة.",
+        "تظهر على القطعة بعد الطباعة خطوط دقيقة عند التقاء الطبقات. للهدايا وقطع العرض ننعّم السطح وندهنه ثم نضيف الأجزاء الأخيرة، مثل لوحة بمظهر معدني عليها شعارك. أخبرنا أين ستُستخدم القطعة لنقترح التشطيب المناسب.",
+      ],
+      faq: [
+        { q: "هل تقدّمون خدمة طباعة ثلاثية الأبعاد في الرياض؟", a: "نعم. نصمّم المجسمات والدروع وهدايا الشركات وقطع العرض ونطبعها ونشطّبها في الرياض، ونوصلها إلى أنحاء السعودية." },
+        { q: "ما الملف المطلوب للطباعة ثلاثية الأبعاد؟", a: "الأفضل ملف STL أو OBJ أو STEP. وإن لم يكن لديك ملف، أرسل رسماً أو صوراً من عدة جهات أو شعارك مع المقاس المطلوب، ونجهّز لك المجسم لتعتمده." },
+        { q: "هل تطبعون مجسم مبنى أو ملعب؟", a: "نعم. أرسل المخططات أو ملفاً ثلاثي الأبعاد والمقاس الذي تريده للمجسم. قد نبسّط التفاصيل الصغيرة جداً لتُطبع بشكل جيد، ونعرض عليك ذلك في التصميم قبل الطباعة." },
+        { q: "هل يمكن طباعة قطعة واحدة فقط؟", a: "نعم. الطباعة ثلاثية الأبعاد لا تحتاج إلى قالب، فيمكن تنفيذ درع واحد أو هدية واحدة أو نموذج أولي واحد. وللكميات الكبيرة من القطعة نفسها اطلب منا مقارنتها بالقص بالليزر أو بطريقة أخرى." },
+        { q: "ما الذي يحدّد سعر الطباعة ثلاثية الأبعاد؟", a: "المقاس وكمية التفاصيل ونوع التشطيب وعدد القطع، وهل لديك ملف ثلاثي الأبعاد جاهز. أرسل هذه المعلومات مع طلبك ونرد عليك بعرض سعر." },
+      ],
+    },
+  },
   "cnc-cutting": {
     en: {
       more: [

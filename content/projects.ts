@@ -39,6 +39,29 @@ export type Project = {
 
 export const projects: Project[] = [
   {
+    slug: "3d-printed-stadium-model",
+    media: {
+      kind: "video",
+      src: "/videos/3d-printed-stadium-model.mp4",
+      poster: "/images/projects/3d-printed-stadium-model.jpg",
+      width: 720,
+      height: 1280,
+      uploaded: "2027-01-01",
+      durationSeconds: 16,
+    },
+    links: ["/products/3d-printing", "/products/3d-design-visuals", "/products/corporate-gifts"],
+    en: {
+      title: "3D printed stadium model",
+      summary: "A round stadium model made by 3D printing, painted in a metallic colour and finished with a logo plate in the centre. The animation shows the steps, from the design to the print and the paint, and ends with a photo of the real piece.",
+      scope: ["3D printed body with curved panels", "Metallic paint", "Logo plate in the centre"],
+    },
+    ar: {
+      title: "مجسم ملعب بطباعة ثلاثية الأبعاد",
+      summary: "مجسم دائري لملعب نفّذناه بالطباعة ثلاثية الأبعاد، ودهنّاه بلون معدني، وثبّتنا في وسطه لوحة الشعار. يعرض الفيديو المتحرك الخطوات من التصميم إلى الطباعة والدهان، وينتهي بصورة القطعة الحقيقية.",
+      scope: ["جسم بطباعة ثلاثية الأبعاد بألواح منحنية", "دهان معدني", "لوحة شعار في الوسط"],
+    },
+  },
+  {
     slug: "robot-t-shirt-printing",
     media: {
       kind: "video",
