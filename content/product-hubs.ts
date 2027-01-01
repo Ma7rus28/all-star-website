@@ -26,6 +26,7 @@ const event = [
   "stage-venue-branding",
 ]
 const print = [
+  "3d-printing",
   "booklet-catalogue-printing",
   "business-cards-stationery-printing",
   "calendars",
